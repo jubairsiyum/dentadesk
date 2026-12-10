@@ -7,6 +7,7 @@ use App\Http\Requests\StoreAppointmentRequest;
 use App\Services\AppointmentService;
 use App\Services\ContactInfoService;
 use App\Services\DoctorService;
+use App\Services\ServiceService;
 use Illuminate\Http\RedirectResponse;
 
 class AppointmentController extends Controller
@@ -15,14 +16,16 @@ class AppointmentController extends Controller
         private AppointmentService $appointmentService,
         private DoctorService $doctorService,
         private ContactInfoService $contactInfoService,
+        private ServiceService $serviceService,
     ) {}
 
     public function create()
     {
         $doctors = $this->doctorService->getActiveDoctors()->get();
+        $services = $this->serviceService->getActiveServices();
         $contactInfo = $this->contactInfoService->getContactInfo();
 
-        return view('frontend.appointment', compact('doctors', 'contactInfo'));
+        return view('frontend.appointment', compact('doctors', 'services', 'contactInfo'));
     }
 
     public function store(StoreAppointmentRequest $request): RedirectResponse

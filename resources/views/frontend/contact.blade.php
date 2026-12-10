@@ -1,132 +1,133 @@
 @extends('layouts.frontend')
 
-@section('title', 'Contact Us - DentaDesk Dental Clinic')
+@section('title', 'Contact & Directions — DentaDesk Dental Care')
 
 @section('content')
-{{-- Page Header --}}
-<section class="bg-primary-700 py-20">
+@php
+    $clinicPhone = $contactInfo->phone ?? '01638-209228';
+    $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
+    $clinicWhatsapp = $contactInfo->whatsapp ?? '8801638209228';
+    $clinicEmail = $contactInfo->email ?? 'care@dentadesk.com.bd';
+    $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+@endphp
+
+<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Contact Us</h1>
-        <nav class="flex justify-center gap-2 text-primary-200">
-            <a href="{{ route('home') }}" class="hover:text-white">Home</a>
-            <span>/</span>
-            <span class="text-white">Contact</span>
-        </nav>
+        <span class="inline-block text-primary-300 text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full mb-3">We Are Here to Help</span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">Contact & Clinic Location</h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">Have a question about root canal fees, braces EMI, or emergency tooth pain? Reach out anytime.</p>
     </div>
 </section>
 
-{{-- Contact Section --}}
-<section class="py-16">
+<section class="py-16 bg-slate-50/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {{-- Contact Info --}}
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Get in Touch</h3>
-                    <p class="text-gray-600">We welcome your queries. Reach out to us or visit our clinic during visiting hours.</p>
-                </div>
-
-                <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-map-marker-alt text-primary-600"></i>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {{-- Contact Info Cards --}}
+            <div class="lg:col-span-4 space-y-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 bg-primary-50 text-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-location-dot"></i>
                     </div>
                     <div>
-                        <h4 class="font-semibold text-gray-900">Address</h4>
-                        <p class="text-gray-600 text-sm">Patgram Road, Jamalpur</p>
+                        <h4 class="font-bold text-slate-900 text-sm">Clinic Address</h4>
+                        <p class="text-slate-600 text-xs mt-1 leading-relaxed">{{ $clinicAddress }}</p>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-phone text-primary-600"></i>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 bg-primary-50 text-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-phone"></i>
                     </div>
                     <div>
-                        <h4 class="font-semibold text-gray-900">Appointment Phone</h4>
-                        <a href="tel:{{ $contactInfo->phone ?? '' }}" class="text-primary-600 font-semibold text-sm">{{ $contactInfo->phone ?? '01638209228' }}</a>
+                        <h4 class="font-bold text-slate-900 text-sm">Appointment Hotline</h4>
+                        <a href="tel:{{ $clinicPhoneDigits }}" class="text-primary-600 font-bold text-sm mt-1 block hover:underline">{{ $clinicPhone }}</a>
+                        <a href="mailto:{{ $clinicEmail }}" class="text-slate-500 text-xs mt-0.5 block hover:text-primary-600">{{ $clinicEmail }}</a>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-clock text-primary-600"></i>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fab fa-whatsapp text-lg"></i>
                     </div>
                     <div>
-                        <h4 class="font-semibold text-gray-900">Visiting Hours</h4>
-                        <p class="text-gray-600 text-sm">Morning: 10:00 AM – 2:00 PM</p>
-                        <p class="text-gray-600 text-sm">Evening: 4:00 PM – 8:00 PM</p>
+                        <h4 class="font-bold text-slate-900 text-sm">WhatsApp Desk</h4>
+                        <p class="text-slate-500 text-xs mt-0.5 mb-2">Send X-ray photos or ask quick treatment queries.</p>
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700">
+                            Start WhatsApp Chat <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+                    <div class="w-11 h-11 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">Visiting Hours</h4>
+                        <p class="text-slate-600 text-xs mt-1">Sat–Thu Morning: 10:00 AM – 2:00 PM</p>
+                        <p class="text-slate-600 text-xs">Sat–Thu Evening: 4:30 PM – 8:30 PM</p>
+                        <p class="text-amber-600 font-semibold text-xs mt-1">Friday: Closed (Emergency on call)</p>
                     </div>
                 </div>
             </div>
 
             {{-- Contact Form --}}
-            <div class="lg:col-span-2">
-                <div class="bg-white rounded-2xl shadow-sm p-8">
-                    <h3 class="text-xl font-semibold text-gray-900 mb-6">Send Us a Message</h3>
-                    <form action="{{ route('contact.store') }}" method="POST">
+            <div class="lg:col-span-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-7 sm:p-9">
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">Send Us a Message</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-6">You can write in English or Bangla — our coordinator usually replies within a few hours.</p>
+
+                    <form action="{{ route('contact.store') }}" method="POST" class="space-y-5">
                         @csrf
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Your Name *</label>
-                                <input type="text" name="name" id="name" value="{{ old('name') }}"
-                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('name') border-red-500 @enderror"
-                                    required>
-                                @error('name')
-                                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                                @enderror
+                                <label for="name" class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name *</label>
+                                <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="e.g. Sajjad Hossain"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('name') border-red-500 @enderror" required>
+                                @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
-                                <input type="email" name="email" id="email" value="{{ old('email') }}"
-                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('email') border-red-500 @enderror"
-                                    required>
-                                @error('email')
-                                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                                @enderror
+                                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address *</label>
+                                <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="name@example.com"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('email') border-red-500 @enderror" required>
+                                @error('email')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
                             <div>
-                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                                <input type="text" name="phone" id="phone" value="{{ old('phone') }}"
-                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('phone') border-red-500 @enderror">
-                                @error('phone')
-                                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                                @enderror
+                                <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Phone Number</label>
+                                <input type="text" name="phone" id="phone" value="{{ old('phone') }}" placeholder="017XX-XXXXXX"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('phone') border-red-500 @enderror">
+                                @error('phone')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
                             <div>
-                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
-                                <input type="text" name="subject" id="subject" value="{{ old('subject') }}"
-                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('subject') border-red-500 @enderror"
-                                    required>
-                                @error('subject')
-                                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                                @enderror
-                            </div>
-                            <div class="md:col-span-2">
-                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
-                                <textarea name="message" id="message" rows="5"
-                                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('message') border-red-500 @enderror"
-                                    required>{{ old('message') }}</textarea>
-                                @error('message')
-                                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                                @enderror
+                                <label for="subject" class="block text-xs font-semibold text-slate-700 mb-1.5">Subject *</label>
+                                <input type="text" name="subject" id="subject" value="{{ old('subject') }}" placeholder="e.g. Braces cost & installment"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('subject') border-red-500 @enderror" required>
+                                @error('subject')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
                         </div>
-                        <div class="mt-6">
-                            <button type="submit" class="bg-primary-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-700 transition">
-                                Send Message
-                            </button>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold text-slate-700 mb-1.5">Message *</label>
+                            <textarea name="message" id="message" rows="5" placeholder="Write your question or dental concern..."
+                                      class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('message') border-red-500 @enderror" required>{{ old('message') }}</textarea>
+                            @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
+
+                        <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white px-7 py-3.5 rounded-xl font-bold text-sm transition shadow-md shadow-primary-600/20 inline-flex items-center gap-2">
+                            <i class="fas fa-paper-plane text-xs"></i> Send Message
+                        </button>
                     </form>
                 </div>
             </div>
         </div>
 
-        {{-- Google Map Placeholder --}}
-        <div class="mt-12 bg-gray-100 rounded-2xl overflow-hidden h-80 flex items-center justify-center">
-            <div class="text-center text-gray-400">
-                <i class="fas fa-map-marked-alt text-4xl mb-3"></i>
-                <p class="text-sm">Google Map — Patgram Road, Jamalpur</p>
-                <p class="text-xs mt-1">Embed Google Map code here</p>
-            </div>
+        {{-- Live Google Map --}}
+        <div class="mt-12 bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 h-80 sm:h-96">
+            @if(!empty($contactInfo->google_map_embed))
+                {!! $contactInfo->google_map_embed !!}
+            @else
+                <iframe src="https://www.google.com/maps?q=Jamalpur+Sadar,+Bangladesh&output=embed" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
+            @endif
         </div>
     </div>
 </section>

@@ -19,8 +19,8 @@ class HomeController extends Controller
 
     public function index()
     {
-        $doctors = $this->doctorService->getActiveDoctors()->latest()->take(6)->get();
-        $services = $this->serviceService->getActiveServices()->take(6);
+        $doctors = $this->doctorService->getActiveDoctors()->take(4)->get();
+        $services = $this->serviceService->getActiveServices()->take(8);
         $contactInfo = $this->contactInfoService->getContactInfo();
 
         return view('frontend.home', compact('doctors', 'services', 'contactInfo'));

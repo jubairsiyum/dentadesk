@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'DentaDesk Dental Clinic')</title>
+    <title>@yield('title', 'DentaDesk Dental Care — Modern Dental Clinic in Bangladesh')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -15,20 +17,21 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
                         display: ['Playfair Display', 'Georgia', 'serif'],
                     }
                 }
@@ -36,99 +39,188 @@
         }
     </script>
     <style>
-        body { font-family: 'Inter', system-ui, sans-serif; }
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
     </style>
 </head>
-<body class="bg-white font-sans antialiased text-gray-800">
+<body class="bg-slate-50/40 font-sans antialiased text-slate-800 selection:bg-primary-100 selection:text-primary-900">
 
-    {{-- Top Bar --}}
-    <div class="bg-gray-900 text-gray-300 text-xs">
+    @php
+        $clinicPhone = $contactInfo->phone ?? '01638-209228';
+        $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
+        $clinicWhatsapp = $contactInfo->whatsapp ?? '8801638209228';
+        $clinicEmail = $contactInfo->email ?? 'care@dentadesk.com.bd';
+        $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+    @endphp
+
+    {{-- Top Utility Bar --}}
+    <div class="bg-slate-900 text-slate-300 text-xs border-b border-slate-800" x-data="{
+        isOpen: false,
+        statusText: 'Checking hours...',
+        init() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const dhaka = new Date(utc + (6 * 3600000));
+            const day = dhaka.getDay(); // 5 = Friday
+            const mins = dhaka.getHours() * 60 + dhaka.getMinutes();
+            const morning = mins >= 600 && mins < 840; // 10:00 - 14:00
+            const evening = mins >= 990 && mins < 1230; // 16:30 - 20:30
+            this.isOpen = day !== 5 && (morning || evening);
+            if (day === 5) {
+                this.statusText = 'Closed Today (Friday) · Opens Sat 10:00 AM';
+            } else if (this.isOpen) {
+                this.statusText = 'Open Now · Sat–Thu 10 AM–2 PM & 4:30–8:30 PM';
+            } else {
+                this.statusText = 'Closed Now · Sat–Thu 10 AM–2 PM & 4:30–8:30 PM';
+            }
+        }
+    }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-2.5 gap-2">
-                <div class="flex items-center gap-5">
-                    @if($contactInfo->phone ?? null)
-                        <a href="tel:{{ $contactInfo->phone }}" class="flex items-center gap-1.5 hover:text-white transition">
-                            <i class="fas fa-phone text-[10px]"></i>
-                            {{ $contactInfo->phone }}
-                        </a>
-                    @endif
+            <div class="flex flex-wrap justify-between items-center py-2 gap-2">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 font-medium">
+                        <span class="w-2 h-2 rounded-full" :class="isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'"></span>
+                        <span x-text="statusText" class="text-slate-200"></span>
+                    </span>
+                    <span class="hidden lg:inline text-slate-600">|</span>
+                    <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-400">
+                        <i class="fas fa-location-dot text-primary-400 text-[11px]"></i>
+                        {{ Str::limit($clinicAddress, 48) }}
+                    </span>
                 </div>
                 <div class="flex items-center gap-4">
-                    <span class="hidden sm:flex items-center gap-1.5">
-                        <i class="fas fa-clock text-[10px]"></i>
-                        Morning: 10 AM – 2 PM · Evening: 4 PM – 8 PM
-                    </span>
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-primary-300 transition font-medium">
+                        <i class="fas fa-phone text-[10px] text-primary-400"></i>
+                        {{ $clinicPhone }}
+                    </a>
+                    @if($clinicWhatsapp)
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition font-medium">
+                            <i class="fab fa-whatsapp text-xs"></i>
+                            WhatsApp
+                        </a>
+                    @endif
+                    <span class="hidden sm:inline text-slate-700">|</span>
+                    @auth
+                        <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex items-center gap-1.5 text-primary-300 hover:text-white transition font-medium">
+                            <i class="fas fa-gauge-high text-[10px]"></i>
+                            Admin Panel
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+                            <i class="fas fa-lock text-[10px]"></i>
+                            Staff Portal
+                        </a>
+                    @endauth
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Navigation --}}
-    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+    {{-- Main Sticky Navigation --}}
+    <nav x-data="{ mobileOpen: false }" class="glass-nav border-b border-slate-200/80 sticky top-0 z-50 transition-shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-[72px]">
-                {{-- Logo --}}
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <div class="flex justify-between items-center h-[76px]">
+                {{-- Brand Logo --}}
+                <a href="{{ route('home') }}" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-primary-600/20 group-hover:scale-105 transition">
                         <i class="fas fa-tooth text-white text-lg"></i>
                     </div>
-                    <div class="inline-flex flex-col leading-none gap-[3px]">
-                        <span class="text-[18px] font-extrabold text-gray-900 tracking-[0.04em]">DENTADESK</span>
-                        <span class="text-[9px] font-medium text-primary-600 tracking-[0.32em]">Dental Clinic</span>
+                    <div class="inline-flex flex-col leading-none gap-1">
+                        <span class="text-[19px] font-extrabold text-slate-900 tracking-[0.03em]">DENTADESK</span>
+                        <span class="text-[9.5px] font-semibold text-primary-600 uppercase tracking-[0.26em]">Dental Care · BD</span>
                     </div>
                 </a>
 
-                {{-- Desktop Navigation --}}
+                {{-- Desktop Links --}}
                 <div class="hidden md:flex items-center gap-1">
-                    <a href="{{ route('home') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 rounded-lg transition {{ request()->routeIs('home') ? 'text-primary-600' : '' }}">Home</a>
-                    <a href="{{ route('about') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 rounded-lg transition {{ request()->routeIs('about') ? 'text-primary-600' : '' }}">About</a>
-                    <a href="{{ route('services.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 rounded-lg transition {{ request()->routeIs('services.*') ? 'text-primary-600' : '' }}">Services</a>
-                    <a href="{{ route('doctors.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 rounded-lg transition {{ request()->routeIs('doctors.*') ? 'text-primary-600' : '' }}">Doctor</a>
-                    <a href="{{ route('contact.index') }}" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 rounded-lg transition {{ request()->routeIs('contact.*') ? 'text-primary-600' : '' }}">Contact</a>
-                    <div class="w-px h-5 bg-gray-200 mx-2"></div>
-                    <a href="tel:{{ $contactInfo->phone ?? '' }}" class="bg-primary-600 text-white px-5 py-2.5 text-sm font-semibold rounded-lg hover:bg-primary-700 transition inline-flex items-center gap-2">
-                        <i class="fas fa-phone text-xs"></i>
-                        {{ $contactInfo->phone ?? 'Call Now' }}
+                    @php
+                        $navItems = [
+                            ['route' => 'home', 'match' => 'home', 'label' => 'Home'],
+                            ['route' => 'services.index', 'match' => 'services.*', 'label' => 'Services'],
+                            ['route' => 'doctors.index', 'match' => 'doctors.*', 'label' => 'Specialists'],
+                            ['route' => 'about', 'match' => 'about', 'label' => 'About Clinic'],
+                            ['route' => 'contact.index', 'match' => 'contact.*', 'label' => 'Contact'],
+                        ];
+                    @endphp
+                    @foreach($navItems as $item)
+                        <a href="{{ route($item['route']) }}"
+                           class="relative px-3.5 py-2 text-sm font-semibold rounded-lg transition {{ request()->routeIs($item['match']) ? 'text-primary-700 bg-primary-50' : 'text-slate-600 hover:text-primary-700 hover:bg-slate-100/70' }}">
+                            {{ $item['label'] }}
+                        </a>
+                    @endforeach
+
+                    <div class="w-px h-6 bg-slate-200 mx-2.5"></div>
+
+                    <a href="{{ route('appointment.create') }}"
+                       class="bg-primary-600 text-white px-5 py-2.5 text-sm font-semibold rounded-xl hover:bg-primary-700 transition inline-flex items-center gap-2 shadow-sm shadow-primary-600/25">
+                        <i class="fas fa-calendar-check text-xs"></i>
+                        Book Appointment
                     </a>
                 </div>
 
-                {{-- Mobile Menu Button --}}
-                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-gray-900">
-                    <i class="fas fa-bars text-lg"></i>
+                {{-- Mobile Hamburger --}}
+                <button @click="mobileOpen = !mobileOpen" type="button"
+                        class="md:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition"
+                        aria-label="Toggle menu">
+                    <i class="fas text-base" :class="mobileOpen ? 'fa-xmark' : 'fa-bars'"></i>
                 </button>
             </div>
         </div>
 
-        {{-- Mobile Navigation --}}
-        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
-            <div class="px-4 py-3 space-y-1">
-                <a href="{{ route('home') }}" class="block py-2.5 px-3 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-lg">Home</a>
-                <a href="{{ route('about') }}" class="block py-2.5 px-3 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-lg">About</a>
-                <a href="{{ route('services.index') }}" class="block py-2.5 px-3 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-lg">Services</a>
-                <a href="{{ route('doctors.index') }}" class="block py-2.5 px-3 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-lg">Doctor</a>
-                <a href="{{ route('contact.index') }}" class="block py-2.5 px-3 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-lg">Contact</a>
-                <div class="pt-2">
-                    <a href="tel:{{ $contactInfo->phone ?? '' }}" class="block bg-primary-600 text-white px-5 py-2.5 text-sm font-semibold rounded-lg text-center">Call: {{ $contactInfo->phone ?? '' }}</a>
+        {{-- Mobile Drawer --}}
+        <div x-show="mobileOpen" x-cloak
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             class="md:hidden border-t border-slate-200 bg-white shadow-xl">
+            <div class="px-4 py-4 space-y-1.5">
+                @foreach($navItems as $item)
+                    <a href="{{ route($item['route']) }}"
+                       class="block py-2.5 px-3.5 text-sm font-semibold rounded-xl transition {{ request()->routeIs($item['match']) ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50' }}">
+                        {{ $item['label'] }}
+                    </a>
+                @endforeach
+                <div class="pt-3 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center justify-center gap-2 border border-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-semibold">
+                        <i class="fas fa-phone text-primary-600 text-xs"></i> Call Clinic
+                    </a>
+                    <a href="{{ route('appointment.create') }}" class="flex items-center justify-center gap-2 bg-primary-600 text-white py-2.5 rounded-xl text-sm font-semibold">
+                        <i class="fas fa-calendar-check text-xs"></i> Book Now
+                    </a>
                 </div>
             </div>
         </div>
     </nav>
 
-    {{-- Flash Messages --}}
+    {{-- Flash Notifications --}}
     @if(session('success'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-            <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
-                <i class="fas fa-check-circle"></i>
-                <span>{{ session('success') }}</span>
+        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-3.5 rounded-xl flex items-center justify-between gap-3 text-sm shadow-sm">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-circle-check text-emerald-600 text-base"></i>
+                    <span class="font-medium">{{ session('success') }}</span>
+                </div>
+                <button @click="show = false" class="text-emerald-600 hover:text-emerald-800"><i class="fas fa-xmark"></i></button>
             </div>
         </div>
     @endif
 
     @if(session('error'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-            <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg flex items-center gap-3 text-sm">
-                <i class="fas fa-exclamation-circle"></i>
-                <span>{{ session('error') }}</span>
+        <div x-data="{ show: true }" x-show="show" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+            <div class="bg-red-50 border border-red-200 text-red-800 px-5 py-3.5 rounded-xl flex items-center justify-between gap-3 text-sm shadow-sm">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-circle-exclamation text-red-600 text-base"></i>
+                    <span class="font-medium">{{ session('error') }}</span>
+                </div>
+                <button @click="show = false" class="text-red-600 hover:text-red-800"><i class="fas fa-xmark"></i></button>
             </div>
         </div>
     @endif
@@ -139,113 +231,157 @@
     </main>
 
     {{-- Footer --}}
-    <footer class="bg-gray-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-                {{-- Brand --}}
-                <div class="lg:col-span-1">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 mb-5">
-                        <div class="w-9 h-9 bg-primary-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-tooth text-white text-sm"></i>
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                {{-- Brand Column --}}
+                <div class="lg:col-span-4">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-tooth text-white text-base"></i>
                         </div>
-                        <div class="flex flex-col items-center leading-none gap-0.5">
-                            <span class="text-[16px] font-extrabold text-white tracking-[0.06em]">DENTADESK</span>
-                            <span class="text-[8.5px] font-semibold text-primary-300 tracking-[0.32em]">Dental Clinic</span>
+                        <div class="flex flex-col leading-none gap-1">
+                            <span class="text-lg font-extrabold text-white tracking-[0.04em]">DENTADESK</span>
+                            <span class="text-[9px] font-semibold text-primary-400 uppercase tracking-[0.26em]">Dental Care · Bangladesh</span>
                         </div>
                     </a>
-                    <p class="text-sm text-gray-400 leading-relaxed">
-                        Professional dental care service in Jamalpur. Providing trusted treatment with modern techniques and a gentle touch.
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5 max-w-sm">
+                        Trusted BMDC-registered dental care center in Jamalpur delivering painless rotary endodontics, orthodontics, dental implants, and family oral healthcare with Class-B autoclave sterilization.
                     </p>
+                    <div class="flex items-center gap-2.5">
+                        @if($clinicWhatsapp)
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank"
+                               class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center transition" title="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        @endif
+                        @if($contactInfo->facebook ?? null)
+                            <a href="{{ $contactInfo->facebook }}" target="_blank"
+                               class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center transition" title="Facebook">
+                                <i class="fab fa-facebook-f text-sm"></i>
+                            </a>
+                        @endif
+                        <a href="tel:{{ $clinicPhoneDigits }}"
+                           class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-primary-600 text-slate-300 hover:text-white flex items-center justify-center transition" title="Call Clinic">
+                            <i class="fas fa-phone text-xs"></i>
+                        </a>
+                        <a href="mailto:{{ $clinicEmail }}"
+                           class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-primary-600 text-slate-300 hover:text-white flex items-center justify-center transition" title="Email">
+                            <i class="fas fa-envelope text-xs"></i>
+                        </a>
+                    </div>
                 </div>
 
                 {{-- Quick Links --}}
-                <div>
+                <div class="lg:col-span-2">
                     <h4 class="text-white font-semibold text-sm mb-4">Quick Links</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('home') }}" class="text-gray-400 hover:text-white transition">Home</a></li>
-                        <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-white transition">About Us</a></li>
-                        <li><a href="{{ route('services.index') }}" class="text-gray-400 hover:text-white transition">Services</a></li>
-                        <li><a href="{{ route('doctors.index') }}" class="text-gray-400 hover:text-white transition">Our Doctor</a></li>
-                        <li><a href="{{ route('contact.index') }}" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="{{ route('home') }}" class="text-slate-400 hover:text-primary-400 transition">Home</a></li>
+                        <li><a href="{{ route('about') }}" class="text-slate-400 hover:text-primary-400 transition">About Clinic</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Dental Services</a></li>
+                        <li><a href="{{ route('doctors.index') }}" class="text-slate-400 hover:text-primary-400 transition">Our Specialists</a></li>
+                        <li><a href="{{ route('appointment.create') }}" class="text-slate-400 hover:text-primary-400 transition">Book Appointment</a></li>
+                        <li><a href="{{ route('contact.index') }}" class="text-slate-400 hover:text-primary-400 transition">Contact & Map</a></li>
                     </ul>
                 </div>
 
-                {{-- Services --}}
-                <div>
-                    <h4 class="text-white font-semibold text-sm mb-4">Our Services</h4>
+                {{-- Treatments --}}
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-semibold text-sm mb-4">Popular Treatments</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="{{ route('services.index') }}" class="text-gray-400 hover:text-white transition">Dental Consultation</a></li>
-                        <li><a href="{{ route('services.index') }}" class="text-gray-400 hover:text-white transition">Oral Care</a></li>
-                        <li><a href="{{ route('services.index') }}" class="text-gray-400 hover:text-white transition">Dental Treatment</a></li>
-                        <li><a href="{{ route('services.index') }}" class="text-gray-400 hover:text-white transition">Dental Surgery</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Painless Root Canal (RCT)</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Ultrasonic Scaling & Polishing</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Zirconia & PFM Crowns</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Braces & Clear Aligners</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Wisdom Tooth Surgery</a></li>
+                        <li><a href="{{ route('services.index') }}" class="text-slate-400 hover:text-primary-400 transition">Dental Implants & Whitening</a></li>
                     </ul>
                 </div>
 
-                {{-- Contact --}}
-                <div>
-                    <h4 class="text-white font-semibold text-sm mb-4">Contact Us</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li class="flex items-start gap-2.5 text-gray-400">
-                            <i class="fas fa-map-marker-alt mt-0.5 text-xs"></i>
-                            <span>Patgram Road, Jamalpur</span>
+                {{-- Contact & Payment --}}
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-semibold text-sm mb-4">Clinic Information</h4>
+                    <ul class="space-y-3 text-sm mb-5">
+                        <li class="flex items-start gap-2.5 text-slate-400">
+                            <i class="fas fa-location-dot mt-1 text-primary-400 text-xs"></i>
+                            <span>{{ $clinicAddress }}</span>
                         </li>
-                        @if($contactInfo->phone ?? null)
-                            <li class="flex items-center gap-2.5 text-gray-400">
-                                <i class="fas fa-phone text-xs"></i>
-                                <a href="tel:{{ $contactInfo->phone }}" class="hover:text-white transition">{{ $contactInfo->phone }}</a>
-                            </li>
-                        @endif
-                        <li class="flex items-center gap-2.5 text-gray-400">
-                            <i class="fas fa-clock text-xs"></i>
-                            <span>Morning: 10 AM – 2 PM<br>Evening: 4 PM – 8 PM</span>
+                        <li class="flex items-center gap-2.5 text-slate-400">
+                            <i class="fas fa-phone text-primary-400 text-xs"></i>
+                            <a href="tel:{{ $clinicPhoneDigits }}" class="hover:text-white transition font-medium">{{ $clinicPhone }}</a>
+                        </li>
+                        <li class="flex items-center gap-2.5 text-slate-400">
+                            <i class="fas fa-envelope text-primary-400 text-xs"></i>
+                            <a href="mailto:{{ $clinicEmail }}" class="hover:text-white transition">{{ $clinicEmail }}</a>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-400">
+                            <i class="fas fa-clock mt-1 text-primary-400 text-xs"></i>
+                            <span>Sat–Thu: 10 AM – 2 PM & 4:30 – 8:30 PM<br><span class="text-amber-400/90 text-xs">Friday: Closed (Emergency on call)</span></span>
                         </li>
                     </ul>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold mb-2">Payments Accepted</p>
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300">Cash (৳)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-pink-950/60 border border-pink-800/50 text-pink-300">bKash</span>
+                            <span class="px-2.5 py-1 rounded-md bg-orange-950/60 border border-orange-800/50 text-orange-300">Nagad</span>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300">Card</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="border-t border-gray-800">
+        <div class="border-t border-slate-900 bg-slate-950">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-                <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <p class="text-xs text-gray-500">&copy; {{ date('Y') }} DentaDesk. All rights reserved.</p>
-                    <div class="flex items-center gap-3">
-                        <p class="text-xs text-gray-500">Patgram Road, Jamalpur · Appointment: {{ $contactInfo->phone ?? '' }}</p>
-                    </div>
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+                    <p>&copy; {{ date('Y') }} DentaDesk Dental Care, Bangladesh. All rights reserved.</p>
+                    <p>BMDC Registered Specialists · Digital Dental Records & Sterile Care</p>
                 </div>
             </div>
         </div>
     </footer>
 
-    {{-- Mobile Sticky CTA Bar --}}
-    <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 shadow-lg">
-        <div class="flex">
-            <a href="tel:{{ $contactInfo->phone ?? '' }}" class="flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition border-r border-gray-200">
+    {{-- Mobile Sticky Action Bar --}}
+    <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl">
+        <div class="grid grid-cols-3 divide-x divide-slate-200">
+            <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">
                 <i class="fas fa-phone text-primary-600"></i>
-                Call Now
+                Call
             </a>
-            <a href="{{ route('appointment.create') }}" class="flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-semibold text-white bg-primary-600 hover:bg-primary-700 transition">
+            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank" class="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition">
+                <i class="fab fa-whatsapp text-sm text-emerald-600"></i>
+                WhatsApp
+            </a>
+            <a href="{{ route('appointment.create') }}" class="flex items-center justify-center gap-1.5 py-3.5 text-xs font-bold text-white bg-primary-600 hover:bg-primary-700 transition">
                 <i class="fas fa-calendar-check"></i>
-                Book Appointment
+                Book
             </a>
         </div>
     </div>
 
-    {{-- Desktop Floating CTA --}}
-    <div class="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-3">
-        <a href="tel:{{ $contactInfo->phone ?? '' }}" class="w-14 h-14 bg-white text-primary-600 rounded-full shadow-lg flex items-center justify-center hover:shadow-xl hover:bg-primary-50 transition group" title="Call {{ $contactInfo->phone ?? '' }}">
-            <i class="fas fa-phone text-lg group-hover:scale-110 transition"></i>
+    {{-- Desktop Floating Action Dock --}}
+    <div class="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-2.5">
+        @if($clinicWhatsapp)
+            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}?text={{ urlencode('Assalamu Alaikum, I would like to book a dental appointment at DentaDesk Dental Care.') }}"
+               target="_blank"
+               class="w-12 h-12 bg-emerald-500 text-white rounded-full shadow-lg shadow-emerald-500/30 flex items-center justify-center hover:bg-emerald-600 hover:scale-105 transition"
+               title="Chat on WhatsApp">
+                <i class="fab fa-whatsapp text-xl"></i>
+            </a>
+        @endif
+        <a href="tel:{{ $clinicPhoneDigits }}"
+           class="w-12 h-12 bg-white text-primary-600 border border-slate-200 rounded-full shadow-lg flex items-center justify-center hover:bg-primary-50 hover:scale-105 transition"
+           title="Call {{ $clinicPhone }}">
+            <i class="fas fa-phone text-base"></i>
         </a>
-        <a href="{{ route('appointment.create') }}" class="bg-primary-600 text-white px-5 py-3 rounded-full shadow-lg text-sm font-semibold hover:bg-primary-700 hover:shadow-xl transition inline-flex items-center gap-2">
+        <a href="{{ route('appointment.create') }}"
+           class="bg-primary-600 text-white px-5 py-3 rounded-full shadow-xl shadow-primary-600/30 text-sm font-semibold hover:bg-primary-700 hover:scale-[1.02] transition inline-flex items-center gap-2">
             <i class="fas fa-calendar-check text-xs"></i>
             Book Appointment
         </a>
     </div>
 
-    <script>
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-    </script>
     @stack('scripts')
 </body>
 </html>

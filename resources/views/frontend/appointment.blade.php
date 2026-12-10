@@ -1,213 +1,259 @@
 @extends('layouts.frontend')
 
-@section('title', 'Book Appointment - DentaDesk Dental Clinic')
+@section('title', 'Book Appointment — DentaDesk Dental Care')
 
 @section('content')
-{{-- CTA Hero --}}
-<section class="bg-primary-700 py-16">
+@php
+    $clinicPhone = $contactInfo->phone ?? '01638-209228';
+    $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
+    $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+    $preDoctor = old('doctor_id', request('doctor', $doctors->first()->id ?? ''));
+    $preService = old('department', request('service', ''));
+    $preDate = old('preferred_date', request('date', date('Y-m-d')));
+    $preTime = old('preferred_time', '10:30');
+@endphp
+
+{{-- Hero Header --}}
+<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 text-xs font-medium px-3 py-1.5 rounded-full mb-5">
-            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
-            Now Accepting Appointments
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-primary-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-4">
+            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+            No Advance Payment Required · Instant Confirmation Call
         </div>
-        <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Book Your Appointment</h1>
-        <p class="text-primary-200 text-lg max-w-xl mx-auto mb-8">
-            Schedule a visit with Dr. Sher Shah. Call us directly or fill out the form below.
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">Book Your Dental Appointment</h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+            Select your preferred specialist, dental treatment, and convenient morning or evening slot at DentaDesk Dental Care.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:{{ $contactInfo->phone ?? '' }}" class="bg-white text-primary-700 px-8 py-4 text-sm font-bold rounded-lg hover:bg-gray-50 transition inline-flex items-center justify-center gap-2 shadow-lg">
-                <i class="fas fa-phone text-sm"></i>
-                Call: {{ $contactInfo->phone ?? '01638209228' }}
-            </a>
-            <a href="#appointment-form" class="border-2 border-white/40 text-white px-8 py-4 text-sm font-bold rounded-lg hover:bg-white/10 transition text-center">
-                Fill Out Form Below
-            </a>
-        </div>
     </div>
 </section>
 
-{{-- Appointment Info Cards --}}
-<section class="bg-white border-b border-gray-100">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl">
-                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <i class="fas fa-user-doctor text-primary-600 text-lg"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-gray-900">Dr. Sher Shah, BDS</h3>
-                    <p class="text-sm text-gray-500">Dental Surgeon · BMDC Reg. 10448</p>
-                </div>
+{{-- Interactive Booking Section --}}
+<section id="appointment-form" class="py-14 bg-slate-50/70" x-data="{
+    doctorId: '{{ $preDoctor }}',
+    serviceName: @js($preService),
+    preferredDate: '{{ $preDate }}',
+    preferredTime: '{{ $preTime }}',
+    patientName: @js(old('patient_name', '')),
+    morningSlots: [
+        { val: '10:00', label: '10:00 AM' },
+        { val: '10:30', label: '10:30 AM' },
+        { val: '11:00', label: '11:00 AM' },
+        { val: '11:30', label: '11:30 AM' },
+        { val: '12:00', label: '12:00 PM' },
+        { val: '12:30', label: '12:30 PM' },
+        { val: '13:00', label: '1:00 PM' },
+        { val: '13:30', label: '1:30 PM' }
+    ],
+    eveningSlots: [
+        { val: '16:30', label: '4:30 PM' },
+        { val: '17:00', label: '5:00 PM' },
+        { val: '17:30', label: '5:30 PM' },
+        { val: '18:00', label: '6:00 PM' },
+        { val: '18:30', label: '6:30 PM' },
+        { val: '19:00', label: '7:00 PM' },
+        { val: '19:30', label: '7:30 PM' },
+        { val: '20:00', label: '8:00 PM' }
+    ],
+    doctors: @js($doctors->map(fn($d) => ['id' => (string)$d->id, 'name' => $d->name, 'spec' => $d->specialization, 'hours' => $d->visiting_hours])->values()),
+    get selectedDoctor() {
+        return this.doctors.find(d => d.id === String(this.doctorId)) || null;
+    },
+    get timeLabel() {
+        const all = [...this.morningSlots, ...this.eveningSlots];
+        const found = all.find(s => s.val === this.preferredTime);
+        return found ? found.label : (this.preferredTime || 'Not selected');
+    }
+}">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {{-- Booking Form --}}
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-10">
+                <form action="{{ route('appointment.store') }}" method="POST" class="space-y-8">
+                    @csrf
+
+                    {{-- Step 1: Patient Info --}}
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-7 h-7 rounded-lg bg-primary-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <h2 class="text-lg font-bold text-slate-900">Patient Details</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="patient_name" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                                <input type="text" name="patient_name" id="patient_name" x-model="patientName"
+                                       placeholder="e.g. Md. Rafiqul Islam"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('patient_name') border-red-500 @enderror"
+                                       required>
+                                @error('patient_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1.5">Mobile Number (BD) *</label>
+                                <input type="text" name="phone" id="phone" value="{{ old('phone') }}"
+                                       placeholder="017XX-XXXXXX"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('phone') border-red-500 @enderror"
+                                       required>
+                                @error('phone')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address <span class="text-slate-400 font-normal">(Optional)</span></label>
+                                <input type="email" name="email" id="email" value="{{ old('email') }}"
+                                       placeholder="name@example.com"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('email') border-red-500 @enderror">
+                                @error('email')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Step 2: Specialist & Service --}}
+                    <div class="pt-6 border-t border-slate-100">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-7 h-7 rounded-lg bg-primary-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h2 class="text-lg font-bold text-slate-900">Specialist & Treatment</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label for="doctor_id" class="block text-xs font-semibold text-slate-700 mb-1.5">Choose Specialist *</label>
+                                <select name="doctor_id" id="doctor_id" x-model="doctorId"
+                                        class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('doctor_id') border-red-500 @enderror"
+                                        required>
+                                    <option value="">Choose a doctor</option>
+                                    @foreach($doctors as $doctor)
+                                        <option value="{{ $doctor->id }}">{{ $doctor->name }} — {{ $doctor->specialization }}</option>
+                                    @endforeach
+                                </select>
+                                @error('doctor_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div>
+                                <label for="department" class="block text-xs font-semibold text-slate-700 mb-1.5">Dental Service</label>
+                                <select name="department" id="department" x-model="serviceName"
+                                        class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('department') border-red-500 @enderror">
+                                    <option value="">Select a dental service</option>
+                                    @foreach($services as $svc)
+                                        <option value="{{ $svc->title }}">{{ $svc->title }}</option>
+                                    @endforeach
+                                </select>
+                                @error('department')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Step 3: Interactive Date & Time Slot Picker --}}
+                    <div class="pt-6 border-t border-slate-100">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-7 h-7 rounded-lg bg-primary-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h2 class="text-lg font-bold text-slate-900">Preferred Date & Time Slot</h2>
+                        </div>
+
+                        <div class="mb-5 max-w-xs">
+                            <label for="preferred_date" class="block text-xs font-semibold text-slate-700 mb-1.5">Select Date *</label>
+                            <input type="date" name="preferred_date" id="preferred_date" x-model="preferredDate"
+                                   min="{{ date('Y-m-d') }}"
+                                   class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('preferred_date') border-red-500 @enderror"
+                                   required>
+                            @error('preferred_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+
+                        <input type="hidden" name="preferred_time" :value="preferredTime" required>
+
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+                                    <i class="fas fa-sun text-amber-500"></i> Morning Chamber (10:00 AM – 2:00 PM)
+                                </p>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                    <template x-for="slot in morningSlots" :key="slot.val">
+                                        <button type="button" @click="preferredTime = slot.val"
+                                                class="py-2.5 px-3 rounded-xl text-xs font-bold border transition"
+                                                :class="preferredTime === slot.val ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-primary-400 hover:bg-primary-50/40'"
+                                                x-text="slot.label"></button>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+                                    <i class="fas fa-moon text-indigo-500"></i> Evening Chamber (4:30 PM – 8:30 PM)
+                                </p>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                    <template x-for="slot in eveningSlots" :key="slot.val">
+                                        <button type="button" @click="preferredTime = slot.val"
+                                                class="py-2.5 px-3 rounded-xl text-xs font-bold border transition"
+                                                :class="preferredTime === slot.val ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-primary-400 hover:bg-primary-50/40'"
+                                                x-text="slot.label"></button>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        @error('preferred_time')<p class="text-red-500 text-xs mt-2">{{ $message }}</p>@enderror
+                    </div>
+
+                    {{-- Step 4: Symptoms --}}
+                    <div class="pt-6 border-t border-slate-100">
+                        <label for="message" class="block text-xs font-semibold text-slate-700 mb-1.5">Symptoms or Notes <span class="text-slate-400 font-normal">(Optional)</span></label>
+                        <textarea name="message" id="message" rows="3"
+                                  placeholder="e.g. Toothache in lower right molar, sensitivity to cold water, routine scaling..."
+                                  class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">{{ old('message') }}</textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button type="submit" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white px-7 py-4 rounded-xl font-bold text-sm transition shadow-lg shadow-primary-600/25 flex items-center justify-center gap-2">
+                            <i class="fas fa-calendar-check"></i>
+                            Confirm Appointment Request
+                        </button>
+                        <a href="tel:{{ $clinicPhoneDigits }}" class="sm:w-auto flex items-center justify-center gap-2 border border-slate-300 text-slate-700 hover:bg-slate-50 px-6 py-4 rounded-xl font-bold text-sm transition">
+                            <i class="fas fa-phone text-primary-600 text-xs"></i>
+                            Call {{ $clinicPhone }}
+                        </a>
+                    </div>
+                </form>
             </div>
-            <div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl">
-                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <i class="fas fa-clock text-primary-600 text-lg"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-gray-900">Visiting Hours</h3>
-                    <p class="text-sm text-gray-500">Morning: 10 AM – 2 PM</p>
-                    <p class="text-sm text-gray-500">Evening: 4 PM – 8 PM</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-4 p-5 bg-primary-50 rounded-xl border border-primary-100">
-                <div class="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <i class="fas fa-phone text-white text-lg"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-gray-900">Quick Appointment</h3>
-                    <a href="tel:{{ $contactInfo->phone ?? '' }}" class="text-lg font-bold text-primary-600">{{ $contactInfo->phone ?? '01638209228' }}</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-{{-- Appointment Form --}}
-<section id="appointment-form" class="py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
-            <div class="text-center mb-10">
-                <h2 class="text-2xl font-bold text-gray-900 mb-2">Request an Appointment</h2>
-                <p class="text-gray-600">Fill out the form below and we will contact you to confirm your appointment.</p>
-            </div>
-
-            <form action="{{ route('appointment.store') }}" method="POST">
-                @csrf
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {{-- Patient Name --}}
-                    <div>
-                        <label for="patient_name" class="block text-sm font-medium text-gray-700 mb-2">Patient Name *</label>
-                        <input type="text" name="patient_name" id="patient_name" value="{{ old('patient_name') }}"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('patient_name') border-red-500 @enderror"
-                            required>
-                        @error('patient_name')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
+            {{-- Live Booking Summary Sidebar --}}
+            <div class="lg:col-span-4 space-y-5 sticky top-24">
+                <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                        <h3 class="font-bold text-base">Appointment Summary</h3>
+                        <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold">Live Preview</span>
                     </div>
 
-                    {{-- Phone --}}
-                    <div>
-                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
-                        <input type="text" name="phone" id="phone" value="{{ old('phone') }}"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('phone') border-red-500 @enderror"
-                            placeholder="01XXXXXXXXX"
-                            required>
-                        @error('phone')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
+                    <dl class="space-y-3.5 py-5 text-sm">
+                        <div class="flex justify-between gap-2">
+                            <dt class="text-slate-400">Patient</dt>
+                            <dd class="font-semibold text-right" x-text="patientName || 'Your Name'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <dt class="text-slate-400">Specialist</dt>
+                            <dd class="font-semibold text-right text-primary-300" x-text="selectedDoctor ? selectedDoctor.name : 'Not selected'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <dt class="text-slate-400">Service</dt>
+                            <dd class="font-semibold text-right" x-text="serviceName || 'General Consultation'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <dt class="text-slate-400">Date</dt>
+                            <dd class="font-semibold text-right" x-text="preferredDate || 'Select date'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <dt class="text-slate-400">Time Slot</dt>
+                            <dd class="font-bold text-right text-amber-300" x-text="timeLabel"></dd>
+                        </div>
+                    </dl>
 
-                    {{-- Email --}}
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                        <input type="email" name="email" id="email" value="{{ old('email') }}"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('email') border-red-500 @enderror">
-                        @error('email')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    {{-- Doctor --}}
-                    <div>
-                        <label for="doctor_id" class="block text-sm font-medium text-gray-700 mb-2">Select Doctor *</label>
-                        <select name="doctor_id" id="doctor_id"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('doctor_id') border-red-500 @enderror"
-                            required>
-                            <option value="">Choose a doctor</option>
-                            @foreach($doctors as $doctor)
-                                <option value="{{ $doctor->id }}" {{ old('doctor_id', $doctors->first()->id ?? '') == $doctor->id ? 'selected' : '' }}>
-                                    {{ $doctor->name }} — {{ $doctor->specialization }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('doctor_id')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    {{-- Department --}}
-                    <div>
-                        <label for="department" class="block text-sm font-medium text-gray-700 mb-2">Service Type</label>
-                        <select name="department" id="department"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('department') border-red-500 @enderror">
-                            <option value="">Select a service</option>
-                            <option value="Dental Consultation" {{ old('department') == 'Dental Consultation' ? 'selected' : '' }}>Dental Consultation</option>
-                            <option value="Oral Care" {{ old('department') == 'Oral Care' ? 'selected' : '' }}>Oral Care</option>
-                            <option value="Dental Treatment" {{ old('department') == 'Dental Treatment' ? 'selected' : '' }}>Dental Treatment</option>
-                            <option value="Dental Surgery" {{ old('department') == 'Dental Surgery' ? 'selected' : '' }}>Dental Surgery</option>
-                        </select>
-                        @error('department')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    {{-- Preferred Date --}}
-                    <div>
-                        <label for="preferred_date" class="block text-sm font-medium text-gray-700 mb-2">Preferred Date *</label>
-                        <input type="date" name="preferred_date" id="preferred_date" value="{{ old('preferred_date') }}"
-                            min="{{ date('Y-m-d') }}"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_date') border-red-500 @enderror"
-                            required>
-                        @error('preferred_date')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    {{-- Preferred Time --}}
-                    <div>
-                        <label for="preferred_time" class="block text-sm font-medium text-gray-700 mb-2">Preferred Time *</label>
-                        <select name="preferred_time" id="preferred_time"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_time') border-red-500 @enderror"
-                            required>
-                            <option value="">Select time</option>
-                            <optgroup label="Morning (10:00 AM – 2:00 PM)">
-                                <option value="10:00" {{ old('preferred_time') == '10:00' ? 'selected' : '' }}>10:00 AM</option>
-                                <option value="10:30" {{ old('preferred_time') == '10:30' ? 'selected' : '' }}>10:30 AM</option>
-                                <option value="11:00" {{ old('preferred_time') == '11:00' ? 'selected' : '' }}>11:00 AM</option>
-                                <option value="11:30" {{ old('preferred_time') == '11:30' ? 'selected' : '' }}>11:30 AM</option>
-                                <option value="12:00" {{ old('preferred_time') == '12:00' ? 'selected' : '' }}>12:00 PM</option>
-                                <option value="12:30" {{ old('preferred_time') == '12:30' ? 'selected' : '' }}>12:30 PM</option>
-                                <option value="13:00" {{ old('preferred_time') == '13:00' ? 'selected' : '' }}>1:00 PM</option>
-                                <option value="13:30" {{ old('preferred_time') == '13:30' ? 'selected' : '' }}>1:30 PM</option>
-                            </optgroup>
-                            <optgroup label="Evening (4:00 PM – 8:00 PM)">
-                                <option value="16:00" {{ old('preferred_time') == '16:00' ? 'selected' : '' }}>4:00 PM</option>
-                                <option value="16:30" {{ old('preferred_time') == '16:30' ? 'selected' : '' }}>4:30 PM</option>
-                                <option value="17:00" {{ old('preferred_time') == '17:00' ? 'selected' : '' }}>5:00 PM</option>
-                                <option value="17:30" {{ old('preferred_time') == '17:30' ? 'selected' : '' }}>5:30 PM</option>
-                                <option value="18:00" {{ old('preferred_time') == '18:00' ? 'selected' : '' }}>6:00 PM</option>
-                                <option value="18:30" {{ old('preferred_time') == '18:30' ? 'selected' : '' }}>6:30 PM</option>
-                                <option value="19:00" {{ old('preferred_time') == '19:00' ? 'selected' : '' }}>7:00 PM</option>
-                                <option value="19:30" {{ old('preferred_time') == '19:30' ? 'selected' : '' }}>7:30 PM</option>
-                            </optgroup>
-                        </select>
-                        @error('preferred_time')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    {{-- Message --}}
-                    <div class="md:col-span-2">
-                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message / Symptoms</label>
-                        <textarea name="message" id="message" rows="4"
-                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('message') border-red-500 @enderror"
-                            placeholder="Describe your dental concern or reason for visit...">{{ old('message') }}</textarea>
-                        @error('message')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
+                    <div class="pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p class="flex items-start gap-2"><i class="fas fa-location-dot text-primary-400 mt-0.5"></i><span>{{ $clinicAddress }}</span></p>
+                        <p class="flex items-center gap-2"><i class="fas fa-circle-info text-primary-400"></i><span>Our front desk will call/SMS you to confirm your serial number.</span></p>
                     </div>
                 </div>
 
-                <div class="mt-8 flex flex-col sm:flex-row gap-4">
-                    <button type="submit" class="flex-1 bg-primary-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-primary-700 transition">
-                        Submit Appointment Request
-                    </button>
-                    <a href="tel:{{ $contactInfo->phone ?? '' }}" class="sm:w-auto flex items-center justify-center gap-2 border-2 border-primary-600 text-primary-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-primary-50 transition">
-                        <i class="fas fa-phone text-sm"></i>
-                        Call Instead
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5">
+                    <h4 class="font-bold text-slate-900 text-sm mb-2">Need Urgent Toothache Help?</h4>
+                    <p class="text-xs text-slate-500 mb-3">For severe tooth pain, facial swelling, or broken tooth emergencies, call our clinic desk directly.</p>
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="inline-flex items-center gap-2 text-sm font-bold text-primary-600 hover:text-primary-700">
+                        <i class="fas fa-phone-volume"></i> {{ $clinicPhone }}
                     </a>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
 </section>

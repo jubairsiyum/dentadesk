@@ -1,146 +1,101 @@
 @extends('layouts.frontend')
 
-@section('title', 'About Us - DentaDesk Dental Clinic')
+@section('title', 'About DentaDesk Dental Care — Jamalpur, Bangladesh')
 
 @section('content')
-{{-- Page Header --}}
-<section class="bg-primary-700 py-20">
+@php
+    $clinicPhone = $contactInfo->phone ?? '01638-209228';
+    $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
+    $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+@endphp
+
+<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">About Us</h1>
-        <nav class="flex justify-center gap-2 text-primary-200">
-            <a href="{{ route('home') }}" class="hover:text-white">Home</a>
-            <span>/</span>
-            <span class="text-white">About Us</span>
-        </nav>
+        <span class="inline-block text-primary-300 text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full mb-3">Who We Are</span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">About DentaDesk Dental Care</h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Delivering ethical, hospital-grade dentistry to families across Jamalpur and Mymensingh Division with modern digital technology.</p>
     </div>
 </section>
 
-{{-- About Content --}}
-<section class="py-16">
+<section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <span class="text-primary-600 font-semibold text-sm uppercase tracking-wider">About the Clinic</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-6">DentaDesk Dental Clinic</h2>
-                <p class="text-gray-600 leading-relaxed mb-6">
-                    DentaDesk Dental Clinic is a professional dental clinic located at Patgram Road, Jamalpur. We are committed to providing quality dental care services to our community with modern techniques and a patient-first approach.
+                <span class="text-primary-600 font-bold text-xs uppercase tracking-widest">Our Story</span>
+                <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mt-2 mb-5">Modern Dental Care, Rooted in Trust</h2>
+                <p class="text-slate-600 leading-relaxed mb-4 text-sm sm:text-base">
+                    Located at {{ $clinicAddress }}, DentaDesk Dental Care was founded to bring Dhaka-standard clinical dentistry closer to the people of Jamalpur and neighboring upazilas — without compromising on sterilization, diagnostics, or compassionate patient communication.
                 </p>
-                <p class="text-gray-600 leading-relaxed mb-6">
-                    Our clinic offers a full range of dental services including consultations, oral care, dental treatments, and surgical procedures — all delivered by our experienced dental surgeon in a clean, comfortable environment.
+                <p class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base">
+                    Our multidisciplinary team of BMDC-registered dental surgeons covers everything from preventive ultrasonic scaling and painless single-sitting rotary root canals to orthodontic braces, Zirconia crowns, wisdom tooth surgery, and dental implants.
                 </p>
-                <div class="flex items-center gap-4 p-5 bg-primary-50 rounded-xl">
-                    <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
-                        <i class="fas fa-phone text-primary-600"></i>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="p-4 rounded-xl bg-primary-50/70 border border-primary-100">
+                        <p class="text-2xl font-extrabold text-primary-700">9+ Yrs</p>
+                        <p class="text-xs text-slate-600 mt-0.5">Clinical Leadership</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <p class="text-2xl font-extrabold text-slate-900">4 Specialists</p>
+                        <p class="text-xs text-slate-600 mt-0.5">BMDC Registered Team</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ route('appointment.create') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-bold text-sm transition inline-flex items-center gap-2">
+                        <i class="fas fa-calendar-check text-xs"></i> Book Appointment
+                    </a>
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="border border-slate-300 text-slate-700 hover:bg-slate-50 px-6 py-3 rounded-xl font-bold text-sm transition inline-flex items-center gap-2">
+                        <i class="fas fa-phone text-primary-600 text-xs"></i> {{ $clinicPhone }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt="DentaDesk Dental Clinic" class="rounded-2xl shadow-xl w-full object-cover">
+                <div class="absolute -bottom-5 -left-5 hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-slate-100">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i class="fas fa-shield-virus text-lg"></i>
                     </div>
                     <div>
-                        <p class="text-sm text-gray-500">For appointments</p>
-                        <a href="tel:{{ $contactInfo->phone ?? '' }}" class="text-lg font-semibold text-gray-900">{{ $contactInfo->phone ?? '01638209228' }}</a>
+                        <p class="text-xs font-bold text-slate-900">Class-B Autoclave Verified</p>
+                        <p class="text-[11px] text-slate-500">100% sealed sterile instruments</p>
                     </div>
                 </div>
-            </div>
-            <div class="relative">
-                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="Dental clinic" class="rounded-2xl shadow-xl w-full">
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Doctor Profile --}}
-<section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="order-2 lg:order-1">
-                <div class="bg-white p-8 rounded-2xl shadow-sm">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-user-doctor text-primary-600 text-2xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-900">Dr. Sher Shah</h3>
-                            <p class="text-primary-600 font-medium">Dental Surgeon</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i class="fas fa-graduation-cap text-primary-600 text-xs"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-gray-900">Qualification</p>
-                                <p class="text-sm text-gray-500">Bachelor of Dental Surgery (BDS)</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i class="fas fa-id-card text-primary-600 text-xs"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-gray-900">BMDC Registration</p>
-                                <p class="text-sm text-gray-500">Reg. No: 10448</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i class="fas fa-building-columns text-primary-600 text-xs"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-gray-900">Education</p>
-                                <p class="text-sm text-gray-500">Sylhet MAG Osmani Medical College</p>
-                                <p class="text-sm text-gray-500">Mymensingh Medical College</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 bg-primary-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i class="fas fa-clock text-primary-600 text-xs"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm font-medium text-gray-900">Visiting Hours</p>
-                                <p class="text-sm text-gray-500">Morning: 10:00 AM – 2:00 PM</p>
-                                <p class="text-sm text-gray-500">Evening: 4:00 PM – 8:00 PM</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="order-1 lg:order-2">
-                <span class="text-primary-600 font-semibold text-sm uppercase tracking-wider">About the Doctor</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-6">Dr. Sher Shah, BDS</h2>
-                <p class="text-gray-600 leading-relaxed mb-6">
-                    Dr. Sher Shah is a qualified Dental Surgeon registered with the Bangladesh Medical and Dental Council. He completed his Bachelor of Dental Surgery (BDS) from Sylhet MAG Osmani Medical College and Mymensingh Medical College.
-                </p>
-                <p class="text-gray-600 leading-relaxed mb-6">
-                    With a deep commitment to oral health and patient care, Dr. Shah provides comprehensive dental services at DentaDesk Dental Clinic. His approach combines modern dental techniques with a gentle, patient-focused experience — ensuring every visit is comfortable and effective.
-                </p>
-                <a href="{{ route('appointment.create') }}" class="bg-primary-600 text-white px-7 py-3 text-sm font-semibold rounded-lg hover:bg-primary-700 transition inline-flex items-center gap-2">
-                    <i class="fas fa-calendar-check text-xs"></i>
-                    Book Appointment
-                </a>
             </div>
         </div>
     </div>
 </section>
 
 {{-- Mission & Vision --}}
-<section class="py-16 bg-white">
+<section class="py-16 bg-slate-50/70 border-t border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-gray-50 p-8 rounded-2xl">
-                <div class="w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center mb-6">
-                    <i class="fas fa-bullseye text-primary-600 text-xl"></i>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="w-12 h-12 bg-primary-50 text-primary-600 rounded-xl flex items-center justify-center mb-5">
+                    <i class="fas fa-bullseye text-xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    To provide accessible, affordable, and quality dental care to the people of Jamalpur and surrounding areas. We are dedicated to improving oral health through professional treatment, patient education, and a welcoming clinic environment.
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Our Mission</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    To make modern, painless, and ethically priced dental care accessible to every family in Jamalpur and surrounding districts through digital records and genuine patient education.
                 </p>
             </div>
-            <div class="bg-gray-50 p-8 rounded-2xl">
-                <div class="w-14 h-14 bg-primary-100 rounded-xl flex items-center justify-center mb-6">
-                    <i class="fas fa-eye text-primary-600 text-xl"></i>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="w-12 h-12 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center mb-5">
+                    <i class="fas fa-eye text-xl"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
-                <p class="text-gray-600 leading-relaxed">
-                    To be the most trusted dental care provider in Jamalpur, recognized for clinical excellence, honest patient care, and a commitment to building healthier smiles across our community.
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Our Vision</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    To set the regional benchmark for sterile dental care, specialist-led oral surgery, and transparent digital patient experience in Bangladesh.
+                </p>
+            </div>
+            <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-5">
+                    <i class="fas fa-heart-pulse text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-3">Patient Promise</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Clear explanations in Bangla or English, written BDT estimates before treatment, digital tooth charts, and attentive post-procedure follow-up.
                 </p>
             </div>
         </div>
