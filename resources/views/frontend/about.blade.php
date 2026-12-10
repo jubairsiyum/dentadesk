@@ -1,102 +1,57 @@
 @extends('layouts.frontend')
 
-@section('title', 'About DentaDesk Dental Care — Jamalpur, Bangladesh')
+@section('title', 'Our Chamber — DentaDesk Dental Care')
 
 @section('content')
 @php
     $clinicPhone = $contactInfo->phone ?? '01638-209228';
     $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
-    $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+    $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000';
 @endphp
 
-<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-block text-primary-300 text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full mb-3">Who We Are</span>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">About DentaDesk Dental Care</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Delivering ethical, hospital-grade dentistry to families across Jamalpur and Mymensingh Division with modern digital technology.</p>
+<section class="bg-warm-50 border-b border-stone-200 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-medium text-clinic-700 uppercase tracking-wide mb-2">About Us</p>
+        <h1 class="font-serif text-3xl sm:text-4xl text-stone-900 tracking-tight mb-2">A calm, clean dental chamber in Jamalpur</h1>
+        <p class="text-sm sm:text-base text-stone-600 max-w-2xl">Good dentistry starts with listening carefully, keeping instruments spotless, and being honest about what a patient actually needs.</p>
     </div>
 </section>
 
-<section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-                <span class="text-primary-600 font-bold text-xs uppercase tracking-widest">Our Story</span>
-                <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mt-2 mb-5">Modern Dental Care, Rooted in Trust</h2>
-                <p class="text-slate-600 leading-relaxed mb-4 text-sm sm:text-base">
-                    Located at {{ $clinicAddress }}, DentaDesk Dental Care was founded to bring Dhaka-standard clinical dentistry closer to the people of Jamalpur and neighboring upazilas — without compromising on sterilization, diagnostics, or compassionate patient communication.
+<section class="py-14 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-4">
+                <h2 class="font-serif text-2xl sm:text-3xl text-stone-900">Why we built DentaDesk</h2>
+                <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                    Located at {{ $clinicAddress }}, DentaDesk Dental Care was started so families in Jamalpur and nearby upazilas would not have to travel to Dhaka just for a painless root canal, a properly fitted Zirconia crown, or orthodontic braces.
                 </p>
-                <p class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base">
-                    Our multidisciplinary team of BMDC-registered dental surgeons covers everything from preventive ultrasonic scaling and painless single-sitting rotary root canals to orthodontic braces, Zirconia crowns, wisdom tooth surgery, and dental implants.
+                <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                    Every visit begins with a proper check-up and, when needed, a low-radiation digital RVG X-ray shown right on screen. We explain your options in Bangla or English and share a clear BDT fee before starting any treatment.
                 </p>
-
-                <div class="grid grid-cols-2 gap-4 mb-6">
-                    <div class="p-4 rounded-xl bg-primary-50/70 border border-primary-100">
-                        <p class="text-2xl font-extrabold text-primary-700">9+ Yrs</p>
-                        <p class="text-xs text-slate-600 mt-0.5">Clinical Leadership</p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <p class="text-2xl font-extrabold text-slate-900">4 Specialists</p>
-                        <p class="text-xs text-slate-600 mt-0.5">BMDC Registered Team</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-3">
-                    <a href="{{ route('appointment.create') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-bold text-sm transition inline-flex items-center gap-2">
-                        <i class="fas fa-calendar-check text-xs"></i> Book Appointment
-                    </a>
-                    <a href="tel:{{ $clinicPhoneDigits }}" class="border border-slate-300 text-slate-700 hover:bg-slate-50 px-6 py-3 rounded-xl font-bold text-sm transition inline-flex items-center gap-2">
-                        <i class="fas fa-phone text-primary-600 text-xs"></i> {{ $clinicPhone }}
-                    </a>
+                <div class="pt-3 flex flex-wrap gap-3">
+                    <a href="{{ route('appointment.create') }}" class="bg-clinic-700 hover:bg-clinic-800 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition">Book a Serial</a>
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="border border-stone-300 text-stone-800 px-5 py-2.5 rounded-lg text-sm font-medium">Call {{ $clinicPhone }}</a>
                 </div>
             </div>
-
-            <div class="relative">
-                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80" alt="DentaDesk Dental Clinic" class="rounded-2xl shadow-xl w-full object-cover">
-                <div class="absolute -bottom-5 -left-5 hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-slate-100">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                        <i class="fas fa-shield-virus text-lg"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-slate-900">Class-B Autoclave Verified</p>
-                        <p class="text-[11px] text-slate-500">100% sealed sterile instruments</p>
-                    </div>
+            <div class="lg:col-span-6">
+                <div class="rounded-xl overflow-hidden border border-stone-200">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1000&q=80" alt="DentaDesk Dental Care" class="w-full h-80 object-cover">
                 </div>
             </div>
         </div>
-    </div>
-</section>
 
-{{-- Mission & Vision --}}
-<section class="py-16 bg-slate-50/70 border-t border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
-                <div class="w-12 h-12 bg-primary-50 text-primary-600 rounded-xl flex items-center justify-center mb-5">
-                    <i class="fas fa-bullseye text-xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Our Mission</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    To make modern, painless, and ethically priced dental care accessible to every family in Jamalpur and surrounding districts through digital records and genuine patient education.
-                </p>
+        <div class="mt-14 pt-12 border-t border-stone-200 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-base font-semibold text-stone-900 mb-2">Strict Sterilization</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">Every handpiece and surgical tool is ultrasonically cleaned and sealed in Class-B autoclave packets opened right in front of you.</p>
             </div>
-            <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
-                <div class="w-12 h-12 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center mb-5">
-                    <i class="fas fa-eye text-xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Our Vision</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    To set the regional benchmark for sterile dental care, specialist-led oral surgery, and transparent digital patient experience in Bangladesh.
-                </p>
+            <div>
+                <h3 class="text-base font-semibold text-stone-900 mb-2">Digital Patient Records</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">Your tooth chart, X-rays, prescriptions, and treatment history stay organized so follow-ups are always smooth.</p>
             </div>
-            <div class="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
-                <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center mb-5">
-                    <i class="fas fa-heart-pulse text-xl"></i>
-                </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Patient Promise</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    Clear explanations in Bangla or English, written BDT estimates before treatment, digital tooth charts, and attentive post-procedure follow-up.
-                </p>
+            <div>
+                <h3 class="text-base font-semibold text-stone-900 mb-2">Fair, Clear Pricing</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">No surprise charges. We accept Cash, bKash, Nagad, and cards, with monthly installments for braces and implants.</p>
             </div>
         </div>
     </div>
