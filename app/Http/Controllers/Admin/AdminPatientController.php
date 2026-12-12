@@ -38,7 +38,13 @@ class AdminPatientController extends Controller
 
     public function show(Patient $patient)
     {
-        $patient->load('appointments.doctor');
+        $patient->load([
+            'appointments' => fn($q) => $q->with('doctor')->orderByDesc('preferred_date'),
+            'prescriptions' => fn($q) => $q->with(['items', 'doctor'])->orderByDesc('prescription_date'),
+            'treatments' => fn($q) => $q->with('doctor')->orderByDesc('treatment_date'),
+            'invoices' => fn($q) => $q->orderByDesc('invoice_date'),
+            'toothRecords',
+        ]);
 
         return view('admin.patients.show', compact('patient'));
     }

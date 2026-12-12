@@ -64,11 +64,31 @@
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('prescription_date') border-red-500 @enderror">
                         @error('prescription_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+                    <div>
+                        <label for="tooth_number" class="block text-sm font-medium text-gray-700 mb-1">Affected Tooth Number(s)</label>
+                        <input type="text" name="tooth_number" id="tooth_number" value="{{ old('tooth_number', $prescription->tooth_number) }}" placeholder="e.g. #46"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    </div>
                     <div class="sm:col-span-2">
-                        <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
-                        <textarea name="notes" id="notes" rows="3" placeholder="Additional notes or instructions..."
+                        <label for="diagnosis" class="block text-sm font-medium text-gray-700 mb-1">Diagnosis / Teeth Problem</label>
+                        <input type="text" name="diagnosis" id="diagnosis" value="{{ old('diagnosis', $prescription->diagnosis) }}" placeholder="e.g. Pulpitis on #46"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Clinical Advice / Notes</label>
+                        <textarea name="notes" id="notes" rows="2" placeholder="Additional notes or instructions..."
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('notes') border-red-500 @enderror">{{ old('notes', $prescription->notes) }}</textarea>
                         @error('notes')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="follow_up_date" class="block text-sm font-medium text-amber-800 mb-1">Next Follow-Up Date</label>
+                        <input type="date" name="follow_up_date" id="follow_up_date" value="{{ old('follow_up_date', $prescription->follow_up_date?->format('Y-m-d')) }}"
+                            class="w-full border border-amber-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div>
+                        <label for="follow_up_notes" class="block text-sm font-medium text-amber-800 mb-1">Follow-Up Purpose / Instructions</label>
+                        <input type="text" name="follow_up_notes" id="follow_up_notes" value="{{ old('follow_up_notes', $prescription->follow_up_notes) }}" placeholder="e.g. 2nd sitting RCT..."
+                            class="w-full border border-amber-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500">
                     </div>
                 </div>
             </div>

@@ -1,102 +1,125 @@
 @extends('layouts.admin')
 
-@section('title', 'New Prescription')
+@section('title', 'Write Prescription & Next Follow-Up')
 
 @section('content')
-<div class="mb-6 md:mb-8">
-    <a href="{{ route('admin.prescriptions.index') }}" class="text-primary-600 hover:text-primary-700 text-sm font-medium inline-flex items-center gap-1 mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Prescriptions
+<div class="mb-6">
+    <a href="{{ $selectedAppointment ? route('admin.appointments.show', $selectedAppointment) : route('admin.prescriptions.index') }}" class="text-primary-600 hover:text-primary-700 text-xs font-semibold inline-flex items-center gap-1 mb-2">
+        <i class="fas fa-arrow-left"></i> {{ $selectedAppointment ? 'Back to Consultation' : 'Back to Prescriptions' }}
     </a>
-    <h1 class="text-xl md:text-2xl font-bold text-gray-900">New Prescription</h1>
-    <p class="text-gray-600 text-sm">Create a new prescription for a patient</p>
+    <h1 class="text-xl md:text-2xl font-bold text-slate-900">Write Doctor Prescription & Next Follow-Up</h1>
+    <p class="text-slate-500 text-sm">Record diagnosis, prescribed medications, and schedule the patient's next follow-up date</p>
 </div>
 
-<form action="{{ route('admin.prescriptions.store') }}" method="POST" id="prescription-form">
+<form action="{{ route('admin.prescriptions.store') }}" method="POST" id="prescription-form" x-data="{
+    setFollowUpDays(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        this.$refs.followUpDate.value = d.toISOString().split('T')[0];
+    }
+}">
     @csrf
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-        <div class="lg:col-span-2 space-y-4 md:space-y-6">
-            {{-- Basic Information --}}
-            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Prescription Details</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 space-y-5">
+            {{-- Basic Information & Diagnosis --}}
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+                <h2 class="text-base font-bold text-slate-900 mb-4">Patient, Doctor & Dental Diagnosis</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="sm:col-span-2">
-                        <label for="patient_id" class="block text-sm font-medium text-gray-700 mb-1">Patient <span class="text-red-500">*</span></label>
-                        <select name="patient_id" id="patient_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('patient_id') border-red-500 @enderror">
+                        <label for="patient_id" class="block text-xs font-semibold text-slate-700 mb-1">Patient <span class="text-red-500">*</span></label>
+                        <select name="patient_id" id="patient_id" required
+                                onchange="window.location.href='{{ route('admin.prescriptions.create') }}?patient_id=' + this.value + '{{ $selectedAppointmentId ? '&appointment_id='.$selectedAppointmentId : '' }}'"
+                                class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 @error('patient_id') border-red-500 @enderror">
                             <option value="">Select Patient</option>
                             @foreach($patients as $patient)
                                 <option value="{{ $patient->id }}" {{ old('patient_id', $selectedPatientId) == $patient->id ? 'selected' : '' }}>
-                                    {{ $patient->patient_id }} - {{ $patient->name }} ({{ $patient->phone }})
+                                    {{ $patient->patient_id }} — {{ $patient->name }} ({{ $patient->phone }})
                                 </option>
                             @endforeach
                         </select>
                         @error('patient_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+
                     <div>
-                        <label for="doctor_id" class="block text-sm font-medium text-gray-700 mb-1">Doctor <span class="text-red-500">*</span></label>
-                        <select name="doctor_id" id="doctor_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('doctor_id') border-red-500 @enderror">
+                        <label for="doctor_id" class="block text-xs font-semibold text-slate-700 mb-1">Prescribing Doctor <span class="text-red-500">*</span></label>
+                        <select name="doctor_id" id="doctor_id" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 @error('doctor_id') border-red-500 @enderror">
                             <option value="">Select Doctor</option>
                             @foreach($doctors as $doctor)
-                                <option value="{{ $doctor->id }}" {{ old('doctor_id') == $doctor->id ? 'selected' : '' }}>{{ $doctor->name }}</option>
+                                <option value="{{ $doctor->id }}" {{ old('doctor_id', $selectedAppointment?->doctor_id) == $doctor->id ? 'selected' : '' }}>{{ $doctor->name }}</option>
                             @endforeach
                         </select>
                         @error('doctor_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+
                     <div>
-                        <label for="appointment_id" class="block text-sm font-medium text-gray-700 mb-1">Appointment</label>
-                        <select name="appointment_id" id="appointment_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('appointment_id') border-red-500 @enderror">
+                        <label for="appointment_id" class="block text-xs font-semibold text-slate-700 mb-1">Linked Appointment</label>
+                        <select name="appointment_id" id="appointment_id" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
                             <option value="">Select Appointment (optional)</option>
                             @foreach($appointments as $appointment)
                                 <option value="{{ $appointment->id }}" {{ old('appointment_id', $selectedAppointmentId) == $appointment->id ? 'selected' : '' }}>
-                                    {{ $appointment->preferred_date->format('M d, Y') }} - {{ $appointment->patient_name ?? $appointment->patient->name ?? 'N/A' }}
+                                    {{ $appointment->preferred_date->format('d M Y') }} — {{ $appointment->patient_name }} ({{ $appointment->doctor->name ?? '' }})
                                 </option>
                             @endforeach
                         </select>
-                        @error('appointment_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+
                     <div>
-                        <label for="prescription_date" class="block text-sm font-medium text-gray-700 mb-1">Prescription Date <span class="text-red-500">*</span></label>
+                        <label for="prescription_date" class="block text-xs font-semibold text-slate-700 mb-1">Prescription Date <span class="text-red-500">*</span></label>
                         <input type="date" name="prescription_date" id="prescription_date" value="{{ old('prescription_date', date('Y-m-d')) }}" required
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('prescription_date') border-red-500 @enderror">
-                        @error('prescription_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
                     </div>
+
+                    <div>
+                        <label for="tooth_number" class="block text-xs font-semibold text-slate-700 mb-1">Affected Tooth Number(s)</label>
+                        <input type="text" name="tooth_number" id="tooth_number" value="{{ old('tooth_number', $selectedAppointment?->tooth_number) }}"
+                            placeholder="e.g. #46, #14, Lower Right Molar"
+                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                    </div>
+
                     <div class="sm:col-span-2">
-                        <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
-                        <textarea name="notes" id="notes" rows="3" placeholder="Additional notes or instructions..."
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('notes') border-red-500 @enderror">{{ old('notes') }}</textarea>
-                        @error('notes')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        <label for="diagnosis" class="block text-xs font-semibold text-slate-700 mb-1">Diagnosis / Teeth Problem</label>
+                        <input type="text" name="diagnosis" id="diagnosis" value="{{ old('diagnosis', $selectedAppointment?->dental_problem) }}"
+                            placeholder="e.g. Acute Apical Periodontitis on #46 — 1st Sitting Rotary RCT completed"
+                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="notes" class="block text-xs font-semibold text-slate-700 mb-1">Clinical Advice / Post-Op Instructions</label>
+                        <textarea name="notes" id="notes" rows="2" placeholder="e.g. Avoid chewing hard food on right side. Warm saline rinse 3 times daily..."
+                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-primary-500">{{ old('notes', $selectedAppointment?->clinical_notes) }}</textarea>
                     </div>
                 </div>
             </div>
 
             {{-- Medicine Items --}}
-            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-base md:text-lg font-semibold text-gray-900">Medicine Items</h2>
-                    <button type="button" onclick="addMedicineRow()" class="bg-primary-50 text-primary-700 px-3 py-1.5 rounded-lg font-medium hover:bg-primary-100 transition text-sm inline-flex items-center gap-1.5">
+                    <h2 class="text-base font-bold text-slate-900">Prescribed Medications (Rx)</h2>
+                    <button type="button" onclick="addMedicineRow()" class="bg-primary-50 text-primary-700 px-3 py-1.5 rounded-lg font-bold hover:bg-primary-100 transition text-xs inline-flex items-center gap-1.5">
                         <i class="fas fa-plus text-xs"></i> Add Medicine
                     </button>
                 </div>
-                <div id="medicine-items" class="space-y-4">
-                    <div class="medicine-row grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3 bg-gray-50 rounded-lg relative" data-index="0">
+                <div id="medicine-items" class="space-y-3">
+                    <div class="medicine-row grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 bg-slate-50 border border-slate-200/70 rounded-xl relative" data-index="0">
                         <div class="sm:col-span-2 lg:col-span-1">
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Medicine Name <span class="text-red-500">*</span></label>
-                            <input type="text" name="items[0][medicine_name]" required placeholder="e.g. Amoxicillin"
-                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Medicine Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="items[0][medicine_name]" required placeholder="e.g. Tab. Moxacil 500mg"
+                                class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Dosage</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Dosage</label>
                             <input type="text" name="items[0][dosage]" placeholder="e.g. 500mg"
-                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                                class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Frequency</label>
-                            <input type="text" name="items[0][frequency]" placeholder="e.g. 3 times daily"
-                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Frequency</label>
+                            <input type="text" name="items[0][frequency]" placeholder="e.g. 1+0+1"
+                                class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Duration</label>
-                            <input type="text" name="items[0][duration]" placeholder="e.g. 7 days"
-                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Duration</label>
+                            <input type="text" name="items[0][duration]" placeholder="e.g. 5 Days"
+                                class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                         </div>
                         <div class="flex items-end">
                             <button type="button" onclick="removeMedicineRow(this)" class="w-full bg-red-50 text-red-700 px-3 py-2 rounded-lg font-medium hover:bg-red-100 transition text-sm" title="Remove">
@@ -104,29 +127,130 @@
                             </button>
                         </div>
                         <div class="sm:col-span-2 lg:col-span-5">
-                            <label class="block text-xs font-medium text-gray-700 mb-1">Instructions</label>
-                            <input type="text" name="items[0][instructions]" placeholder="e.g. Take after meals"
-                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Instructions</label>
+                            <input type="text" name="items[0][instructions]" placeholder="e.g. After meal"
+                                class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                         </div>
                     </div>
                 </div>
                 <p id="items-error" class="text-red-500 text-xs mt-2 hidden">At least one medicine item is required.</p>
                 @error('items')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
             </div>
+
+            {{-- Next Follow-Up Schedule (Admin Reminder Trigger) --}}
+            <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-amber-950 flex items-center gap-2">
+                            <i class="fas fa-bell text-amber-600"></i> Patient's Next Follow-Up Date (Admin Reminder)
+                        </h2>
+                        <p class="text-xs text-amber-800">Setting a date here automatically creates a call reminder for the clinic admin to call or reschedule</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <button type="button" @click="setFollowUpDays(3)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+3 Days</button>
+                        <button type="button" @click="setFollowUpDays(5)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+5 Days</button>
+                        <button type="button" @click="setFollowUpDays(7)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+7 Days</button>
+                        <button type="button" @click="setFollowUpDays(14)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+14 Days</button>
+                        <button type="button" @click="setFollowUpDays(30)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+1 Month</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="follow_up_date" class="block text-xs font-semibold text-slate-800 mb-1">Next Follow-Up Date</label>
+                        <input type="date" name="follow_up_date" id="follow_up_date" x-ref="followUpDate"
+                               value="{{ old('follow_up_date', $selectedAppointment?->next_follow_up_date?->format('Y-m-d')) }}"
+                               class="w-full border border-amber-300 bg-white rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="follow_up_notes" class="block text-xs font-semibold text-slate-800 mb-1">Next Follow-Up Purpose / Instructions</label>
+                        <input type="text" name="follow_up_notes" id="follow_up_notes"
+                               value="{{ old('follow_up_notes', $selectedAppointment?->follow_up_notes) }}"
+                               placeholder="e.g. 2nd sitting RCT obturation / Suture removal / Crown trial"
+                               class="w-full border border-amber-300 bg-white rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                    </div>
+                </div>
+            </div>
         </div>
 
-        {{-- Actions --}}
-        <div class="space-y-4 md:space-y-6">
-            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Actions</h2>
-                <div class="space-y-2">
-                    <button type="submit" class="w-full bg-primary-600 text-white px-4 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition text-sm">
-                        <i class="fas fa-save"></i> Create Prescription
+        {{-- Right Column: Submit Actions + Patient's Previous Prescriptions & Treatment History --}}
+        <div class="space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+                <h2 class="text-base font-bold text-slate-900 mb-3">Save & Print</h2>
+                <div class="space-y-2.5">
+                    <button type="submit" class="w-full bg-primary-600 text-white px-4 py-3 rounded-xl font-bold hover:bg-primary-700 transition text-sm shadow-sm">
+                        <i class="fas fa-save mr-1"></i> Save Prescription & Follow-Up
                     </button>
-                    <a href="{{ route('admin.prescriptions.index') }}" class="block w-full text-center bg-gray-200 text-gray-700 px-4 py-2.5 rounded-lg font-medium hover:bg-gray-300 transition text-sm">
+                    <a href="{{ route('admin.prescriptions.index') }}" class="block w-full text-center bg-slate-100 text-slate-700 px-4 py-2.5 rounded-xl font-semibold hover:bg-slate-200 transition text-xs">
                         Cancel
                     </a>
                 </div>
+            </div>
+
+            {{-- Patient Previous Prescriptions & Treatments Reference Panel --}}
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+                <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+                    <i class="fas fa-history text-indigo-600"></i> Patient's Past History
+                </h2>
+                @if($selectedPatient)
+                    <p class="text-xs text-slate-500 mb-3">{{ $selectedPatient->name }} ({{ $selectedPatient->patient_id }})</p>
+
+                    {{-- Medical Alerts --}}
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        @if($selectedPatient->is_diabetic)
+                            <span class="bg-red-100 text-red-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Diabetic</span>
+                        @endif
+                        @if($selectedPatient->allergies && strtolower($selectedPatient->allergies) !== 'none')
+                            <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Allergy: {{ $selectedPatient->allergies }}</span>
+                        @endif
+                        @if($selectedPatient->current_medications && strtolower($selectedPatient->current_medications) !== 'none')
+                            <span class="bg-sky-100 text-sky-800 text-[10px] font-semibold px-2 py-0.5 rounded-full">Meds: {{ $selectedPatient->current_medications }}</span>
+                        @endif
+                    </div>
+
+                    {{-- Past Prescriptions --}}
+                    <div class="mb-4">
+                        <h3 class="text-[11px] font-extrabold text-slate-500 uppercase mb-2">Previous Prescriptions ({{ $selectedPatient->prescriptions->count() }})</h3>
+                        @forelse($selectedPatient->prescriptions->take(4) as $prevRx)
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 mb-2 text-xs">
+                                <div class="flex items-center justify-between font-bold text-slate-800">
+                                    <span>{{ $prevRx->prescription_date->format('d M Y') }}</span>
+                                    <a href="{{ route('admin.prescriptions.show', $prevRx) }}" target="_blank" class="text-primary-600 hover:underline text-[11px]">View</a>
+                                </div>
+                                @if($prevRx->diagnosis)
+                                    <p class="text-[11px] text-slate-600 mt-0.5">{{ $prevRx->diagnosis }}</p>
+                                @endif
+                                <p class="text-[11px] text-slate-500 mt-1">
+                                    @foreach($prevRx->items as $it)
+                                        {{ $it->medicine_name }}{{ !$loop->last ? ', ' : '' }}
+                                    @endforeach
+                                </p>
+                            </div>
+                        @empty
+                            <p class="text-xs text-slate-400">No previous prescriptions.</p>
+                        @endforelse
+                    </div>
+
+                    {{-- Past Treatments --}}
+                    <div>
+                        <h3 class="text-[11px] font-extrabold text-slate-500 uppercase mb-2">Previous Treatments ({{ $selectedPatient->treatments->count() }})</h3>
+                        @forelse($selectedPatient->treatments->take(4) as $prevTx)
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 mb-2 text-xs">
+                                <div class="flex items-center justify-between font-bold text-slate-800">
+                                    <span>{{ $prevTx->treatment_type }}</span>
+                                    @if($prevTx->tooth_number)
+                                        <span class="text-amber-700">#{{ $prevTx->tooth_number }}</span>
+                                    @endif
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-0.5">{{ $prevTx->treatment_date->format('d M Y') }} · {{ $prevTx->doctor->name ?? '' }}</p>
+                            </div>
+                        @empty
+                            <p class="text-xs text-slate-400">No previous treatments.</p>
+                        @endforelse
+                    </div>
+                @else
+                    <p class="text-xs text-slate-400 py-4">Select a patient above to view their previous prescriptions, allergies, and dental treatment history.</p>
+                @endif
             </div>
         </div>
     </div>
@@ -139,26 +263,26 @@
     function addMedicineRow() {
         const container = document.getElementById('medicine-items');
         const html = `
-            <div class="medicine-row grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3 bg-gray-50 rounded-lg relative" data-index="${medicineIndex}">
+            <div class="medicine-row grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 bg-slate-50 border border-slate-200/70 rounded-xl relative" data-index="${medicineIndex}">
                 <div class="sm:col-span-2 lg:col-span-1">
-                    <label class="block text-xs font-medium text-gray-700 mb-1">Medicine Name <span class="text-red-500">*</span></label>
-                    <input type="text" name="items[${medicineIndex}][medicine_name]" required placeholder="e.g. Amoxicillin"
-                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Medicine Name <span class="text-red-500">*</span></label>
+                    <input type="text" name="items[${medicineIndex}][medicine_name]" required placeholder="e.g. Tab. Napa Extend"
+                        class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-gray-700 mb-1">Dosage</label>
-                    <input type="text" name="items[${medicineIndex}][dosage]" placeholder="e.g. 500mg"
-                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Dosage</label>
+                    <input type="text" name="items[${medicineIndex}][dosage]" placeholder="e.g. 665mg"
+                        class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-gray-700 mb-1">Frequency</label>
-                    <input type="text" name="items[${medicineIndex}][frequency]" placeholder="e.g. 3 times daily"
-                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Frequency</label>
+                    <input type="text" name="items[${medicineIndex}][frequency]" placeholder="e.g. 1+0+1"
+                        class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-gray-700 mb-1">Duration</label>
-                    <input type="text" name="items[${medicineIndex}][duration]" placeholder="e.g. 7 days"
-                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Duration</label>
+                    <input type="text" name="items[${medicineIndex}][duration]" placeholder="e.g. 5 Days"
+                        class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                 </div>
                 <div class="flex items-end">
                     <button type="button" onclick="removeMedicineRow(this)" class="w-full bg-red-50 text-red-700 px-3 py-2 rounded-lg font-medium hover:bg-red-100 transition text-sm" title="Remove">
@@ -166,9 +290,9 @@
                     </button>
                 </div>
                 <div class="sm:col-span-2 lg:col-span-5">
-                    <label class="block text-xs font-medium text-gray-700 mb-1">Instructions</label>
-                    <input type="text" name="items[${medicineIndex}][instructions]" placeholder="e.g. Take after meals"
-                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Instructions</label>
+                    <input type="text" name="items[${medicineIndex}][instructions]" placeholder="e.g. After meal"
+                        class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm">
                 </div>
             </div>
         `;
@@ -185,31 +309,12 @@
                 icon: 'warning',
                 title: 'Cannot Remove',
                 text: 'At least one medicine item is required.',
-                confirmButtonColor: '#1d4ed8',
+                confirmButtonColor: '#0d9488',
             });
             return;
         }
         btn.closest('.medicine-row').remove();
     }
-
-    document.getElementById('prescription-form').addEventListener('submit', function(e) {
-        const rows = document.querySelectorAll('#medicine-items .medicine-row');
-        if (rows.length === 0) {
-            e.preventDefault();
-            document.getElementById('items-error').classList.remove('hidden');
-            return;
-        }
-        let hasMedicine = false;
-        rows.forEach(function(row) {
-            if (row.querySelector('[name*="medicine_name"]').value.trim() !== '') {
-                hasMedicine = true;
-            }
-        });
-        if (!hasMedicine) {
-            e.preventDefault();
-            document.getElementById('items-error').classList.remove('hidden');
-        }
-    });
 </script>
 @endpush
 @endsection

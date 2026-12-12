@@ -22,7 +22,7 @@
         </div>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">Book Your Dental Appointment</h1>
         <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
-            Select your preferred specialist, dental treatment, and convenient morning or evening slot at DentaDesk Dental Care.
+            Select your preferred dental specialist, specify your tooth problem, and pick a convenient morning or evening slot. Returning patients are automatically linked to their previous treatment & prescription history.
         </p>
     </div>
 </section>
@@ -31,9 +31,24 @@
 <section id="appointment-form" class="py-14 bg-slate-50/70" x-data="{
     doctorId: '{{ $preDoctor }}',
     serviceName: @js($preService),
+    dentalProblem: @js(old('dental_problem', '')),
+    toothNumber: @js(old('tooth_number', '')),
+    visitType: @js(old('visit_type', 'new')),
     preferredDate: '{{ $preDate }}',
     preferredTime: '{{ $preTime }}',
     patientName: @js(old('patient_name', '')),
+    commonProblems: [
+        'Severe Toothache / Pain',
+        'Cavity / Tooth Decay',
+        'Root Canal (RCT) / Cap',
+        'Bleeding or Swollen Gums',
+        'Wisdom Tooth Pain / Swelling',
+        'Broken / Chipped Tooth',
+        'Sensitivity to Hot / Cold',
+        'Routine Scaling & Polishing',
+        'Braces / Teeth Alignment',
+        'Follow-up / Check-up Visit'
+    ],
     morningSlots: [
         { val: '10:00', label: '10:00 AM' },
         { val: '10:30', label: '10:30 AM' },
@@ -73,9 +88,12 @@
 
                     {{-- Step 1: Patient Info --}}
                     <div>
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="w-7 h-7 rounded-lg bg-primary-600 text-white text-xs font-bold flex items-center justify-center">1</span>
-                            <h2 class="text-lg font-bold text-slate-900">Patient Details</h2>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-primary-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+                                <h2 class="text-lg font-bold text-slate-900">Patient Details</h2>
+                            </div>
+                            <span class="text-xs text-slate-500 hidden sm:inline">Returning patients: enter your registered phone number</span>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
@@ -94,6 +112,33 @@
                                        required>
                                 @error('phone')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="age" class="block text-xs font-semibold text-slate-700 mb-1.5">Age <span class="text-slate-400 font-normal">(Yrs)</span></label>
+                                    <input type="number" name="age" id="age" value="{{ old('age') }}" min="1" max="120"
+                                           placeholder="e.g. 32"
+                                           class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="gender" class="block text-xs font-semibold text-slate-700 mb-1.5">Gender</label>
+                                    <select name="gender" id="gender"
+                                            class="w-full border border-slate-300 rounded-xl px-3 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">
+                                        <option value="">Select</option>
+                                        <option value="male" {{ old('gender') === 'male' ? 'selected' : '' }}>Male</option>
+                                        <option value="female" {{ old('gender') === 'female' ? 'selected' : '' }}>Female</option>
+                                        <option value="other" {{ old('gender') === 'other' ? 'selected' : '' }}>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="visit_type" class="block text-xs font-semibold text-slate-700 mb-1.5">Visit Type</label>
+                                <select name="visit_type" id="visit_type" x-model="visitType"
+                                        class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">
+                                    <option value="new">New Consultation</option>
+                                    <option value="follow_up">Follow-Up / Next Sitting</option>
+                                    <option value="emergency">Urgent Toothache / Emergency</option>
+                                </select>
+                            </div>
                             <div class="md:col-span-2">
                                 <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address <span class="text-slate-400 font-normal">(Optional)</span></label>
                                 <input type="email" name="email" id="email" value="{{ old('email') }}"
@@ -104,15 +149,15 @@
                         </div>
                     </div>
 
-                    {{-- Step 2: Specialist & Service --}}
+                    {{-- Step 2: Specialist & Tooth Problem --}}
                     <div class="pt-6 border-t border-slate-100">
                         <div class="flex items-center gap-3 mb-5">
                             <span class="w-7 h-7 rounded-lg bg-primary-600 text-white text-xs font-bold flex items-center justify-center">2</span>
-                            <h2 class="text-lg font-bold text-slate-900">Specialist & Treatment</h2>
+                            <h2 class="text-lg font-bold text-slate-900">Choose Doctor & Teeth Problem</h2>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div>
-                                <label for="doctor_id" class="block text-xs font-semibold text-slate-700 mb-1.5">Choose Specialist *</label>
+                                <label for="doctor_id" class="block text-xs font-semibold text-slate-700 mb-1.5">Choose Specialist Doctor *</label>
                                 <select name="doctor_id" id="doctor_id" x-model="doctorId"
                                         class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('doctor_id') border-red-500 @enderror"
                                         required>
@@ -125,7 +170,7 @@
                             </div>
 
                             <div>
-                                <label for="department" class="block text-xs font-semibold text-slate-700 mb-1.5">Dental Service</label>
+                                <label for="department" class="block text-xs font-semibold text-slate-700 mb-1.5">Dental Service / Department</label>
                                 <select name="department" id="department" x-model="serviceName"
                                         class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('department') border-red-500 @enderror">
                                     <option value="">Select a dental service</option>
@@ -134,6 +179,43 @@
                                     @endforeach
                                 </select>
                                 @error('department')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div>
+                                <label for="dental_problem" class="block text-xs font-semibold text-slate-700 mb-1.5">What is the Problem in Your Teeth?</label>
+                                <input type="text" name="dental_problem" id="dental_problem" x-model="dentalProblem"
+                                       placeholder="Select below or type problem (e.g. Molar pain)"
+                                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition @error('dental_problem') border-red-500 @enderror">
+                                @error('dental_problem')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            </div>
+
+                            <div>
+                                <label for="tooth_number" class="block text-xs font-semibold text-slate-700 mb-1.5">Affected Tooth / Area <span class="text-slate-400 font-normal">(Optional)</span></label>
+                                <select name="tooth_number" id="tooth_number" x-model="toothNumber"
+                                        class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">
+                                    <option value="">Select tooth position (if known)</option>
+                                    <option value="Upper Front Teeth (#11-#23)">Upper Front Teeth (#11–#23)</option>
+                                    <option value="Lower Front Teeth (#31-#43)">Lower Front Teeth (#31–#43)</option>
+                                    <option value="Upper Right Molar (#16-#18)">Upper Right Back Molar (#16–#18)</option>
+                                    <option value="Upper Left Molar (#26-#28)">Upper Left Back Molar (#26–#28)</option>
+                                    <option value="Lower Right Molar (#46-#48)">Lower Right Back Molar (#46–#48)</option>
+                                    <option value="Lower Left Molar (#36-#38)">Lower Left Back Molar (#36–#38)</option>
+                                    <option value="Wisdom Tooth (#18/#28/#38/#48)">Wisdom Tooth (Akbar Daat)</option>
+                                    <option value="Full Mouth">Full Mouth / Gums</option>
+                                </select>
+                            </div>
+
+                            {{-- Quick Problem Chips --}}
+                            <div class="md:col-span-2">
+                                <p class="text-[11px] font-semibold text-slate-500 mb-2">Quick Select Common Teeth Problems:</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <template x-for="prob in commonProblems" :key="prob">
+                                        <button type="button" @click="dentalProblem = prob"
+                                                class="px-3 py-1.5 rounded-lg text-xs font-medium border transition"
+                                                :class="dentalProblem === prob ? 'bg-primary-600 text-white border-primary-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-primary-400'"
+                                                x-text="prob"></button>
+                                    </template>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -188,11 +270,11 @@
                         @error('preferred_time')<p class="text-red-500 text-xs mt-2">{{ $message }}</p>@enderror
                     </div>
 
-                    {{-- Step 4: Symptoms --}}
+                    {{-- Step 4: Detailed Symptoms / Previous History Note --}}
                     <div class="pt-6 border-t border-slate-100">
-                        <label for="message" class="block text-xs font-semibold text-slate-700 mb-1.5">Symptoms or Notes <span class="text-slate-400 font-normal">(Optional)</span></label>
+                        <label for="message" class="block text-xs font-semibold text-slate-700 mb-1.5">Detailed Symptoms or Previous Treatment Note <span class="text-slate-400 font-normal">(Optional)</span></label>
                         <textarea name="message" id="message" rows="3"
-                                  placeholder="e.g. Toothache in lower right molar, sensitivity to cold water, routine scaling..."
+                                  placeholder="e.g. Throbbing pain in lower right molar for 3 days, sensitivity to cold water, or coming for 2nd sitting RCT..."
                                   class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">{{ old('message') }}</textarea>
                     </div>
 
@@ -227,8 +309,12 @@
                             <dd class="font-semibold text-right text-primary-300" x-text="selectedDoctor ? selectedDoctor.name : 'Not selected'"></dd>
                         </div>
                         <div class="flex justify-between gap-2">
-                            <dt class="text-slate-400">Service</dt>
-                            <dd class="font-semibold text-right" x-text="serviceName || 'General Consultation'"></dd>
+                            <dt class="text-slate-400">Teeth Problem</dt>
+                            <dd class="font-semibold text-right text-rose-300" x-text="dentalProblem || serviceName || 'General Consultation'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2" x-show="toothNumber">
+                            <dt class="text-slate-400">Affected Tooth</dt>
+                            <dd class="font-semibold text-right text-slate-200" x-text="toothNumber"></dd>
                         </div>
                         <div class="flex justify-between gap-2">
                             <dt class="text-slate-400">Date</dt>
@@ -241,8 +327,8 @@
                     </dl>
 
                     <div class="pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-2">
+                        <p class="flex items-start gap-2"><i class="fas fa-history text-primary-400 mt-0.5"></i><span>Returning patient? Your mobile number automatically links your past prescriptions & treatment history for the doctor.</span></p>
                         <p class="flex items-start gap-2"><i class="fas fa-location-dot text-primary-400 mt-0.5"></i><span>{{ $clinicAddress }}</span></p>
-                        <p class="flex items-center gap-2"><i class="fas fa-circle-info text-primary-400"></i><span>Our front desk will call/SMS you to confirm your serial number.</span></p>
                     </div>
                 </div>
 

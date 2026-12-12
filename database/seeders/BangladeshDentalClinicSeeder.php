@@ -157,6 +157,7 @@ class BangladeshDentalClinicSeeder extends Seeder
 
         // Only seed clinical transactional records once so re-seeding stays idempotent
         if (Patient::count() > 0) {
+            $this->populateFollowUpAndToothDetails();
             return;
         }
 
@@ -409,6 +410,69 @@ class BangladeshDentalClinicSeeder extends Seeder
 
         foreach ($messages as $m) {
             ContactMessage::create($m);
+        }
+
+        $this->populateFollowUpAndToothDetails();
+    }
+
+    protected function populateFollowUpAndToothDetails(): void
+    {
+        $now = Carbon::now();
+        $appointments = Appointment::orderBy('id')->get();
+        if ($appointments->isEmpty()) {
+            return;
+        }
+
+        $toothUpdates = [
+            0 => ['46', 'Severe pain in lower right molar (Acute Pulpitis)', 'new', $now->copy()->subMonths(4)->toDateString(), 'Zirconia crown preparation', 'completed'],
+            1 => ['11-23', 'Front upper teeth spacing & crowding', 'new', $now->copy()->addDays(2)->toDateString(), 'Monthly orthodontic wire adjustment', 'pending'],
+            2 => ['Full Mouth', 'Gum bleeding & calculus tartar', 'new', null, null, 'none'],
+            3 => ['14', 'Class II deep caries & cold sensitivity', 'new', null, null, 'none'],
+            4 => ['48', 'Impacted lower right wisdom tooth pericoronitis', 'emergency', $now->copy()->subDays(1)->toDateString(), 'Suture removal & healing check', 'pending'],
+            5 => ['Upper Arch', 'Orthodontic archwire upgrade', 'follow_up', $now->copy()->addDays(1)->toDateString(), 'Elastic chain & bracket check', 'called'],
+            6 => ['16', 'Irreversible pulpitis on upper right molar', 'emergency', $now->copy()->toDateString(), 'Post-RCT Zirconia crown measurement', 'pending'],
+            11 => ['45', 'Early occlusal caries detected on RVG', 'new', $now->copy()->toDateString(), 'Light-cure composite filling sitting', 'pending'],
+            12 => ['44-46', '3-Unit PFM Bridge trial & diabetic gum check', 'follow_up', $now->copy()->addDays(4)->toDateString(), 'Post-cementation bite & occlusion review', 'pending'],
+            13 => ['Full Arch', 'Teen orthodontic braces bonding', 'new', $now->copy()->addDays(5)->toDateString(), 'Metal braces bonding sitting', 'called'],
+            14 => ['46', 'Follow-up crown fit check for tooth #46', 'follow_up', $now->copy()->addDays(14)->toDateString(), 'Routine crown occlusion check', 'pending'],
+            15 => ['47', 'Second visit obturation for #47 RCT', 'follow_up', $now->copy()->addDays(7)->toDateString(), 'Crown preparation after RCT', 'pending'],
+            16 => ['Full Mouth', 'Ultrasonic scaling & bleeding gums', 'new', null, null, 'none'],
+            17 => ['45', 'Composite filling for #45 cavity', 'follow_up', null, null, 'none'],
+        ];
+
+        foreach ($toothUpdates as $idx => [$tooth, $problem, $visitType, $fuDate, $fuNotes, $fuStatus]) {
+            if (isset($appointments[$idx])) {
+                $appointments[$idx]->update([
+                    'tooth_number' => $tooth,
+                    'dental_problem' => $problem,
+                    'visit_type' => $visitType,
+                    'next_follow_up_date' => $fuDate,
+                    'follow_up_notes' => $fuNotes,
+                    'follow_up_status' => $fuStatus,
+                    'follow_up_called_at' => $fuStatus === 'called' ? $now->copy()->subHours(5) : null,
+                ]);
+            }
+        }
+
+        $prescriptions = Prescription::orderBy('id')->get();
+        $rxUpdates = [
+            0 => ['46', 'Acute Pulpitis on #46 — 1st Sitting Rotary RCT', $now->copy()->subMonths(4)->toDateString(), 'Zirconia Crown Preparation', 'completed'],
+            1 => ['48', 'Surgically Impacted #48 Extraction', $now->copy()->subDays(1)->toDateString(), 'Suture removal after 7 days', 'pending'],
+            2 => ['Full Mouth', 'Chronic Generalized Gingivitis', null, null, 'none'],
+            3 => ['16', 'Single-Sitting RCT on Maxillary First Molar #16', $now->copy()->toDateString(), 'Post-RCT Crown Measurement', 'pending'],
+            4 => ['47', 'Biomechanical Preparation on #47 (RCT)', $now->copy()->addDays(7)->toDateString(), 'Final Obturation & Crown Prep', 'pending'],
+        ];
+
+        foreach ($rxUpdates as $idx => [$tooth, $diag, $fuDate, $fuNotes, $fuStatus]) {
+            if (isset($prescriptions[$idx])) {
+                $prescriptions[$idx]->update([
+                    'tooth_number' => $tooth,
+                    'diagnosis' => $diag,
+                    'follow_up_date' => $fuDate,
+                    'follow_up_notes' => $fuNotes,
+                    'follow_up_status' => $fuStatus,
+                ]);
+            }
         }
     }
 }

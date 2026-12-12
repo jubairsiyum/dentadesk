@@ -133,7 +133,7 @@
 
             {{-- Appointment Details --}}
             <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Appointment Details</h2>
+                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Appointment, Teeth Problem & Follow-Up</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="doctor_id" class="block text-sm font-medium text-gray-700 mb-1">Doctor <span class="text-red-500">*</span></label>
@@ -152,6 +152,18 @@
                         @error('department')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
+                        <label for="dental_problem" class="block text-sm font-medium text-gray-700 mb-1">Teeth Problem / Chief Complaint</label>
+                        <input type="text" name="dental_problem" id="dental_problem" value="{{ old('dental_problem', $appointment->dental_problem) }}"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('dental_problem') border-red-500 @enderror">
+                        @error('dental_problem')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="tooth_number" class="block text-sm font-medium text-gray-700 mb-1">Affected Tooth / Area</label>
+                        <input type="text" name="tooth_number" id="tooth_number" value="{{ old('tooth_number', $appointment->tooth_number) }}" placeholder="e.g. #46"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('tooth_number') border-red-500 @enderror">
+                        @error('tooth_number')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
                         <label for="preferred_date" class="block text-sm font-medium text-gray-700 mb-1">Date <span class="text-red-500">*</span></label>
                         <input type="date" name="preferred_date" id="preferred_date" value="{{ old('preferred_date', $appointment->preferred_date->format('Y-m-d')) }}" required
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_date') border-red-500 @enderror">
@@ -164,6 +176,14 @@
                         @error('preferred_time')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
+                        <label for="visit_type" class="block text-sm font-medium text-gray-700 mb-1">Visit Type</label>
+                        <select name="visit_type" id="visit_type" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <option value="new" {{ old('visit_type', $appointment->visit_type) === 'new' ? 'selected' : '' }}>New Visit</option>
+                            <option value="follow_up" {{ old('visit_type', $appointment->visit_type) === 'follow_up' ? 'selected' : '' }}>Follow-Up Sitting</option>
+                            <option value="emergency" {{ old('visit_type', $appointment->visit_type) === 'emergency' ? 'selected' : '' }}>Emergency Toothache</option>
+                        </select>
+                    </div>
+                    <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Status <span class="text-red-500">*</span></label>
                         <select name="status" id="status" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('status') border-red-500 @enderror">
                             <option value="pending" {{ old('status', $appointment->status) === 'pending' ? 'selected' : '' }}>Pending</option>
@@ -173,11 +193,27 @@
                         </select>
                         @error('status')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+                    <div>
+                        <label for="next_follow_up_date" class="block text-sm font-medium text-gray-700 mb-1">Next Follow-Up Date</label>
+                        <input type="date" name="next_follow_up_date" id="next_follow_up_date" value="{{ old('next_follow_up_date', $appointment->next_follow_up_date?->format('Y-m-d')) }}"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    </div>
+                    <div>
+                        <label for="follow_up_notes" class="block text-sm font-medium text-gray-700 mb-1">Next Follow-Up Purpose</label>
+                        <input type="text" name="follow_up_notes" id="follow_up_notes" value="{{ old('follow_up_notes', $appointment->follow_up_notes) }}" placeholder="e.g. 2nd sitting RCT..."
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                    </div>
                     <div class="sm:col-span-2">
-                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                        <textarea name="message" id="message" rows="3"
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Patient Symptoms / Message</label>
+                        <textarea name="message" id="message" rows="2"
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('message') border-red-500 @enderror">{{ old('message', $appointment->message) }}</textarea>
                         @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="clinical_notes" class="block text-sm font-medium text-gray-700 mb-1">Doctor's Clinical Notes</label>
+                        <textarea name="clinical_notes" id="clinical_notes" rows="2"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('clinical_notes') border-red-500 @enderror">{{ old('clinical_notes', $appointment->clinical_notes) }}</textarea>
+                        @error('clinical_notes')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                 </div>
             </div>

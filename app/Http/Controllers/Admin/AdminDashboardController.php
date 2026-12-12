@@ -34,6 +34,10 @@ class AdminDashboardController extends Controller
         $pendingAppointments = $this->appointmentService->getPendingCount();
         $recentAppointments = $this->appointmentService->getRecentAppointments(10);
 
+        $todayRegister = $this->appointmentService->getDailyRegister(today()->toDateString());
+        $followUpStats = $this->appointmentService->getFollowUpStats();
+        $dashboardFollowUps = $this->appointmentService->getDashboardFollowUps(6);
+
         $totalPatients = Patient::count();
         $totalTreatments = $this->treatmentService->getTotalCount();
         $thisMonthTreatments = $this->treatmentService->getThisMonthCount();
@@ -67,6 +71,9 @@ class AdminDashboardController extends Controller
             'todayAppointments',
             'pendingAppointments',
             'recentAppointments',
+            'todayRegister',
+            'followUpStats',
+            'dashboardFollowUps',
             'totalPatients',
             'totalTreatments',
             'thisMonthTreatments',

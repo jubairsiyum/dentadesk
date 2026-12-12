@@ -29,21 +29,43 @@ class AdminPrescriptionController extends Controller
 
     public function create(Request $request)
     {
-        $patients = Patient::orderBy('name')->get();
+        $patients = Patient::with(['prescriptions.items', 'prescriptions.doctor', 'treatments.doctor'])
+            ->orderBy('name')
+            ->get();
         $doctors = Doctor::all();
-        $appointments = Appointment::orderBy('preferred_date', 'desc')->get();
+        $appointments = Appointment::with(['patient', 'doctor'])->orderBy('preferred_date', 'desc')->get();
         $selectedPatientId = $request->input('patient_id');
         $selectedAppointmentId = $request->input('appointment_id');
 
-        return view('admin.prescriptions.create', compact('patients', 'doctors', 'appointments', 'selectedPatientId', 'selectedAppointmentId'));
+        $selectedAppointment = $selectedAppointmentId
+            ? Appointment::with(['patient', 'doctor'])->find($selectedAppointmentId)
+            : null;
+
+        if ($selectedAppointment && !$selectedPatientId) {
+            $selectedPatientId = $selectedAppointment->patient_id;
+        }
+
+        $selectedPatient = $selectedPatientId
+            ? Patient::with(['prescriptions.items', 'prescriptions.doctor', 'treatments.doctor', 'toothRecords'])->find($selectedPatientId)
+            : null;
+
+        return view('admin.prescriptions.create', compact(
+            'patients',
+            'doctors',
+            'appointments',
+            'selectedPatientId',
+            'selectedAppointmentId',
+            'selectedAppointment',
+            'selectedPatient'
+        ));
     }
 
     public function store(StorePrescriptionRequest $request): RedirectResponse
     {
-        $this->prescriptionService->createPrescription($request->validated());
+        $prescription = $this->prescriptionService->createPrescription($request->validated());
 
-        return redirect()->route('admin.prescriptions.index')
-            ->with('success', 'Prescription created successfully.');
+        return redirect()->route('admin.prescriptions.show', $prescription->id)
+            ->with('success', 'Prescription saved and next follow-up reminder updated.');
     }
 
     public function show(int $id)
@@ -76,7 +98,7 @@ class AdminPrescriptionController extends Controller
         $this->prescriptionService->updatePrescription($prescription, $request->validated());
 
         return redirect()->route('admin.prescriptions.show', $id)
-            ->with('success', 'Prescription updated successfully.');
+            ->with('success', 'Prescription and follow-up details updated successfully.');
     }
 
     public function destroy(int $id): RedirectResponse

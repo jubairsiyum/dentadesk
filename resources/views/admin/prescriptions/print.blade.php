@@ -442,10 +442,20 @@
         </div>
 
         {{-- Diagnosis --}}
-        @if($prescription->notes)
+        @if($prescription->diagnosis || $prescription->tooth_number || $prescription->notes)
             <div class="diagnosis">
-                <div class="label">Diagnosis / Clinical Notes</div>
-                <div class="value">{{ $prescription->notes }}</div>
+                <div class="label">
+                    Diagnosis & Clinical Notes
+                    @if($prescription->tooth_number)
+                        — Tooth: #{{ $prescription->tooth_number }}
+                    @endif
+                </div>
+                @if($prescription->diagnosis)
+                    <div class="value" style="font-weight: 600; margin-bottom: 4px;">{{ $prescription->diagnosis }}</div>
+                @endif
+                @if($prescription->notes)
+                    <div class="value">{{ $prescription->notes }}</div>
+                @endif
             </div>
         @endif
 
@@ -506,9 +516,9 @@
         <div class="signature-section">
             <div class="signature-block">
                 <div class="signature-line"></div>
-                <div class="signature-name">Dr. Sher Shah</div>
-                <div class="signature-qual">BDS, Dental Surgeon</div>
-                <div class="signature-bmdc">BMDC Reg: 10448</div>
+                <div class="signature-name">{{ $prescription->doctor->name ?? 'Dr. Sher Shah' }}</div>
+                <div class="signature-qual">{{ $prescription->doctor->qualification ?? 'BDS, Dental Surgeon' }}</div>
+                <div class="signature-bmdc">BMDC Reg: {{ $prescription->doctor->registration_number ?? 'D-10448' }}</div>
             </div>
         </div>
 

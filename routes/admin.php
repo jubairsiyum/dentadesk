@@ -19,6 +19,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('services', AdminServiceController::class);
     Route::resource('patients', AdminPatientController::class);
 
+    Route::get('/appointments/daily-register', [AdminAppointmentController::class, 'dailyRegister'])->name('appointments.daily-register');
+    Route::get('/follow-ups', [AdminAppointmentController::class, 'followUps'])->name('follow-ups.index');
+
     Route::get('/appointments', [AdminAppointmentController::class, 'index'])->name('appointments.index');
     Route::get('/appointments/create', [AdminAppointmentController::class, 'create'])->name('appointments.create');
     Route::post('/appointments', [AdminAppointmentController::class, 'store'])->name('appointments.store');
@@ -26,6 +29,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/appointments/{appointment}/edit', [AdminAppointmentController::class, 'edit'])->name('appointments.edit');
     Route::put('/appointments/{appointment}', [AdminAppointmentController::class, 'update'])->name('appointments.update');
     Route::patch('/appointments/{appointment}/status', [AdminAppointmentController::class, 'updateStatus'])->name('appointments.update-status');
+    Route::patch('/appointments/{appointment}/consultation', [AdminAppointmentController::class, 'updateConsultation'])->name('appointments.update-consultation');
+    Route::patch('/appointments/{appointment}/follow-up-called', [AdminAppointmentController::class, 'markFollowUpCalled'])->name('appointments.follow-up-called');
+    Route::patch('/appointments/{appointment}/follow-up-reschedule', [AdminAppointmentController::class, 'rescheduleFollowUp'])->name('appointments.follow-up-reschedule');
     Route::delete('/appointments/{appointment}', [AdminAppointmentController::class, 'destroy'])->name('appointments.destroy');
 
     Route::resource('treatments', AdminTreatmentController::class);

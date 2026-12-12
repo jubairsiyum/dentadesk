@@ -20,15 +20,24 @@ class Appointment extends Model
         'address',
         'doctor_id',
         'department',
+        'tooth_number',
+        'dental_problem',
+        'visit_type',
         'preferred_date',
         'preferred_time',
         'message',
         'clinical_notes',
+        'next_follow_up_date',
+        'follow_up_notes',
+        'follow_up_status',
+        'follow_up_called_at',
         'status',
     ];
 
     protected $casts = [
         'preferred_date' => 'date',
+        'next_follow_up_date' => 'date',
+        'follow_up_called_at' => 'datetime',
         'age' => 'integer',
     ];
 
@@ -52,6 +61,11 @@ class Appointment extends Model
         return $this->hasMany(Prescription::class);
     }
 
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
     public function getStatusBadgeAttribute(): string
     {
         return match ($this->status) {
@@ -61,5 +75,33 @@ class Appointment extends Model
             'cancelled' => 'bg-red-100 text-red-800',
             default => 'bg-gray-100 text-gray-800',
         };
+    }
+
+    public function getFollowUpBadgeAttribute(): string
+    {
+        return match ($this->follow_up_status) {
+            'pending' => 'bg-amber-100 text-amber-800',
+            'called' => 'bg-blue-100 text-blue-800',
+            'rescheduled' => 'bg-purple-100 text-purple-800',
+            'completed' => 'bg-emerald-100 text-emerald-800',
+            default => 'bg-slate-100 text-slate-600',
+        };
+    }
+
+    public function getFollowUpUrgencyAttribute(): string
+    {
+        if (!$this->next_follow_up_date || $this->follow_up_status === 'completed') {
+            return 'none';
+        }
+        if ($this->next_follow_up_date->isPast() && !$this->next_follow_up_date->isToday()) {
+            return 'overdue';
+        }
+        if ($this->next_follow_up_date->isToday()) {
+            return 'today';
+        }
+        if ($this->next_follow_up_date->diffInDays(today()) <= 3) {
+            return 'soon';
+        }
+        return 'upcoming';
     }
 }

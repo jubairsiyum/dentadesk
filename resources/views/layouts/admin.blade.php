@@ -84,18 +84,37 @@
                     </li>
 
                     <li class="pt-4 pb-1">
-                        <span class="px-3.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Practice</span>
+                        <span class="px-3.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Practice & Register</span>
                     </li>
                     <li>
-                        <a href="{{ route('admin.appointments.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.appointments.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.appointments.daily-register') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
+                            <i class="fas fa-clipboard-list w-5 text-center text-xs"></i>
+                            <span>Daily Register</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.appointments.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.appointments.*') && !request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
                             <i class="fas fa-calendar-check w-5 text-center text-xs"></i>
-                            <span>Appointments</span>
+                            <span>All Appointments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.follow-ups.index') }}" class="sidebar-link flex items-center justify-between px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.follow-ups.*') ? 'active' : '' }}">
+                            <span class="flex items-center gap-3">
+                                <i class="fas fa-bell w-5 text-center text-xs"></i>
+                                <span>Follow-Up Calls</span>
+                            </span>
+                            @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
+                                <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                                    {{ $adminFollowUpStats['needs_call'] }}
+                                </span>
+                            @endif
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('admin.patients.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.patients.*') ? 'active' : '' }}">
                             <i class="fas fa-users w-5 text-center text-xs"></i>
-                            <span>Patients</span>
+                            <span>Patients & History</span>
                         </a>
                     </li>
                     <li>
@@ -184,14 +203,18 @@
                 <div class="flex items-center gap-3">
                     {{-- Quick Actions --}}
                     <div class="hidden lg:flex items-center gap-2">
+                        <a href="{{ route('admin.follow-ups.index') }}" class="text-xs font-semibold {{ ($adminFollowUpStats['needs_call'] ?? 0) > 0 ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
+                            <i class="fas fa-phone-volume text-[10px] {{ ($adminFollowUpStats['needs_call'] ?? 0) > 0 ? 'text-amber-600 animate-pulse' : '' }}"></i>
+                            <span>Follow-Up Reminders</span>
+                            @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
+                                <span class="bg-amber-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">{{ $adminFollowUpStats['needs_call'] }}</span>
+                            @endif
+                        </a>
+                        <a href="{{ route('admin.appointments.daily-register') }}" class="text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
+                            <i class="fas fa-clipboard-list text-[10px]"></i> Daily Register
+                        </a>
                         <a href="{{ route('admin.appointments.create') }}" class="text-xs font-semibold bg-primary-50 text-primary-700 hover:bg-primary-100 px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
-                            <i class="fas fa-plus text-[10px]"></i> Appointment
-                        </a>
-                        <a href="{{ route('admin.patients.create') }}" class="text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
-                            <i class="fas fa-user-plus text-[10px]"></i> Patient
-                        </a>
-                        <a href="{{ route('admin.invoices.create') }}" class="text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
-                            <i class="fas fa-file-invoice text-[10px]"></i> Invoice
+                            <i class="fas fa-plus text-[10px]"></i> New Booking
                         </a>
                     </div>
 

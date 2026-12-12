@@ -130,51 +130,76 @@
                 </div>
             </div>
 
-            {{-- Appointment Details --}}
+            {{-- Appointment & Teeth Problem Details --}}
             <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Appointment Details</h2>
+                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Appointment, Doctor & Teeth Problem</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="doctor_id" class="block text-sm font-medium text-gray-700 mb-1">Doctor <span class="text-red-500">*</span></label>
+                        <label for="doctor_id" class="block text-sm font-medium text-gray-700 mb-1">Assign Doctor <span class="text-red-500">*</span></label>
                         <select name="doctor_id" id="doctor_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('doctor_id') border-red-500 @enderror">
                             <option value="">Select Doctor</option>
                             @foreach($doctors as $doctor)
-                                <option value="{{ $doctor->id }}" {{ old('doctor_id') == $doctor->id ? 'selected' : '' }}>{{ $doctor->name }}</option>
+                                <option value="{{ $doctor->id }}" {{ old('doctor_id') == $doctor->id ? 'selected' : '' }}>{{ $doctor->name }} — {{ $doctor->specialization }}</option>
                             @endforeach
                         </select>
                         @error('doctor_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="department" class="block text-sm font-medium text-gray-700 mb-1">Service</label>
-                        <input type="text" name="department" id="department" value="{{ old('department') }}"
+                        <label for="department" class="block text-sm font-medium text-gray-700 mb-1">Dental Service</label>
+                        <input type="text" name="department" id="department" list="service-list" value="{{ old('department') }}" placeholder="Select or type service..."
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('department') border-red-500 @enderror">
+                        <datalist id="service-list">
+                            @foreach($services ?? [] as $svc)
+                                <option value="{{ $svc->title }}">
+                            @endforeach
+                        </datalist>
                         @error('department')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label for="preferred_date" class="block text-sm font-medium text-gray-700 mb-1">Date <span class="text-red-500">*</span></label>
-                        <input type="date" name="preferred_date" id="preferred_date" value="{{ old('preferred_date') }}" required
+                        <label for="dental_problem" class="block text-sm font-medium text-gray-700 mb-1">Teeth Problem / Chief Complaint</label>
+                        <input type="text" name="dental_problem" id="dental_problem" value="{{ old('dental_problem') }}" placeholder="e.g. Severe pain in lower right molar, Cavity, Scaling..."
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('dental_problem') border-red-500 @enderror">
+                        @error('dental_problem')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="tooth_number" class="block text-sm font-medium text-gray-700 mb-1">Affected Tooth / Area</label>
+                        <input type="text" name="tooth_number" id="tooth_number" value="{{ old('tooth_number') }}" placeholder="e.g. #46, #11-#12, Lower Right Molar..."
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('tooth_number') border-red-500 @enderror">
+                        @error('tooth_number')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label for="preferred_date" class="block text-sm font-medium text-gray-700 mb-1">Appointment Date <span class="text-red-500">*</span></label>
+                        <input type="date" name="preferred_date" id="preferred_date" value="{{ old('preferred_date', request('date', date('Y-m-d'))) }}" required
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_date') border-red-500 @enderror">
                         @error('preferred_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label for="preferred_time" class="block text-sm font-medium text-gray-700 mb-1">Time <span class="text-red-500">*</span></label>
-                        <input type="time" name="preferred_time" id="preferred_time" value="{{ old('preferred_time') }}" required
+                        <input type="time" name="preferred_time" id="preferred_time" value="{{ old('preferred_time', '10:30') }}" required
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_time') border-red-500 @enderror">
                         @error('preferred_time')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
+                        <label for="visit_type" class="block text-sm font-medium text-gray-700 mb-1">Visit Type</label>
+                        <select name="visit_type" id="visit_type" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                            <option value="new" {{ old('visit_type', 'new') === 'new' ? 'selected' : '' }}>New Visit</option>
+                            <option value="follow_up" {{ old('visit_type') === 'follow_up' ? 'selected' : '' }}>Follow-Up Sitting</option>
+                            <option value="emergency" {{ old('visit_type') === 'emergency' ? 'selected' : '' }}>Emergency Toothache</option>
+                        </select>
+                    </div>
+                    <div>
                         <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
                         <select name="status" id="status" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('status') border-red-500 @enderror">
-                            <option value="pending" {{ old('status', 'pending') === 'pending' ? 'selected' : '' }}>Pending</option>
-                            <option value="confirmed" {{ old('status') === 'confirmed' ? 'selected' : '' }}>Confirmed</option>
+                            <option value="confirmed" {{ old('status', 'confirmed') === 'confirmed' ? 'selected' : '' }}>Confirmed (Daily Register)</option>
+                            <option value="pending" {{ old('status') === 'pending' ? 'selected' : '' }}>Pending</option>
                             <option value="completed" {{ old('status') === 'completed' ? 'selected' : '' }}>Completed</option>
                             <option value="cancelled" {{ old('status') === 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                         </select>
                         @error('status')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div class="sm:col-span-2">
-                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                        <textarea name="message" id="message" rows="3"
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Symptoms / Patient Notes</label>
+                        <textarea name="message" id="message" rows="2" placeholder="Additional details about the patient's dental complaint..."
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('message') border-red-500 @enderror">{{ old('message') }}</textarea>
                         @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>

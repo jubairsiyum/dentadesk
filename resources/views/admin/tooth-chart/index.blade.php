@@ -30,16 +30,16 @@
     {{-- Chart --}}
     <div class="lg:col-span-2">
         <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Upper Jaw (Maxillary)</h2>
-            <div class="grid grid-cols-8 gap-1.5 md:gap-2 mb-6" id="upper-jaw">
-                @foreach(range(18, 11) as $tooth)
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Upper Jaw (Maxillary — Right #18–#11 & Left #21–#28)</h2>
+            <div class="grid grid-cols-8 sm:grid-cols-16 gap-1.5 mb-6" id="upper-jaw">
+                @foreach(array_merge(range(18, 11), range(21, 28)) as $tooth)
                     @include('admin.tooth-chart._tooth', ['number' => $tooth, 'teeth' => $teeth])
                 @endforeach
             </div>
 
-            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Lower Jaw (Mandibular)</h2>
-            <div class="grid grid-cols-8 gap-1.5 md:gap-2" id="lower-jaw">
-                @foreach(range(41, 48) as $tooth)
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Lower Jaw (Mandibular — Right #48–#41 & Left #31–#38)</h2>
+            <div class="grid grid-cols-8 sm:grid-cols-16 gap-1.5" id="lower-jaw">
+                @foreach(array_merge(range(48, 41), range(31, 38)) as $tooth)
                     @include('admin.tooth-chart._tooth', ['number' => $tooth, 'teeth' => $teeth])
                 @endforeach
             </div>

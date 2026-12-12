@@ -52,16 +52,37 @@
                     <label class="block text-xs text-gray-500 mb-1">Appointment</label>
                     <p class="text-gray-900 text-sm">
                         @if($prescription->appointment)
-                            {{ $prescription->appointment->preferred_date->format('M d, Y') }}
+                            <a href="{{ route('admin.appointments.show', $prescription->appointment) }}" class="text-primary-600 hover:underline font-medium">
+                                {{ $prescription->appointment->preferred_date->format('M d, Y') }} (View Consultation)
+                            </a>
                         @else
                             <span class="text-gray-400">-</span>
                         @endif
                     </p>
                 </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Affected Tooth</label>
+                    <p class="text-gray-900 text-sm font-semibold">{{ $prescription->tooth_number ?: '-' }}</p>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 mb-1">Diagnosis / Teeth Problem</label>
+                    <p class="text-gray-900 text-sm font-semibold">{{ $prescription->diagnosis ?: '-' }}</p>
+                </div>
                 <div class="sm:col-span-2">
-                    <label class="block text-xs text-gray-500 mb-1">Notes</label>
+                    <label class="block text-xs text-gray-500 mb-1">Clinical Advice / Notes</label>
                     <p class="text-gray-700 bg-gray-50 rounded-lg p-3 text-sm">{{ $prescription->notes ?: '-' }}</p>
                 </div>
+                @if($prescription->follow_up_date || $prescription->follow_up_notes)
+                    <div class="sm:col-span-2 p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                        <label class="block text-xs font-bold text-amber-900 uppercase mb-1"><i class="fas fa-bell text-amber-600 mr-1"></i> Next Follow-Up Schedule</label>
+                        <p class="text-sm font-bold text-slate-900">
+                            {{ $prescription->follow_up_date ? $prescription->follow_up_date->format('l, d M Y') : 'Date not set' }}
+                            @if($prescription->follow_up_notes)
+                                <span class="font-normal text-slate-700"> — {{ $prescription->follow_up_notes }}</span>
+                            @endif
+                        </p>
+                    </div>
+                @endif
             </div>
         </div>
 
