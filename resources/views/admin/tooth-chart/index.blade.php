@@ -1,75 +1,71 @@
 @extends('layouts.admin')
 
-@section('title', 'Dental Chart')
+@section('title', '32-Tooth Dental Chart')
 
 @section('content')
-<div class="mb-6 md:mb-8">
-    <h1 class="text-xl md:text-2xl font-bold text-gray-900">Dental Chart</h1>
-    <p class="text-gray-600 text-sm">Visual tooth chart for patient dental records</p>
+<div class="mb-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+            <h1 class="text-xl font-bold text-slate-900">32-Tooth Dental Chart</h1>
+            <p class="text-sm text-slate-500">Select a patient, then click any tooth inside the arch to record its condition and treatment.</p>
+        </div>
+        <a href="{{ route('admin.appointments.daily-register') }}" class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 px-3.5 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 self-start">
+            <i class="fas fa-clipboard-list text-primary-600"></i> Daily Register
+        </a>
+    </div>
 </div>
 
 {{-- Patient Selection --}}
-<div class="bg-white rounded-xl shadow-sm p-4 md:p-6 mb-4 md:mb-6">
-    <div class="flex flex-col sm:flex-row gap-3 items-end">
-        <div class="flex-1">
-            <label class="block text-sm font-medium text-gray-700 mb-1">Select Patient</label>
-            <select id="patient_select" onchange="loadPatientTeeth(this.value)" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
-                <option value="">-- Select Patient --</option>
-                @foreach($patients as $patient)
-                    <option value="{{ $patient->id }}" data-id="{{ $patient->patient_id }}" {{ $selectedPatientId == $patient->id ? 'selected' : '' }}>
-                        {{ $patient->patient_id }} - {{ $patient->name }} ({{ $patient->phone }})
-                    </option>
-                @endforeach
-            </select>
-        </div>
-    </div>
+<div class="bg-white rounded-md border border-slate-200 p-4 mb-4 shadow-2xs">
+    <label for="patient_select" class="block text-xs font-bold text-slate-700 mb-1.5">Select Patient Record</label>
+    <select id="patient_select" onchange="loadPatientTeeth(this.value)"
+            class="w-full max-w-xl border border-slate-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-600">
+        <option value="">-- Select Patient --</option>
+        @foreach($patients as $patient)
+            <option value="{{ $patient->id }}" {{ $selectedPatientId == $patient->id ? 'selected' : '' }}>
+                {{ $patient->patient_id }} — {{ $patient->name }} ({{ $patient->phone }})
+            </option>
+        @endforeach
+    </select>
 </div>
 
 @if($selectedPatientId)
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-    {{-- Chart --}}
-    <div class="lg:col-span-2">
-        <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Upper Jaw (Maxillary — Right #18–#11 & Left #21–#28)</h2>
-            <div class="grid grid-cols-8 sm:grid-cols-16 gap-1.5 mb-6" id="upper-jaw">
-                @foreach(array_merge(range(18, 11), range(21, 28)) as $tooth)
-                    @include('admin.tooth-chart._tooth', ['number' => $tooth, 'teeth' => $teeth])
-                @endforeach
-            </div>
-
-            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Lower Jaw (Mandibular — Right #48–#41 & Left #31–#38)</h2>
-            <div class="grid grid-cols-8 sm:grid-cols-16 gap-1.5" id="lower-jaw">
-                @foreach(array_merge(range(48, 41), range(31, 38)) as $tooth)
-                    @include('admin.tooth-chart._tooth', ['number' => $tooth, 'teeth' => $teeth])
-                @endforeach
-            </div>
-
-            <div class="mt-6 flex flex-wrap gap-3 text-xs">
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-gray-100 border border-gray-300"></span> Healthy</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-yellow-200 border border-yellow-400"></span> Cavity</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-200 border border-red-400"></span> Missing</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-200 border border-blue-400"></span> Filled</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-purple-200 border border-purple-400"></span> Crown</span>
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-orange-200 border border-orange-400"></span> Extraction</span>
-            </div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    {{-- Interactive Arch --}}
+    <div class="xl:col-span-2">
+        <div class="bg-white rounded-md border border-slate-200 p-4 shadow-2xs">
+            @include('components.universal-tooth-selector', ['records' => $teeth, 'selectedTooth' => '', 'interactive' => true, 'alpine' => false])
         </div>
     </div>
 
-    {{-- Sidebar --}}
-    <div class="space-y-4 md:space-y-6">
-        <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Update Tooth Record</h2>
+    {{-- Editor --}}
+    <div class="space-y-4">
+        <div class="bg-white rounded-md border border-slate-200 p-4 shadow-2xs">
+            <h2 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <i class="fas fa-tooth text-primary-600"></i> Tooth Record
+            </h2>
             <form id="tooth-form" onsubmit="event.preventDefault(); saveTooth()">
                 <input type="hidden" name="patient_id" value="{{ $selectedPatientId }}">
                 <input type="hidden" name="tooth_number" id="selected_tooth" value="">
                 <div class="space-y-3">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Selected Tooth</label>
-                        <p id="selected_tooth_display" class="text-primary-600 font-semibold text-lg">None selected</p>
+                    <div class="p-3 bg-primary-50 border border-primary-200 rounded-md">
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-10 h-10 flex-shrink-0 bg-primary-700 text-white rounded-md flex items-center justify-center font-extrabold italic text-lg">
+                                <span id="selected_tooth_badge">–</span>
+                            </div>
+                            <div class="min-w-0">
+                                <p id="selected_tooth_name" class="text-sm font-bold text-slate-900">None selected</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">
+                                    Universal <span id="selected_tooth_display" class="font-mono font-semibold text-primary-700">#–</span>
+                                    · FDI <span id="selected_tooth_fdi" class="font-mono">–</span>
+                                </p>
+                                <p id="selected_tooth_area" class="text-[11px] text-slate-500">Click any tooth on the arch</p>
+                            </div>
+                        </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Condition</label>
-                        <select name="condition" id="tooth_condition" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Condition</label>
+                        <select name="condition" id="tooth_condition" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500">
                             <option value="">Healthy</option>
                             <option value="cavity">Cavity</option>
                             <option value="missing">Missing</option>
@@ -82,111 +78,103 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Treatment</label>
-                        <input type="text" name="treatment" id="tooth_treatment" placeholder="e.g. Root canal, Filling..."
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Treatment</label>
+                        <input type="text" name="treatment" id="tooth_treatment" placeholder="e.g. Rotary RCT, Filling..."
+                               class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
-                        <textarea name="notes" id="tooth_notes" rows="2"
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"></textarea>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Clinical Notes</label>
+                        <textarea name="notes" id="tooth_notes" rows="2" placeholder="Observation, material used, next step..."
+                                  class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500"></textarea>
                     </div>
-                    <div class="flex gap-2">
-                        <button type="submit" class="flex-1 bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition text-sm">
-                            <i class="fas fa-save"></i> Save
+                    <div class="flex gap-2 pt-1">
+                        <button type="submit" class="flex-1 bg-primary-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-primary-700 transition text-sm">
+                            <i class="fas fa-save mr-1"></i> Save Record
                         </button>
-                        <button type="button" onclick="removeTooth()" class="bg-red-50 text-red-700 px-4 py-2 rounded-lg font-medium hover:bg-red-100 transition text-sm">
+                        <button type="button" onclick="removeTooth()" class="bg-rose-50 text-rose-700 border border-rose-200 px-4 py-2 rounded-md font-semibold hover:bg-rose-100 transition text-sm" title="Remove record">
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>
+                    <button type="button" onclick="prescribeSelectedTooth()"
+                            class="w-full bg-white border border-primary-300 text-primary-700 px-4 py-2 rounded-md font-semibold hover:bg-primary-50 transition text-sm inline-flex items-center justify-center gap-1.5">
+                        <i class="fas fa-prescription"></i> Write Prescription
+                    </button>
                 </div>
             </form>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Recorded Teeth</h2>
-            <div id="recorded-list" class="space-y-2">
+        <div class="bg-white rounded-md border border-slate-200 p-4 shadow-2xs">
+            <h2 class="text-sm font-bold text-slate-900 mb-2 flex items-center justify-between">
+                <span>Recorded Teeth</span>
+                <span class="text-[10px] font-mono text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">{{ $teeth->count() }}</span>
+            </h2>
+            <div id="recorded-list" class="space-y-1.5 max-h-72 overflow-y-auto">
                 @forelse($teeth as $tooth)
-                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg text-sm">
-                        <div>
-                            <span class="font-semibold text-gray-900">#{{ $tooth->tooth_number }}</span>
-                            <span class="text-gray-500">— {{ $tooth->condition ?: 'No condition' }}</span>
-                        </div>
-                        <button onclick="editTooth('{{ $tooth->tooth_number }}')" class="text-primary-600 hover:text-primary-800">
-                            <i class="fas fa-pen text-xs"></i>
-                        </button>
-                    </div>
+                    <button type="button" onclick="selectTooth('{{ $tooth->tooth_number }}')" class="w-full flex items-center justify-between p-2 bg-slate-50 hover:bg-primary-50 border border-slate-200 rounded text-xs text-left transition">
+                        <span class="font-semibold text-slate-900">Tooth #{{ $tooth->tooth_number }}</span>
+                        <span class="font-medium text-slate-600 capitalize">{{ $tooth->condition ?: 'No condition' }}</span>
+                    </button>
                 @empty
-                    <p class="text-gray-500 text-sm text-center py-4">No records yet. Click a tooth to start.</p>
+                    <p class="text-slate-400 text-xs text-center py-4">No tooth records yet. Click a tooth on the arch to begin.</p>
                 @endforelse
             </div>
         </div>
     </div>
 </div>
 @else
-<div class="bg-white rounded-xl shadow-sm p-12 text-center">
-    <i class="fas fa-tooth text-4xl text-gray-300 mb-3"></i>
-    <p class="text-gray-500 text-sm">Select a patient above to view their dental chart.</p>
+<div class="bg-white rounded-md border border-slate-200 p-10 text-center shadow-2xs">
+    <div class="w-12 h-12 rounded-md bg-primary-50 text-primary-500 flex items-center justify-center mx-auto mb-3">
+        <i class="fas fa-tooth text-xl"></i>
+    </div>
+    <p class="text-slate-600 text-sm font-medium">Select a patient above to open their 32-tooth dental chart.</p>
 </div>
 @endif
 
 @push('scripts')
 <script>
     const teethData = @json($teeth->keyBy('tooth_number'));
+    const toneMap = { '': 'healthy', 'cavity': 'cavity', 'missing': 'missing', 'filled': 'filled', 'crown': 'crown', 'extraction': 'missing', 'cracked': 'cavity', 'sensitive': 'filled', 'impacted': 'cavity' };
+
+    function applyTone(number, condition) {
+        const shape = document.querySelector('.tooth-shape[data-tooth="' + number + '"]');
+        if (!shape) return;
+        ['healthy', 'cavity', 'filled', 'crown', 'missing'].forEach(t => shape.classList.remove('tooth-tone-' + t));
+        shape.classList.add('tooth-tone-' + (toneMap[condition] ?? 'healthy'));
+    }
 
     function selectTooth(number) {
         document.getElementById('selected_tooth').value = number;
-        document.getElementById('selected_tooth_display').textContent = 'Tooth #' + number;
 
-        document.querySelectorAll('.tooth-box').forEach(el => el.classList.remove('ring-2', 'ring-primary-500'));
-        const box = document.getElementById('tooth-' + number);
-        if (box) box.classList.add('ring-2', 'ring-primary-500');
-
-        if (teethData[number]) {
-            document.getElementById('tooth_condition').value = teethData[number].condition || '';
-            document.getElementById('tooth_treatment').value = teethData[number].treatment || '';
-            document.getElementById('tooth_notes').value = teethData[number].notes || '';
-        } else {
-            document.getElementById('tooth_condition').value = '';
-            document.getElementById('tooth_treatment').value = '';
-            document.getElementById('tooth_notes').value = '';
+        document.querySelectorAll('.tooth-shape').forEach(el => el.classList.remove('tooth-shape-selected'));
+        const shape = document.querySelector('.tooth-shape[data-tooth="' + number + '"]');
+        if (shape) {
+            shape.classList.add('tooth-shape-selected');
+            document.getElementById('selected_tooth_badge').textContent = number;
+            document.getElementById('selected_tooth_display').textContent = '#' + number;
+            document.getElementById('selected_tooth_name').textContent = shape.dataset.name;
+            document.getElementById('selected_tooth_fdi').textContent = shape.dataset.fdi;
+            document.getElementById('selected_tooth_area').textContent = shape.dataset.quadrant + ' · ' + shape.dataset.jaw;
         }
-    }
 
-    function editTooth(number) {
-        selectTooth(number);
-    }
-
-    function getConditionColor(condition) {
-        const colors = {
-            '': 'bg-gray-100 border-gray-300',
-            'cavity': 'bg-yellow-200 border-yellow-400',
-            'missing': 'bg-red-200 border-red-400',
-            'filled': 'bg-blue-200 border-blue-400',
-            'crown': 'bg-purple-200 border-purple-400',
-            'extraction': 'bg-orange-200 border-orange-400',
-            'cracked': 'bg-red-100 border-red-300',
-            'sensitive': 'bg-blue-100 border-blue-300',
-            'impacted': 'bg-gray-200 border-gray-400',
-        };
-        return colors[condition] || colors[''];
+        const record = teethData[number];
+        document.getElementById('tooth_condition').value = record?.condition || '';
+        document.getElementById('tooth_treatment').value = record?.treatment || '';
+        document.getElementById('tooth_notes').value = record?.notes || '';
     }
 
     function saveTooth() {
         const toothNumber = document.getElementById('selected_tooth').value;
         if (!toothNumber) {
-            Swal.fire('Select a tooth', 'Click on a tooth first.', 'warning');
+            Swal.fire({ icon: 'warning', title: 'Select a tooth', text: 'Click any tooth on the dental arch first.', confirmButtonColor: '#0369a1' });
             return;
         }
 
-        const form = document.getElementById('tooth-form');
         const data = {
-            patient_id: form.querySelector('[name="patient_id"]').value,
+            patient_id: document.querySelector('#tooth-form [name="patient_id"]').value,
             tooth_number: toothNumber,
             condition: document.getElementById('tooth_condition').value,
             treatment: document.getElementById('tooth_treatment').value,
             notes: document.getElementById('tooth_notes').value,
-            _token: '{{ csrf_token() }}',
         };
 
         fetch('{{ route("admin.tooth-chart.update") }}', {
@@ -194,17 +182,14 @@
             headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
             body: JSON.stringify(data),
         })
-        .then(r => r.json())
-        .then(res => {
-            if (res.success) {
-                teethData[toothNumber] = data;
-                const box = document.getElementById('tooth-' + toothNumber);
-                if (box) {
-                    box.className = 'tooth-box w-full aspect-square rounded-lg border-2 flex items-center justify-center text-xs font-bold cursor-pointer hover:opacity-80 transition ' + getConditionColor(data.condition);
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) {
+                    teethData[toothNumber] = data;
+                    applyTone(toothNumber, data.condition);
+                    Swal.fire({ icon: 'success', title: 'Saved', text: 'Tooth #' + toothNumber + ' updated.', timer: 1800, showConfirmButton: false });
                 }
-                Swal.fire('Saved', 'Tooth #' + toothNumber + ' updated.', 'success');
-            }
-        });
+            });
     }
 
     function removeTooth() {
@@ -212,43 +197,48 @@
         if (!toothNumber) return;
 
         Swal.fire({
-            title: 'Remove record?',
+            title: 'Remove tooth record?',
             text: 'Tooth #' + toothNumber + ' record will be deleted.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#1d4ed8',
-            cancelButtonColor: '#6b7280',
-            confirmButtonText: 'Yes, remove it',
+            confirmButtonColor: '#0369a1',
+            cancelButtonColor: '#64748b',
+            confirmButtonText: 'Yes, remove',
         }).then((result) => {
             if (result.isConfirmed) {
                 fetch('{{ route("admin.tooth-chart.destroy") }}', {
                     method: 'DELETE',
                     headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
                     body: JSON.stringify({
-                        patient_id: document.querySelector('[name="patient_id"]').value,
+                        patient_id: document.querySelector('#tooth-form [name="patient_id"]').value,
                         tooth_number: toothNumber,
                     }),
                 })
-                .then(r => r.json())
-                .then(res => {
-                    if (res.success) {
-                        delete teethData[toothNumber];
-                        const box = document.getElementById('tooth-' + toothNumber);
-                        if (box) box.className = 'tooth-box w-full aspect-square rounded-lg border-2 border-gray-300 bg-gray-100 flex items-center justify-center text-xs font-bold cursor-pointer hover:opacity-80 transition';
-                        document.getElementById('tooth_condition').value = '';
-                        document.getElementById('tooth_treatment').value = '';
-                        document.getElementById('tooth_notes').value = '';
-                        Swal.fire('Removed', 'Tooth record deleted.', 'success');
-                    }
-                });
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res.success) {
+                            delete teethData[toothNumber];
+                            applyTone(toothNumber, '');
+                            document.getElementById('tooth_condition').value = '';
+                            document.getElementById('tooth_treatment').value = '';
+                            document.getElementById('tooth_notes').value = '';
+                            Swal.fire({ icon: 'success', title: 'Removed', text: 'Tooth record deleted.', timer: 1600, showConfirmButton: false });
+                        }
+                    });
             }
         });
     }
 
+    function prescribeSelectedTooth() {
+        const patientId = document.querySelector('#tooth-form [name="patient_id"]').value;
+        const toothNumber = document.getElementById('selected_tooth').value;
+        let url = '{{ route("admin.prescriptions.create") }}?patient_id=' + patientId;
+        if (toothNumber) url += '&tooth=' + toothNumber;
+        window.location.href = url;
+    }
+
     function loadPatientTeeth(patientId) {
-        if (patientId) {
-            window.location.href = '{{ route("admin.tooth-chart.index") }}?patient_id=' + patientId;
-        }
+        window.location.href = '{{ route("admin.tooth-chart.index") }}' + (patientId ? '?patient_id=' + patientId : '');
     }
 </script>
 @endpush

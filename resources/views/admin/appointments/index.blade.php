@@ -10,8 +10,8 @@
             <p class="text-gray-600 text-sm">Search and filter all patient appointments, teeth problems, and follow-up schedules</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('admin.appointments.daily-register') }}" class="bg-slate-900 text-white px-3.5 py-2 rounded-lg font-medium hover:bg-slate-800 transition text-xs inline-flex items-center gap-1.5">
-                <i class="fas fa-clipboard-list text-primary-400"></i> Today's Register
+            <a href="{{ route('admin.appointments.daily-register') }}" class="bg-white border border-slate-300 text-slate-800 px-3.5 py-2 rounded-md font-semibold hover:bg-slate-50 transition text-xs inline-flex items-center gap-1.5">
+                <i class="fas fa-clipboard-list text-primary-600"></i> Today's Register
             </a>
             <a href="{{ route('admin.follow-ups.index') }}" class="bg-amber-50 text-amber-800 border border-amber-200 px-3.5 py-2 rounded-lg font-medium hover:bg-amber-100 transition text-xs inline-flex items-center gap-1.5">
                 <i class="fas fa-bell text-amber-600"></i> Follow-Up Calls

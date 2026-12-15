@@ -13,16 +13,16 @@
     $preTime = old('preferred_time', '10:30');
 @endphp
 
-{{-- Hero Header --}}
-<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-primary-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-4">
-            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
-            No Advance Payment Required · Instant Confirmation Call
+{{-- Light Minimalistic Header --}}
+<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2 bg-white border border-sky-200 text-primary-700 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded mb-2">
+            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+            ONLINE APPOINTMENT REGISTRATION · AUTO-LINKS PAST HISTORY
         </div>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">Book Your Dental Appointment</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
-            Select your preferred dental specialist, specify your tooth problem, and pick a convenient morning or evening slot. Returning patients are automatically linked to their previous treatment & prescription history.
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Patient Appointment Registration</h1>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1 max-w-2xl">
+            Select your specialist doctor, specify your teeth problem, and choose a convenient morning or evening chamber slot.
         </p>
     </div>
 </section>
@@ -32,7 +32,7 @@
     doctorId: '{{ $preDoctor }}',
     serviceName: @js($preService),
     dentalProblem: @js(old('dental_problem', '')),
-    toothNumber: @js(old('tooth_number', '')),
+
     visitType: @js(old('visit_type', 'new')),
     preferredDate: '{{ $preDate }}',
     preferredTime: '{{ $preTime }}',
@@ -189,22 +189,6 @@
                                 @error('dental_problem')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                             </div>
 
-                            <div>
-                                <label for="tooth_number" class="block text-xs font-semibold text-slate-700 mb-1.5">Affected Tooth / Area <span class="text-slate-400 font-normal">(Optional)</span></label>
-                                <select name="tooth_number" id="tooth_number" x-model="toothNumber"
-                                        class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 outline-none transition">
-                                    <option value="">Select tooth position (if known)</option>
-                                    <option value="Upper Front Teeth (#11-#23)">Upper Front Teeth (#11–#23)</option>
-                                    <option value="Lower Front Teeth (#31-#43)">Lower Front Teeth (#31–#43)</option>
-                                    <option value="Upper Right Molar (#16-#18)">Upper Right Back Molar (#16–#18)</option>
-                                    <option value="Upper Left Molar (#26-#28)">Upper Left Back Molar (#26–#28)</option>
-                                    <option value="Lower Right Molar (#46-#48)">Lower Right Back Molar (#46–#48)</option>
-                                    <option value="Lower Left Molar (#36-#38)">Lower Left Back Molar (#36–#38)</option>
-                                    <option value="Wisdom Tooth (#18/#28/#38/#48)">Wisdom Tooth (Akbar Daat)</option>
-                                    <option value="Full Mouth">Full Mouth / Gums</option>
-                                </select>
-                            </div>
-
                             {{-- Quick Problem Chips --}}
                             <div class="md:col-span-2">
                                 <p class="text-[11px] font-semibold text-slate-500 mb-2">Quick Select Common Teeth Problems:</p>
@@ -291,51 +275,47 @@
                 </form>
             </div>
 
-            {{-- Live Booking Summary Sidebar --}}
-            <div class="lg:col-span-4 space-y-5 sticky top-24">
-                <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-xl">
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-                        <h3 class="font-bold text-base">Appointment Summary</h3>
-                        <span class="text-[11px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-semibold">Live Preview</span>
+            {{-- Light Software Live Booking Summary Sidebar --}}
+            <div class="lg:col-span-4 space-y-4 sticky top-20">
+                <div class="bg-[#F4F8FB] border border-slate-300 rounded-lg overflow-hidden shadow-2xs">
+                    <div class="bg-[#E6EEF5] border-b border-slate-300 px-4 py-2.5 flex items-center justify-between">
+                        <h3 class="font-bold text-xs uppercase tracking-wider text-slate-800">Registration Summary</h3>
+                        <span class="text-[10px] font-mono bg-white border border-slate-300 text-emerald-700 px-2 py-0.5 rounded font-semibold">Live Slip</span>
                     </div>
 
-                    <dl class="space-y-3.5 py-5 text-sm">
-                        <div class="flex justify-between gap-2">
-                            <dt class="text-slate-400">Patient</dt>
-                            <dd class="font-semibold text-right" x-text="patientName || 'Your Name'"></dd>
+                    <dl class="space-y-3 p-5 text-xs">
+                        <div class="flex justify-between gap-2 pb-2 border-b border-slate-200/70">
+                            <dt class="text-slate-500">Patient Name</dt>
+                            <dd class="font-semibold text-right text-slate-900" x-text="patientName || 'Not entered'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2 pb-2 border-b border-slate-200/70">
+                            <dt class="text-slate-500">Assigned Doctor</dt>
+                            <dd class="font-semibold text-right text-primary-700" x-text="selectedDoctor ? selectedDoctor.name : 'Not selected'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2 pb-2 border-b border-slate-200/70">
+                            <dt class="text-slate-500">Teeth Problem</dt>
+                            <dd class="font-semibold text-right text-slate-800" x-text="dentalProblem || serviceName || 'General Consultation'"></dd>
+                        </div>
+                        <div class="flex justify-between gap-2 pb-2 border-b border-slate-200/70">
+                            <dt class="text-slate-500">Appointment Date</dt>
+                            <dd class="font-mono font-semibold text-right text-slate-900" x-text="preferredDate || 'Select date'"></dd>
                         </div>
                         <div class="flex justify-between gap-2">
-                            <dt class="text-slate-400">Specialist</dt>
-                            <dd class="font-semibold text-right text-primary-300" x-text="selectedDoctor ? selectedDoctor.name : 'Not selected'"></dd>
-                        </div>
-                        <div class="flex justify-between gap-2">
-                            <dt class="text-slate-400">Teeth Problem</dt>
-                            <dd class="font-semibold text-right text-rose-300" x-text="dentalProblem || serviceName || 'General Consultation'"></dd>
-                        </div>
-                        <div class="flex justify-between gap-2" x-show="toothNumber">
-                            <dt class="text-slate-400">Affected Tooth</dt>
-                            <dd class="font-semibold text-right text-slate-200" x-text="toothNumber"></dd>
-                        </div>
-                        <div class="flex justify-between gap-2">
-                            <dt class="text-slate-400">Date</dt>
-                            <dd class="font-semibold text-right" x-text="preferredDate || 'Select date'"></dd>
-                        </div>
-                        <div class="flex justify-between gap-2">
-                            <dt class="text-slate-400">Time Slot</dt>
-                            <dd class="font-bold text-right text-amber-300" x-text="timeLabel"></dd>
+                            <dt class="text-slate-500">Chamber Slot</dt>
+                            <dd class="font-mono font-bold text-right text-primary-700" x-text="timeLabel"></dd>
                         </div>
                     </dl>
 
-                    <div class="pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-2">
-                        <p class="flex items-start gap-2"><i class="fas fa-history text-primary-400 mt-0.5"></i><span>Returning patient? Your mobile number automatically links your past prescriptions & treatment history for the doctor.</span></p>
-                        <p class="flex items-start gap-2"><i class="fas fa-location-dot text-primary-400 mt-0.5"></i><span>{{ $clinicAddress }}</span></p>
+                    <div class="px-5 py-3 bg-white border-t border-slate-200 text-[11px] text-slate-500 space-y-1.5">
+                        <p class="flex items-start gap-2"><i class="fas fa-history text-primary-600 mt-0.5"></i><span>Returning patient? Your mobile number links your previous prescriptions & treatments automatically.</span></p>
+                        <p class="flex items-start gap-2"><i class="fas fa-location-dot text-primary-600 mt-0.5"></i><span>{{ $clinicAddress }}</span></p>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5">
-                    <h4 class="font-bold text-slate-900 text-sm mb-2">Need Urgent Toothache Help?</h4>
-                    <p class="text-xs text-slate-500 mb-3">For severe tooth pain, facial swelling, or broken tooth emergencies, call our clinic desk directly.</p>
-                    <a href="tel:{{ $clinicPhoneDigits }}" class="inline-flex items-center gap-2 text-sm font-bold text-primary-600 hover:text-primary-700">
+                <div class="bg-white rounded-lg border border-slate-200 p-4">
+                    <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider mb-1">Emergency Toothache Desk</h4>
+                    <p class="text-xs text-slate-500 mb-2.5">For acute tooth pain or swelling, call our chamber reception directly.</p>
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-primary-600 hover:text-primary-700">
                         <i class="fas fa-phone-volume"></i> {{ $clinicPhone }}
                     </a>
                 </div>

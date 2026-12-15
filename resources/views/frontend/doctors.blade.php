@@ -4,11 +4,11 @@
 
 @section('content')
 {{-- Page Header --}}
-<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-block text-primary-300 text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full mb-3">BMDC Verified Doctors</span>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">Meet Our Dental Specialists</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Experienced Bangladeshi dental surgeons from SOMC, Dhaka Dental College, BSMMU, and CMC dedicated to painless, ethical care.</p>
+<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="inline-block text-primary-700 text-[11px] font-mono font-semibold uppercase tracking-wider bg-white border border-sky-200 px-2.5 py-0.5 rounded mb-2">BMDC Verified Consultants</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Our Dental Specialists</h1>
+        <p class="text-slate-600 text-xs sm:text-sm max-w-2xl mt-1">Experienced Bangladeshi dental surgeons from SOMC, Dhaka Dental College, BSMMU, and CMC dedicated to painless, ethical care.</p>
     </div>
 </section>
 
@@ -36,7 +36,7 @@
                                     <i class="fas fa-user-doctor text-primary-300 text-6xl"></i>
                                 </div>
                             @endif
-                            <span class="absolute top-3 left-3 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+                            <span class="absolute top-3 left-3 bg-white/95 border border-slate-200 text-slate-800 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded shadow-2xs">
                                 BMDC {{ $doctor->registration_number }}
                             </span>
                         </div>

@@ -9,16 +9,16 @@
     $clinicEmail = $contactInfo->email ?? 'care@dentadesk.com.bd';
 @endphp
 
-<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <nav class="flex justify-center items-center gap-2 text-xs text-primary-300 mb-3 font-medium">
-            <a href="{{ route('home') }}" class="hover:text-white transition">Home</a>
+<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2 font-medium">
+            <a href="{{ route('home') }}" class="hover:text-primary-600 transition">Home</a>
             <span>/</span>
-            <a href="{{ route('services.index') }}" class="hover:text-white transition">Services</a>
+            <a href="{{ route('services.index') }}" class="hover:text-primary-600 transition">Services</a>
             <span>/</span>
-            <span class="text-white">{{ $service->title }}</span>
+            <span class="text-slate-800 font-semibold">{{ $service->title }}</span>
         </nav>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white">{{ $service->title }}</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{{ $service->title }}</h1>
     </div>
 </section>
 
@@ -68,33 +68,33 @@
             </div>
 
             <div class="lg:col-span-4">
-                <div class="bg-slate-900 text-white rounded-2xl p-7 shadow-xl sticky top-24">
-                    <h3 class="text-lg font-bold mb-2">Schedule This Treatment</h3>
-                    <p class="text-xs text-slate-400 mb-6">Reserve your morning or evening slot online or call our reception desk in Jamalpur.</p>
+                <div class="bg-[#F4F8FB] border border-slate-300 rounded-lg p-6 shadow-2xs sticky top-20">
+                    <h3 class="text-base font-bold text-slate-900 mb-1">Schedule This Treatment</h3>
+                    <p class="text-xs text-slate-500 mb-5">Reserve your morning or evening slot online or call our reception desk in Jamalpur.</p>
 
-                    <div class="space-y-3.5 mb-6 text-sm">
-                        <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 transition">
-                            <div class="w-9 h-9 bg-primary-500/20 text-primary-300 rounded-lg flex items-center justify-center">
+                    <div class="space-y-2.5 mb-5 text-xs">
+                        <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center gap-3 p-3 rounded-md bg-white border border-slate-200 hover:border-primary-300 transition">
+                            <div class="w-8 h-8 bg-primary-50 text-primary-600 rounded flex items-center justify-center">
                                 <i class="fas fa-phone text-xs"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] text-slate-400">Appointment Hotline</p>
-                                <p class="font-bold text-white">{{ $clinicPhone }}</p>
+                                <p class="text-[11px] text-slate-500">Appointment Hotline</p>
+                                <p class="font-mono font-bold text-slate-900">{{ $clinicPhone }}</p>
                             </div>
                         </a>
-                        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-800/80">
-                            <div class="w-9 h-9 bg-primary-500/20 text-primary-300 rounded-lg flex items-center justify-center">
+                        <div class="flex items-center gap-3 p-3 rounded-md bg-white border border-slate-200">
+                            <div class="w-8 h-8 bg-primary-50 text-primary-600 rounded flex items-center justify-center">
                                 <i class="fas fa-envelope text-xs"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] text-slate-400">Clinic Email</p>
-                                <p class="font-medium text-white text-xs">{{ $clinicEmail }}</p>
+                                <p class="text-[11px] text-slate-500">Clinic Email</p>
+                                <p class="font-medium text-slate-800 text-xs">{{ $clinicEmail }}</p>
                             </div>
                         </div>
                     </div>
 
                     <a href="{{ route('appointment.create', ['service' => $service->title]) }}"
-                       class="block w-full bg-primary-500 hover:bg-primary-600 text-white text-center px-6 py-3.5 rounded-xl font-bold text-sm transition shadow-lg">
+                       class="block w-full bg-primary-600 hover:bg-primary-700 text-white text-center px-5 py-2.5 rounded-md font-semibold text-xs transition shadow-xs">
                         <i class="fas fa-calendar-check mr-1.5"></i> Book This Service
                     </a>
                 </div>

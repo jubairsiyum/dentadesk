@@ -119,7 +119,7 @@
                 @endphp
                 @foreach($tabs as $key => $label)
                     <a href="{{ route('admin.follow-ups.index', ['filter' => $key, 'doctor_id' => $doctorId, 'search' => $search]) }}"
-                       class="px-3 py-1.5 rounded-xl text-xs font-bold transition {{ $filter === $key ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                       class="px-3 py-1.5 rounded text-xs font-semibold transition border {{ $filter === $key ? 'bg-primary-600 text-white border-primary-700' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100' }}">
                         {{ $label }}
                     </a>
                 @endforeach

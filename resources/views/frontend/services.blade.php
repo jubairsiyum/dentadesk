@@ -9,11 +9,11 @@
 @endphp
 
 {{-- Page Header --}}
-<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-block text-primary-300 text-xs font-bold uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full mb-3">Modern Dental Care · BDT Pricing</span>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3">Our Dental Services</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">Evidence-based preventive, restorative, orthodontic, and surgical dental treatments delivered with Class-B autoclave hygiene.</p>
+<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="inline-block text-primary-700 text-[11px] font-mono font-semibold uppercase tracking-wider bg-white border border-sky-200 px-2.5 py-0.5 rounded mb-2">Clinical Catalogue · BDT Tariff</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Dental Treatments & Services</h1>
+        <p class="text-slate-600 text-xs sm:text-sm max-w-2xl mt-1">Evidence-based preventive, restorative, orthodontic, and surgical dental procedures with Class-B autoclave hygiene.</p>
     </div>
 </section>
 
@@ -71,17 +71,17 @@
     </div>
 </section>
 
-{{-- CTA --}}
-<section class="py-16 bg-slate-900">
+{{-- Light CTA --}}
+<section class="py-12 bg-[#EEF3F8] border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold text-white mb-3">Not Sure Which Treatment You Need?</h2>
-        <p class="text-slate-300 text-sm sm:text-base mb-7 max-w-xl mx-auto">Book a Dental Consultation & Digital RVG X-Ray (৳500–৳800) for a complete check-up and written treatment plan.</p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="{{ route('appointment.create') }}" class="bg-primary-500 hover:bg-primary-600 text-white px-7 py-3.5 rounded-xl font-bold text-sm transition inline-flex items-center justify-center gap-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Not Sure Which Treatment You Need?</h2>
+        <p class="text-slate-600 text-xs sm:text-base mb-5 max-w-xl mx-auto">Book a Dental Consultation & Digital RVG X-Ray (৳500–৳800) for a complete check-up and written treatment plan.</p>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+            <a href="{{ route('appointment.create') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-md font-semibold text-xs sm:text-sm transition inline-flex items-center justify-center gap-2">
                 <i class="fas fa-calendar-check"></i> Book Consultation
             </a>
-            <a href="tel:{{ $clinicPhoneDigits }}" class="border border-white/25 text-white hover:bg-white/10 px-7 py-3.5 rounded-xl font-bold text-sm transition inline-flex items-center justify-center gap-2">
-                <i class="fas fa-phone text-xs"></i> Call {{ $clinicPhone }}
+            <a href="tel:{{ $clinicPhoneDigits }}" class="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 px-5 py-2.5 rounded-md font-mono font-semibold text-xs sm:text-sm transition inline-flex items-center justify-center gap-2">
+                <i class="fas fa-phone text-primary-600 text-xs"></i> Call {{ $clinicPhone }}
             </a>
         </div>
     </div>

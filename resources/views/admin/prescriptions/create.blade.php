@@ -11,7 +11,28 @@
     <p class="text-slate-500 text-sm">Record diagnosis, prescribed medications, and schedule the patient's next follow-up date</p>
 </div>
 
+@php
+    // Pre-selected teeth may come from the dental chart (?tooth=19), a linked
+    // appointment ("#3, #14"), or old input — normalize all of them to a list.
+    preg_match_all('/\d+/', (string) old('tooth_number', $selectedTooth ?: ($selectedAppointment?->tooth_number ?? '')), $initMatches);
+    $initTeeth = array_values(array_map('strval', array_filter(
+        array_map('intval', $initMatches[0]),
+        fn ($v) => $v >= 1 && $v <= 32
+    )));
+@endphp
 <form action="{{ route('admin.prescriptions.store') }}" method="POST" id="prescription-form" x-data="{
+    toothNumbers: @js($initTeeth),
+    lastTooth: @js($initTeeth ? end($initTeeth) : ''),
+    toggleTooth(n) {
+        const i = this.toothNumbers.indexOf(n);
+        if (i === -1) {
+            this.toothNumbers.push(n);
+            this.toothNumbers.sort((a, b) => a - b);
+            this.lastTooth = n;
+        } else {
+            this.toothNumbers.splice(i, 1);
+        }
+    },
     setFollowUpDays(days) {
         const d = new Date();
         d.setDate(d.getDate() + days);
@@ -69,11 +90,9 @@
                             class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
                     </div>
 
-                    <div>
-                        <label for="tooth_number" class="block text-xs font-semibold text-slate-700 mb-1">Affected Tooth Number(s)</label>
-                        <input type="text" name="tooth_number" id="tooth_number" value="{{ old('tooth_number', $selectedAppointment?->tooth_number) }}"
-                            placeholder="e.g. #46, #14, Lower Right Molar"
-                            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
+                    <div class="sm:col-span-2">
+                        <input type="hidden" name="tooth_number" id="tooth_number" :value="toothNumbers.join(', ')">
+                        @include('components.universal-tooth-selector', ['records' => $selectedPatient?->toothRecords ?? collect(), 'selectedTooth' => old('tooth_number', $selectedTooth ?: ($selectedAppointment?->tooth_number ?? '')), 'interactive' => true, 'alpine' => true, 'multi' => true])
                     </div>
 
                     <div class="sm:col-span-2">

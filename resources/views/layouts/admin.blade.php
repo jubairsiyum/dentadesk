@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard') — DentaDesk Dental Care</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <title>@yield('title', 'Clinic Workspace') — DentaDesk Clinical Suite</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -17,20 +18,22 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            300: '#5eead4',
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#082f49',
                         }
                     },
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        sans: ['DM Sans', 'system-ui', 'sans-serif'],
+                        display: ['Manrope', 'DM Sans', 'system-ui', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
                     }
                 }
             }
@@ -38,206 +41,346 @@
     </script>
     <style>
         [x-cloak] { display: none !important; }
-        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-        .sidebar-link { color: #94a3b8; }
-        .sidebar-link:hover { background-color: rgba(255, 255, 255, 0.06); color: #f8fafc; }
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background-color: #edf1f5;
+            color: #1e293b;
+            font-size: 14px;
+        }
+        /* Minimalistic JavaFX / FlatLaf Desktop Software Overrides */
+        main .rounded-2xl,
+        main .rounded-xl {
+            border-radius: 0.375rem !important; /* Crisp 6px desktop software corners */
+        }
+        main .shadow-sm,
+        main .shadow-xs {
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+            border: 1px solid #d5dce4 !important;
+        }
+        main table thead {
+            background-color: #f1f5f9 !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+        }
+        main table tbody tr:hover {
+            background-color: #f8fafc !important;
+        }
+        .sidebar-link {
+            color: #334155;
+            border-left: 3px solid transparent;
+            min-height: 42px;
+            font-size: 0.875rem;
+        }
+        .sidebar-link:hover {
+            background-color: #e4eaf1;
+            color: #0f172a;
+        }
         .sidebar-link.active {
-            background: linear-gradient(90deg, rgba(20, 184, 166, 0.22), rgba(20, 184, 166, 0.06));
-            color: #5eead4;
+            background-color: #e0f2fe;
+            color: #0369a1;
             font-weight: 600;
-            box-shadow: inset 3px 0 0 0 #14b8a6;
+            border-left-color: #0284c7;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
+        a, button, input, select, textarea { font-family: 'DM Sans', system-ui, sans-serif; }
+        .section-label { color: #64748b; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.tooth-diagram { background: linear-gradient(150deg, #f7fcff 0%, #eef7fd 100%); border: 1px solid #cfe3ef; border-radius: 12px; padding: 1rem; }
+.tooth-diagram-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.tooth-diagram-kicker { color: #0369a1; font: 600 .65rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .09em; }
+.tooth-diagram-title { color: #0f172a; font: 700 1rem 'Manrope', sans-serif; margin-top: .15rem; }
+.tooth-diagram-chip { color: #0369a1; background: #fff; border: 1px solid #bae6fd; border-radius: 999px; padding: .28rem .65rem; font: 600 .68rem 'IBM Plex Mono', monospace; white-space: nowrap; }
+.tooth-diagram-help { color: #64748b; font-size: .72rem; margin: .5rem 0 .25rem; }
+.tooth-arch-wrap { max-width: 640px; margin: 0 auto; }
+.tooth-arch-svg { width: 100%; height: auto; display: block; }
+.tooth-arch-caption { fill: #94a3b8; font: 600 9px 'IBM Plex Mono', monospace; letter-spacing: .16em; }
+.tooth-side-label { fill: #64748b; font: 600 10px 'IBM Plex Mono', monospace; letter-spacing: .18em; }
+.tooth-jaw-label-svg { fill: #94a3b8; font: italic 600 17px 'Manrope', 'DM Sans', sans-serif; }
+.tooth-anchor { cursor: pointer; }
+.tooth-shape { transform-box: fill-box; transform-origin: center; transition: filter .18s ease, transform .18s ease; }
+.tooth-shape .tooth-path { fill: #ffffff; stroke: #475569; stroke-width: 1.5; stroke-linejoin: round; transition: fill .18s ease, stroke .18s ease; }
+.tooth-shape:hover .tooth-path { fill: #e0f2fe; stroke: #0284c7; }
+.tooth-shape:hover { transform: scale(1.08); filter: drop-shadow(0 5px 7px rgba(2,132,199,.28)); z-index: 3; }
+.tooth-shape .tooth-label { fill: #1e293b; font: 700 13px 'IBM Plex Mono', monospace; pointer-events: none; user-select: none; }
+.tooth-shape-selected .tooth-path, .tooth-shape-selected:hover .tooth-path { fill: #bae6fd; stroke: #0284c7; stroke-width: 2.6; }
+.tooth-shape-selected .tooth-label { fill: #075985; }
+.tooth-shape-selected { filter: drop-shadow(0 0 6px rgba(2,132,199,.5)); }
+.tooth-tone-cavity .tooth-path { fill: #fef3c7; stroke: #d97706; }
+.tooth-tone-filled .tooth-path { fill: #e0f2fe; stroke: #0284c7; }
+.tooth-tone-crown .tooth-path { fill: #ede9fe; stroke: #7c3aed; }
+.tooth-tone-missing .tooth-path { fill: #ffe4e6; stroke: #e11d48; stroke-dasharray: 4 3; }
+.tooth-static { cursor: default; }
+.tooth-static:hover { transform: none; filter: none; }
+.tooth-static:hover .tooth-path { fill: #ffffff; stroke: #475569; }
+.tooth-static.tooth-tone-cavity:hover .tooth-path { fill: #fef3c7; stroke: #d97706; }
+.tooth-static.tooth-tone-filled:hover .tooth-path { fill: #e0f2fe; stroke: #0284c7; }
+.tooth-static.tooth-tone-crown:hover .tooth-path { fill: #ede9fe; stroke: #7c3aed; }
+.tooth-static.tooth-tone-missing:hover .tooth-path { fill: #ffe4e6; stroke: #e11d48; }
+.tooth-diagram-legend { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed #d5e6f0; color: #64748b; font-size: .65rem; }
+.legend-dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 999px; vertical-align: -1px; margin-right: .2rem; border: 1px solid rgba(15,23,42,.14); }
+.legend-healthy { background: #fff; }
+.legend-cavity { background: #fef3c7; border-color: #f59e0b; }
+.legend-filled { background: #e0f2fe; border-color: #38bdf8; }
+.legend-crown { background: #ede9fe; border-color: #a78bfa; }
+.legend-missing { background: #ffe4e6; border-color: #fb7185; }
+.tooth-arch-divider { stroke: #dbe7f0; stroke-width: 1; stroke-dasharray: 5 5; }
+.tooth-selected-detail { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; padding: .65rem .75rem; background: #fff; border: 1px solid #bae6fd; border-left: 3px solid #0284c7; border-radius: 8px; }
+.tooth-selected-badge { flex-shrink: 0; width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center; background: #0369a1; color: #fff; border-radius: 7px; font: 800 1.1rem 'Manrope', sans-serif; font-style: italic; }
+.tooth-selected-copy h4 { margin: 0; color: #0f172a; font: 700 .85rem 'Manrope', sans-serif; }
+.tooth-selected-copy p { margin: .15rem 0 0; color: #64748b; font-size: .68rem; }
+.tooth-dot-sep { color: #cbd5e1; margin: 0 .3rem; }
+.tooth-selected-all { margin: .25rem 0 0; color: #475569; font-size: .65rem; }
+.tooth-selected-all strong { color: #0369a1; font-family: 'IBM Plex Mono', monospace; }
+.tooth-clear-link { color: #0284c7; text-decoration: underline; font-weight: 600; }
+.tooth-clear-link:hover { color: #075985; }
+@media (max-width: 640px) { .tooth-diagram { padding: .7rem; } .tooth-diagram-head { flex-direction: column; gap: .35rem; } .tooth-shape .tooth-label { font-size: 15px; } }
+        .desktop-toolbar-btn {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            border-radius: 0.25rem;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            transition: all 0.12s ease;
+        }
+        .desktop-toolbar-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+        .desktop-toolbar-btn-primary {
+            background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+            border: 1px solid #075985;
+            color: #ffffff;
+            border-radius: 0.25rem;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            transition: all 0.12s ease;
+        }
+        .desktop-toolbar-btn-primary:hover {
+            background: #075985;
         }
     </style>
 </head>
-<body class="bg-slate-100/90 font-sans antialiased text-slate-800">
-    <div class="flex h-screen overflow-hidden">
+<body class="bg-[#EDF1F5] font-sans antialiased text-slate-800">
+    <div class="flex flex-col h-screen overflow-hidden">
 
-        {{-- Mobile Sidebar Backdrop --}}
-        <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs hidden md:hidden" onclick="toggleSidebar()"></div>
-
-        {{-- Dark Slate Sidebar --}}
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 shadow-2xl flex flex-col transition-transform duration-300 -translate-x-full md:translate-x-0 md:relative md:z-auto">
-            {{-- Brand --}}
-            <div class="h-16 flex items-center justify-between border-b border-slate-800 px-4">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-primary-900/40">
-                        <i class="fas fa-tooth text-white text-sm"></i>
-                    </div>
-                    <div class="leading-tight">
-                        <span class="text-sm font-extrabold text-white tracking-wide">DENTADESK</span>
-                        <span class="block text-[10px] text-primary-400 font-semibold uppercase tracking-widest">Clinic Portal</span>
-                    </div>
-                </a>
-                <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white p-1">
-                    <i class="fas fa-times text-lg"></i>
+        {{-- Top Desktop Application Title & Toolbar --}}
+        <header class="h-12 bg-gradient-to-b from-[#FFFFFF] to-[#EBEEF3] border-b border-[#C5CED8] flex items-center justify-between px-3 md:px-4 flex-shrink-0 z-30">
+            {{-- Left: App Brand & Active Window Title --}}
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="md:hidden text-slate-600 p-1.5 rounded border border-slate-300 bg-white hover:bg-slate-50">
+                    <i class="fas fa-bars text-xs"></i>
                 </button>
-            </div>
-
-            {{-- Navigation --}}
-            <nav class="flex-1 py-4 overflow-y-auto">
-                <ul class="space-y-1 px-3">
-                    <li>
-                        <a href="{{ route('admin.dashboard') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                            <i class="fas fa-chart-pie w-5 text-center text-xs"></i>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-
-                    <li class="pt-4 pb-1">
-                        <span class="px-3.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Practice & Register</span>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.appointments.daily-register') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
-                            <i class="fas fa-clipboard-list w-5 text-center text-xs"></i>
-                            <span>Daily Register</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.appointments.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.appointments.*') && !request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
-                            <i class="fas fa-calendar-check w-5 text-center text-xs"></i>
-                            <span>All Appointments</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.follow-ups.index') }}" class="sidebar-link flex items-center justify-between px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.follow-ups.*') ? 'active' : '' }}">
-                            <span class="flex items-center gap-3">
-                                <i class="fas fa-bell w-5 text-center text-xs"></i>
-                                <span>Follow-Up Calls</span>
-                            </span>
-                            @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
-                                <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-                                    {{ $adminFollowUpStats['needs_call'] }}
-                                </span>
-                            @endif
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.patients.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.patients.*') ? 'active' : '' }}">
-                            <i class="fas fa-users w-5 text-center text-xs"></i>
-                            <span>Patients & History</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.doctors.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}">
-                            <i class="fas fa-user-doctor w-5 text-center text-xs"></i>
-                            <span>Doctors</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.services.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
-                            <i class="fas fa-stethoscope w-5 text-center text-xs"></i>
-                            <span>Services</span>
-                        </a>
-                    </li>
-
-                    <li class="pt-4 pb-1">
-                        <span class="px-3.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Clinical</span>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.treatments.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.treatments.*') ? 'active' : '' }}">
-                            <i class="fas fa-procedures w-5 text-center text-xs"></i>
-                            <span>Treatments</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.prescriptions.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.prescriptions.*') ? 'active' : '' }}">
-                            <i class="fas fa-prescription w-5 text-center text-xs"></i>
-                            <span>Prescriptions</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.tooth-chart.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.tooth-chart.*') ? 'active' : '' }}">
-                            <i class="fas fa-tooth w-5 text-center text-xs"></i>
-                            <span>Dental Chart</span>
-                        </a>
-                    </li>
-
-                    <li class="pt-4 pb-1">
-                        <span class="px-3.5 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Billing & Desk</span>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.invoices.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.invoices.*') ? 'active' : '' }}">
-                            <i class="fas fa-file-invoice-dollar w-5 text-center text-xs"></i>
-                            <span>Invoices (৳)</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('admin.contact.index') }}" class="sidebar-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition text-sm {{ request()->routeIs('admin.contact.*') ? 'active' : '' }}">
-                            <i class="fas fa-envelope-open-text w-5 text-center text-xs"></i>
-                            <span>Contact & Inbox</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
-            {{-- Footer --}}
-            <div class="border-t border-slate-800 p-3 space-y-1">
-                <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-3 px-3.5 py-2 text-slate-400 hover:text-primary-300 transition text-xs font-medium rounded-xl hover:bg-white/5">
-                    <i class="fas fa-external-link-alt w-5 text-center"></i>
-                    <span>View Public Website</span>
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
+                    <div class="w-7 h-7 bg-primary-600 rounded flex items-center justify-center flex-shrink-0 text-white shadow-2xs">
+                        <i class="fas fa-tooth text-xs"></i>
+                    </div>
+                    <div class="leading-none">
+                        <span class="text-xs font-bold text-slate-900 tracking-tight">DENTADESK</span>
+                        <span class="hidden sm:inline-block text-[10px] font-mono text-primary-700 bg-primary-50 border border-primary-200 px-1.5 py-0.2 rounded ml-1">Clinical ERP</span>
+                    </div>
                 </a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="flex items-center gap-3 px-3.5 py-2 text-slate-400 hover:text-red-400 transition text-xs font-medium rounded-xl hover:bg-red-500/10 w-full">
-                        <i class="fas fa-sign-out-alt w-5 text-center"></i>
-                        <span>Sign Out</span>
-                    </button>
-                </form>
+
+                <span class="hidden md:inline text-slate-300">|</span>
+
+                <div class="hidden md:flex items-center gap-1.5 text-xs text-slate-600 font-medium">
+                    <i class="fas fa-window-maximize text-slate-400 text-[11px]"></i>
+                    <span>@yield('title', 'Clinic Workspace')</span>
+                </div>
             </div>
-        </aside>
 
-        {{-- Main Content Shell --}}
-        <div class="flex-1 flex flex-col overflow-hidden min-w-0">
-            {{-- Top Header --}}
-            <header class="h-16 bg-white border-b border-slate-200/80 flex items-center justify-between px-4 md:px-6 flex-shrink-0">
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="md:hidden text-slate-600 p-2 -ml-1.5 rounded-xl hover:bg-slate-100">
-                        <i class="fas fa-bars text-lg"></i>
+            {{-- Right: Desktop Action Toolbar & Operator Info --}}
+            <div class="flex items-center gap-2">
+                <div class="hidden lg:flex items-center gap-1.5">
+                    <a href="{{ route('admin.appointments.daily-register') }}" class="desktop-toolbar-btn">
+                        <i class="fas fa-clipboard-list text-primary-600 text-[11px]"></i>
+                        <span>Daily Register</span>
+                    </a>
+                    <a href="{{ route('admin.follow-ups.index') }}" class="desktop-toolbar-btn {{ ($adminFollowUpStats['needs_call'] ?? 0) > 0 ? '!bg-amber-50 !border-amber-300 !text-amber-900' : '' }}">
+                        <i class="fas fa-phone-volume {{ ($adminFollowUpStats['needs_call'] ?? 0) > 0 ? 'text-amber-600 animate-pulse' : 'text-slate-500' }} text-[11px]"></i>
+                        <span>Follow-Up Calls</span>
+                        @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
+                            <span class="bg-amber-600 text-white text-[10px] font-mono font-bold px-1.5 rounded">{{ $adminFollowUpStats['needs_call'] }}</span>
+                        @endif
+                    </a>
+                    <a href="{{ route('admin.prescriptions.create') }}" class="desktop-toolbar-btn">
+                        <i class="fas fa-prescription text-primary-600 text-[11px]"></i>
+                        <span>Write Rx</span>
+                    </a>
+                    <a href="{{ route('admin.appointments.create') }}" class="desktop-toolbar-btn-primary">
+                        <i class="fas fa-plus text-[10px]"></i>
+                        <span>New Booking</span>
+                    </a>
+                </div>
+
+                <div class="hidden lg:block w-px h-5 bg-slate-300 mx-1"></div>
+
+                {{-- Operator Badge --}}
+                <div class="flex items-center gap-2 bg-white border border-slate-300 rounded px-2.5 py-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-semibold text-slate-700 hidden sm:inline">{{ auth()->user()->name }}</span>
+                    <span class="text-[10px] font-mono text-slate-400 hidden xl:inline">[ADMIN]</span>
+                </div>
+            </div>
+        </header>
+
+        {{-- Middle Workspace (Left Light Sidebar + Main Viewport) --}}
+        <div class="flex flex-1 overflow-hidden relative">
+            {{-- Mobile Backdrop --}}
+            <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-900/30 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+            {{-- Light Minimalistic Java Software Navigation Dock --}}
+            <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#F5F7FA] border-r border-[#C5CED8] flex flex-col transition-transform duration-200 -translate-x-full md:translate-x-0 md:relative md:z-auto">
+                {{-- Mobile Close Header --}}
+                <div class="h-10 flex md:hidden items-center justify-between border-b border-slate-200 px-3 bg-white">
+                    <span class="text-xs font-bold text-slate-700 uppercase">Navigation</span>
+                    <button onclick="toggleSidebar()" class="text-slate-500 hover:text-slate-800 p-1">
+                        <i class="fas fa-times text-sm"></i>
                     </button>
-                    <div class="hidden sm:flex items-center gap-2 text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full font-medium">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span>Jamalpur Chamber · {{ now()->format('D, d M Y') }}</span>
-                    </div>
                 </div>
 
-                <div class="flex items-center gap-3">
-                    {{-- Quick Actions --}}
-                    <div class="hidden lg:flex items-center gap-2">
-                        <a href="{{ route('admin.follow-ups.index') }}" class="text-xs font-semibold {{ ($adminFollowUpStats['needs_call'] ?? 0) > 0 ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
-                            <i class="fas fa-phone-volume text-[10px] {{ ($adminFollowUpStats['needs_call'] ?? 0) > 0 ? 'text-amber-600 animate-pulse' : '' }}"></i>
-                            <span>Follow-Up Reminders</span>
-                            @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
-                                <span class="bg-amber-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">{{ $adminFollowUpStats['needs_call'] }}</span>
-                            @endif
-                        </a>
-                        <a href="{{ route('admin.appointments.daily-register') }}" class="text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
-                            <i class="fas fa-clipboard-list text-[10px]"></i> Daily Register
-                        </a>
-                        <a href="{{ route('admin.appointments.create') }}" class="text-xs font-semibold bg-primary-50 text-primary-700 hover:bg-primary-100 px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5">
-                            <i class="fas fa-plus text-[10px]"></i> New Booking
-                        </a>
-                    </div>
+                {{-- Navigation Tree --}}
+                <nav class="flex-1 py-3 overflow-y-auto select-none">
+                    <ul class="space-y-0.5 px-2">
+                        <li>
+                            <a href="{{ route('admin.dashboard') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                                <i class="fas fa-table-columns w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>Overview Console</span>
+                            </a>
+                        </li>
 
-                    <div class="hidden lg:block w-px h-6 bg-slate-200 mx-1"></div>
+                        <li class="pt-3 pb-1">
+                            <span class="px-2.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">01. Practice Register</span>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.appointments.daily-register') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
+                                <i class="fas fa-clipboard-list w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>Daily Patient Register</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.appointments.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.appointments.*') && !request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
+                                <i class="fas fa-calendar-check w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>All Appointments</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.follow-ups.index') }}" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-r transition {{ request()->routeIs('admin.follow-ups.*') ? 'active' : '' }}">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fas fa-bell w-4 text-center text-[11px] text-slate-500"></i>
+                                    <span>Follow-Up Reminders</span>
+                                </span>
+                                @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
+                                    <span class="bg-amber-500 text-white text-[10px] font-mono font-bold px-1.5 py-0.2 rounded">
+                                        {{ $adminFollowUpStats['needs_call'] }}
+                                    </span>
+                                @endif
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.patients.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.patients.*') ? 'active' : '' }}">
+                                <i class="fas fa-id-card-clip w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>Patient EHR Records</span>
+                            </a>
+                        </li>
 
-                    {{-- Profile Badge --}}
-                    <div class="flex items-center gap-2.5">
-                        <div class="text-right hidden sm:block">
-                            <p class="text-xs font-bold text-slate-800">{{ auth()->user()->name }}</p>
-                            <p class="text-[11px] text-slate-500">Clinic Administrator</p>
-                        </div>
-                        <div class="w-9 h-9 bg-gradient-to-br from-primary-500 to-primary-700 text-white rounded-xl flex items-center justify-center flex-shrink-0 font-bold text-xs shadow-sm">
-                            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                        </div>
-                    </div>
+                        <li class="pt-3 pb-1">
+                            <span class="px-2.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">02. Clinical & Rx</span>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.prescriptions.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.prescriptions.*') ? 'active' : '' }}">
+                                <i class="fas fa-prescription w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>Prescriptions (Rx)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.treatments.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.treatments.*') ? 'active' : '' }}">
+                                <i class="fas fa-procedures w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>Treatment History</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.tooth-chart.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.tooth-chart.*') ? 'active' : '' }}">
+                                <i class="fas fa-tooth w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>32-Tooth Chart</span>
+                            </a>
+                        </li>
+
+                        <li class="pt-3 pb-1">
+                            <span class="px-2.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">03. Billing</span>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.invoices.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.invoices.*') ? 'active' : '' }}">
+                                <i class="fas fa-file-invoice-dollar w-4 text-center text-[11px] text-slate-500"></i>
+                                <span>Invoices & Billing (৳)</span>
+                            </a>
+                        </li>
+                        <li class="pt-3 pb-1">
+                            <details class="group" {{ request()->routeIs('admin.doctors.*', 'admin.services.*', 'admin.contact.*') ? 'open' : '' }}>
+                                <summary class="px-2.5 text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer list-none flex items-center justify-between {{ request()->routeIs('admin.doctors.*', 'admin.services.*', 'admin.contact.*') ? 'text-primary-700' : 'text-slate-400' }}">
+                                    <span>More Setup</span><i class="fas fa-chevron-down text-[9px] group-open:rotate-180 transition"></i>
+                                </summary>
+                                <div class="mt-1 space-y-0.5">
+                                    <a href="{{ route('admin.doctors.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}">
+                                        <i class="fas fa-user-doctor w-4 text-center text-[11px] text-slate-500"></i><span>Doctors Directory</span>
+                                    </a>
+                                    <a href="{{ route('admin.services.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
+                                        <i class="fas fa-list-check w-4 text-center text-[11px] text-slate-500"></i><span>Services Catalogue</span>
+                                    </a>
+                                    <a href="{{ route('admin.contact.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.contact.*') ? 'active' : '' }}">
+                                        <i class="fas fa-inbox w-4 text-center text-[11px] text-slate-500"></i><span>Clinic Settings & Inbox</span>
+                                    </a>
+                                </div>
+                            </details>
+                        </li>
+                    </ul>
+                </nav>
+
+                {{-- Bottom Dock Actions --}}
+                <div class="border-t border-[#D5DCE4] bg-[#EBEEF3] p-2 space-y-1">
+                    <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-2.5 px-2.5 py-1.5 text-slate-600 hover:text-primary-700 hover:bg-white rounded transition text-xs font-medium">
+                        <i class="fas fa-globe w-4 text-center text-[11px]"></i>
+                        <span>Public Clinic Website</span>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="flex items-center gap-2.5 px-2.5 py-1.5 text-slate-600 hover:text-red-700 hover:bg-red-50 rounded transition text-xs font-medium w-full">
+                            <i class="fas fa-power-off w-4 text-center text-[11px]"></i>
+                            <span>Log Out</span>
+                        </button>
+                    </form>
                 </div>
-            </header>
+            </aside>
 
-            {{-- Page Content --}}
-            <main class="flex-1 overflow-y-auto p-4 md:p-6">
+            {{-- Main Content Viewport --}}
+            <main class="flex-1 overflow-y-auto p-4 md:p-5 bg-[#EDF1F5]">
                 @yield('content')
             </main>
         </div>
+
+        {{-- Bottom Desktop Software Status Bar --}}
+        <footer class="h-6 bg-[#E4E9F0] border-t border-[#C5CED8] px-3 flex items-center justify-between text-[11px] font-mono text-slate-600 flex-shrink-0 select-none">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    SYSTEM READY
+                </span>
+                <span class="hidden sm:inline text-slate-400">|</span>
+                <span class="hidden sm:inline">Chamber: Jamalpur Sadar</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span>Follow-Ups Pending Call: <strong>{{ $adminFollowUpStats['needs_call'] ?? 0 }}</strong></span>
+                <span class="hidden sm:inline text-slate-400">|</span>
+                <span class="hidden sm:inline">{{ now()->format('d M Y') }}</span>
+            </div>
+        </footer>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -250,18 +393,17 @@
         }
 
         function swalConfirm(form, title, text) {
-            title = title || 'Are you sure?';
-            text = text || 'This action cannot be undone.';
+            title = title || 'Confirm Action';
+            text = text || 'This record change cannot be undone.';
             Swal.fire({
                 title: title,
                 text: text,
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#0d9488',
+                confirmButtonColor: '#0369a1',
                 cancelButtonColor: '#64748b',
-                confirmButtonText: 'Yes, proceed',
+                confirmButtonText: 'Confirm',
                 cancelButtonText: 'Cancel',
-                reverseButtons: true,
             }).then((result) => {
                 if (result.isConfirmed) {
                     form.submit();
@@ -269,32 +411,29 @@
             });
         }
 
-        function swalSuccess(title, text) {
+        @if(session('success'))
             Swal.fire({
                 icon: 'success',
-                title: title || 'Success',
-                text: text || '',
-                confirmButtonColor: '#0d9488',
-                timer: 3000,
-                timerProgressBar: true,
+                title: 'Completed',
+                text: @json(session('success')),
+                timer: 2600,
+                showConfirmButton: false,
+                toast: true,
+                position: 'top-end',
             });
-        }
+        @endif
 
-        function swalError(title, text) {
+        @if(session('error'))
             Swal.fire({
                 icon: 'error',
-                title: title || 'Error',
-                text: text || 'Something went wrong.',
-                confirmButtonColor: '#0d9488',
+                title: 'Error',
+                text: @json(session('error')),
+                confirmButtonColor: '#0369a1',
             });
-        }
+        @endif
     </script>
-    @if(session('success'))
-        <script>swalSuccess('Success', '{{ session('success') }}');</script>
-    @endif
-    @if(session('error'))
-        <script>swalError('Error', '{{ session('error') }}');</script>
-    @endif
     @stack('scripts')
 </body>
 </html>
+
+

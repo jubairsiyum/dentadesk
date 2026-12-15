@@ -42,8 +42,8 @@
                     <i class="fas fa-procedures"></i> Record Treatment
                 </a>
                 <a href="{{ route('admin.tooth-chart.index', ['patient_id' => $appointment->patient_id]) }}"
-                   class="bg-slate-800 text-white px-3.5 py-2 rounded-xl font-bold hover:bg-slate-900 transition text-xs inline-flex items-center gap-1.5">
-                    <i class="fas fa-tooth text-primary-400"></i> Dental Chart
+                   class="bg-white border border-slate-300 text-slate-800 px-3.5 py-2 rounded-md font-semibold hover:bg-slate-50 transition text-xs inline-flex items-center gap-1.5">
+                    <i class="fas fa-tooth text-primary-600"></i> Dental Chart
                 </a>
             @endif
             <a href="{{ route('admin.appointments.edit', $appointment) }}" class="bg-amber-500 text-white px-3.5 py-2 rounded-xl font-bold hover:bg-amber-600 transition text-xs inline-flex items-center gap-1.5">
@@ -78,6 +78,19 @@
                     <p class="text-sm font-extrabold text-slate-900 mt-0.5">{{ $appointment->dental_problem ?: ($appointment->department ?: 'General Consultation') }}</p>
                 </div>
             </div>
+
+            @if($appointment->tooth_number)
+                <div class="mb-4">
+                    @php
+                        preg_match_all('/\d+/', (string) $appointment->tooth_number, $toothMatches);
+                        $selectedUniversalTooth = implode(',', array_values(array_filter(
+                            array_map('intval', $toothMatches[0]),
+                            fn ($v) => $v >= 1 && $v <= 32
+                        )));
+                    @endphp
+                    @include('components.universal-tooth-selector', ['records' => $appointment->patient?->toothRecords ?? collect(), 'selectedTooth' => $selectedUniversalTooth, 'interactive' => false, 'alpine' => false])
+                </div>
+            @endif
 
             @if($appointment->message)
                 <div class="bg-slate-50 rounded-xl p-3.5 mb-4 border border-slate-200/60">

@@ -52,8 +52,8 @@
                 <i class="fas fa-chevron-left text-[10px]"></i> Prev Day
             </a>
 
-            <div class="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
-                <i class="fas fa-calendar-day text-primary-400"></i>
+            <div class="px-3.5 py-1.5 bg-primary-50 border border-primary-200 text-primary-800 rounded-md text-xs sm:text-sm font-mono font-bold flex items-center gap-2">
+                <i class="fas fa-calendar-day text-primary-600"></i>
                 <span>{{ $selectedCarbon->format('l, d M Y') }}</span>
             </div>
 

@@ -51,6 +51,84 @@ class DentalClinicWorkflowTest extends TestCase
         $this->assertEquals($doctor->id, $appointment->doctor_id);
         $this->assertEquals('Severe Toothache / Pain', $appointment->dental_problem);
         $this->assertEquals('Lower Right Molar (#46-#48)', $appointment->tooth_number);
+
+        $this->get(route('login'))->assertOk();
+    }
+
+    public function test_doctor_records_multiple_affected_teeth_during_consultation(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $doctor = Doctor::create([
+            'name' => 'Dr. Sher Shah',
+            'qualification' => 'BDS',
+            'specialization' => 'Dental Surgeon',
+            'registration_number' => 'D-10448',
+            'visiting_hours' => 'Sat–Thu: 10:00 AM – 8:30 PM',
+        ]);
+
+        // Public booking stays simple: no tooth chart on the frontend form.
+        $response = $this->post(route('appointment.store'), [
+            'patient_name' => 'Hasan Mahmud',
+            'phone' => '01612-990877',
+            'doctor_id' => $doctor->id,
+            'dental_problem' => 'Cavity / Tooth Decay',
+            'visit_type' => 'new',
+            'preferred_date' => now()->addDay()->toDateString(),
+            'preferred_time' => '17:30',
+        ]);
+
+        $response->assertRedirect(route('appointment.create'));
+
+        $appointment = Appointment::where('phone', '01612-990877')->firstOrFail();
+        $this->assertNull($appointment->tooth_number);
+
+        // Doctor examines the patient and records multiple affected teeth.
+        $this->actingAs($admin)
+            ->patch(route('admin.appointments.update-consultation', $appointment), [
+                'tooth_number' => '#3, #14, #19',
+                'dental_problem' => 'Multiple caries: #3, #14, #19',
+                'clinical_notes' => 'Composite filling planned for all three teeth.',
+                'status' => 'completed',
+            ])
+            ->assertRedirect();
+
+        $appointment->refresh();
+        $this->assertEquals('#3, #14, #19', $appointment->tooth_number);
+
+        // Consultation view highlights every affected tooth on the chart.
+        $this->actingAs($admin)
+            ->get(route('admin.appointments.show', $appointment))
+            ->assertOk()
+            ->assertSee('Teeth #3, #14, #19', false);
+
+        // Doctor can start a prescription straight from the dental chart with the tooth pre-selected.
+        $this->actingAs($admin)
+            ->get(route('admin.prescriptions.create', ['patient_id' => $appointment->patient_id, 'tooth' => '19']))
+            ->assertOk();
+
+        // Prescriptions can carry multiple affected teeth as well.
+        $this->actingAs($admin)
+            ->post(route('admin.prescriptions.store'), [
+                'patient_id' => $appointment->patient_id,
+                'appointment_id' => $appointment->id,
+                'doctor_id' => $doctor->id,
+                'prescription_date' => today()->toDateString(),
+                'tooth_number' => '3, 14, 19',
+                'diagnosis' => 'Multiple caries restored on #3, #14, #19',
+                'items' => [
+                    [
+                        'medicine_name' => 'Tab. Napa Extend',
+                        'dosage' => '665mg',
+                        'frequency' => '1+0+1',
+                        'duration' => '3 Days',
+                        'instructions' => 'After meal',
+                    ],
+                ],
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('prescriptions', ['tooth_number' => '3, 14, 19']);
     }
 
     public function test_doctor_prescription_updates_follow_up_and_admin_can_call_and_reschedule(): void
@@ -159,5 +237,16 @@ class DentalClinicWorkflowTest extends TestCase
         $this->assertEquals('completed', $appointment->follow_up_status);
 
         $this->assertEquals(2, Appointment::where('patient_id', $patient->id)->count());
+
+        // 6. Verify all redesigned light clinical frontend & admin pages render cleanly
+        $this->get(route('home'))->assertOk();
+        $this->get(route('services.index'))->assertOk();
+        $this->get(route('doctors.index'))->assertOk();
+        $this->get(route('about'))->assertOk();
+        $this->get(route('contact.index'))->assertOk();
+        $this->get(route('appointment.create'))->assertOk();
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))->assertOk();
+        $this->actingAs($admin)->get(route('admin.tooth-chart.index', ['patient_id' => $patient->id]))->assertOk();
     }
 }

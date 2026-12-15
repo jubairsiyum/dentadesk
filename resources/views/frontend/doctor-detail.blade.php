@@ -3,17 +3,17 @@
 @section('title', $doctor->name . ' — DentaDesk Dental Care')
 
 @section('content')
-<section class="bg-gradient-to-br from-slate-900 via-primary-950 to-slate-900 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <nav class="flex justify-center items-center gap-2 text-xs text-primary-300 mb-3 font-medium">
-            <a href="{{ route('home') }}" class="hover:text-white transition">Home</a>
+<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2 font-medium">
+            <a href="{{ route('home') }}" class="hover:text-primary-600 transition">Home</a>
             <span>/</span>
-            <a href="{{ route('doctors.index') }}" class="hover:text-white transition">Specialists</a>
+            <a href="{{ route('doctors.index') }}" class="hover:text-primary-600 transition">Specialists</a>
             <span>/</span>
-            <span class="text-white">{{ $doctor->name }}</span>
+            <span class="text-slate-800 font-semibold">{{ $doctor->name }}</span>
         </nav>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white">{{ $doctor->name }}</h1>
-        <p class="text-primary-300 font-semibold text-sm sm:text-base mt-2">{{ $doctor->specialization }}</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{{ $doctor->name }}</h1>
+        <p class="text-primary-700 font-semibold text-xs sm:text-sm mt-1">{{ $doctor->specialization }}</p>
     </div>
 </section>
 
@@ -30,7 +30,7 @@
                                 <i class="fas fa-user-doctor text-primary-300 text-7xl"></i>
                             </div>
                         @endif
-                        <span class="absolute top-3 left-3 bg-slate-900/85 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        <span class="absolute top-3 left-3 bg-white/95 border border-slate-200 text-slate-800 text-xs font-mono font-bold px-2.5 py-0.5 rounded shadow-2xs">
                             BMDC Reg. {{ $doctor->registration_number }}
                         </span>
                     </div>

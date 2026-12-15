@@ -49,6 +49,11 @@ class AdminPrescriptionController extends Controller
             ? Patient::with(['prescriptions.items', 'prescriptions.doctor', 'treatments.doctor', 'toothRecords'])->find($selectedPatientId)
             : null;
 
+        // Arriving from the Dental Chart with a tooth clicked: pre-select it on the form.
+        $selectedTooth = preg_match('/^(?:[1-9]|[12][0-9]|3[0-2])$/', (string) $request->input('tooth', ''))
+            ? (string) $request->input('tooth')
+            : '';
+
         return view('admin.prescriptions.create', compact(
             'patients',
             'doctors',
@@ -56,7 +61,8 @@ class AdminPrescriptionController extends Controller
             'selectedPatientId',
             'selectedAppointmentId',
             'selectedAppointment',
-            'selectedPatient'
+            'selectedPatient',
+            'selectedTooth'
         ));
     }
 
