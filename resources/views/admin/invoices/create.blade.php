@@ -109,7 +109,7 @@
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-xs font-medium text-gray-500 mb-1">Total</label>
-                                    <div class="line-total px-3 py-2 bg-gray-50 rounded-lg text-sm font-medium text-gray-900">৳0.00</div>
+                                    <div class="line-total px-3 py-2 bg-gray-50 rounded-lg text-sm font-medium text-gray-900">৳ 0.00</div>
                                 </div>
                             </div>
                         </div>
@@ -127,20 +127,20 @@
                 <div class="space-y-2 text-sm">
                     <div class="flex justify-between">
                         <span class="text-gray-500">Subtotal</span>
-                        <span class="font-medium text-gray-900" id="subtotal">৳0.00</span>
+                        <span class="font-medium text-gray-900" id="subtotal">৳ 0.00</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-500">Discount</span>
-                        <span class="font-medium text-gray-900" id="discountDisplay">-৳0.00</span>
+                        <span class="font-medium text-gray-900" id="discountDisplay">-৳ 0.00</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-500">Tax</span>
-                        <span class="font-medium text-gray-900" id="taxDisplay">+৳0.00</span>
+                        <span class="font-medium text-gray-900" id="taxDisplay">+৳ 0.00</span>
                     </div>
                     <div class="border-t pt-2 mt-2">
                         <div class="flex justify-between">
                             <span class="text-gray-900 font-semibold">Grand Total</span>
-                            <span class="text-lg font-bold text-primary-600" id="grandTotal">৳0.00</span>
+                            <span class="text-lg font-bold text-primary-600" id="grandTotal">৳ 0.00</span>
                         </div>
                     </div>
                 </div>
@@ -193,7 +193,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-medium text-gray-500 mb-1">Total</label>
-                        <div class="line-total px-3 py-2 bg-gray-50 rounded-lg text-sm font-medium text-gray-900">৳0.00</div>
+                        <div class="line-total px-3 py-2 bg-gray-50 rounded-lg text-sm font-medium text-gray-900">৳ 0.00</div>
                     </div>
                 </div>
             </div>
@@ -217,7 +217,7 @@
             const total = qty * price;
             const totalEl = item.querySelector('.line-total');
             if (totalEl) {
-                totalEl.textContent = '৳' + total.toFixed(2);
+                totalEl.textContent = '৳ ' + total.toFixed(2);
             }
             subtotal += total;
         });
@@ -228,10 +228,10 @@
         const taxAmount = taxableAmount * (taxRate / 100);
         const grandTotal = taxableAmount + taxAmount;
 
-        document.getElementById('subtotal').textContent = '৳' + subtotal.toFixed(2);
-        document.getElementById('discountDisplay').textContent = '-৳' + discount.toFixed(2);
-        document.getElementById('taxDisplay').textContent = '+৳' + taxAmount.toFixed(2);
-        document.getElementById('grandTotal').textContent = '৳' + grandTotal.toFixed(2);
+        document.getElementById('subtotal').textContent = '৳ ' + subtotal.toFixed(2);
+        document.getElementById('discountDisplay').textContent = '-৳ ' + discount.toFixed(2);
+        document.getElementById('taxDisplay').textContent = '+৳ ' + taxAmount.toFixed(2);
+        document.getElementById('grandTotal').textContent = '৳ ' + grandTotal.toFixed(2);
     }
 
     calculateTotals();

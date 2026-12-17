@@ -4,8 +4,8 @@
 
 @section('content')
 {{-- Page Header --}}
-<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="bg-gradient-to-b from-[#DCEBFA] via-[#EDF5FD] to-[#F4F8FE] border-b border-blue-100 py-10">
+    <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         <span class="inline-block text-primary-700 text-[11px] font-mono font-semibold uppercase tracking-wider bg-white border border-sky-200 px-2.5 py-0.5 rounded mb-2">BMDC Verified Consultants</span>
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Our Dental Specialists</h1>
         <p class="text-slate-600 text-xs sm:text-sm max-w-2xl mt-1">Experienced Bangladeshi dental surgeons from SOMC, Dhaka Dental College, BSMMU, and CMC dedicated to painless, ethical care.</p>
@@ -14,7 +14,7 @@
 
 {{-- Doctors Grid with Interactive Search --}}
 <section class="py-16 bg-slate-50/70" x-data="{ search: '' }">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         <div class="max-w-lg mx-auto mb-10">
             <div class="relative">
                 <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
@@ -54,7 +54,7 @@
                                 <a href="{{ route('doctors.show', $doctor) }}" class="flex-1 text-center bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-lg text-xs font-bold transition">
                                     View Profile
                                 </a>
-                                <a href="{{ route('appointment.create', ['doctor' => $doctor->id]) }}" class="flex-1 text-center bg-primary-600 hover:bg-primary-700 text-white py-2 rounded-lg text-xs font-bold transition">
+                                <a href="{{ route('appointment.create', ['doctor' => $doctor->id]) }}" class="flex-1 text-center bg-[#DC2626] hover:bg-[#B91C1C] text-white py-2 rounded-lg text-xs font-bold transition">
                                     Book Visit
                                 </a>
                             </div>

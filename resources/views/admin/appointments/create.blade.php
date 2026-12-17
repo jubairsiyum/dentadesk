@@ -3,6 +3,15 @@
 @section('title', 'New Appointment')
 
 @section('content')
+@php
+    $initialStep = 1;
+    if ($errors->hasAny(['doctor_id', 'department', 'dental_problem', 'tooth_number', 'message'])) {
+        $initialStep = 2;
+    } elseif ($errors->hasAny(['preferred_date', 'preferred_time', 'visit_type', 'status'])) {
+        $initialStep = 3;
+    }
+@endphp
+
 <div class="mb-6 md:mb-8">
     <a href="{{ route('admin.appointments.index') }}" class="text-primary-600 hover:text-primary-700 text-sm font-medium inline-flex items-center gap-1 mb-2">
         <i class="fas fa-arrow-left"></i> Back to Appointments
@@ -11,12 +20,137 @@
     <p class="text-gray-600 text-sm">Create a new patient appointment</p>
 </div>
 
-<form action="{{ route('admin.appointments.store') }}" method="POST">
+<form action="{{ route('admin.appointments.store') }}" method="POST" class="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-3"
+    x-data="{
+        step: {{ $initialStep }},
+        totalSteps: 3,
+        panelHeight: 0,
+        preferredTime: '{{ old('preferred_time', '10:30') }}',
+        morningSlots: [
+            { val: '10:00', label: '10:00 AM' },
+            { val: '10:30', label: '10:30 AM' },
+            { val: '11:00', label: '11:00 AM' },
+            { val: '11:30', label: '11:30 AM' },
+            { val: '12:00', label: '12:00 PM' },
+            { val: '12:30', label: '12:30 PM' },
+            { val: '13:00', label: '1:00 PM' },
+            { val: '13:30', label: '1:30 PM' }
+        ],
+        eveningSlots: [
+            { val: '16:30', label: '4:30 PM' },
+            { val: '17:00', label: '5:00 PM' },
+            { val: '17:30', label: '5:30 PM' },
+            { val: '18:00', label: '6:00 PM' },
+            { val: '18:30', label: '6:30 PM' },
+            { val: '19:00', label: '7:00 PM' },
+            { val: '19:30', label: '7:30 PM' },
+            { val: '20:00', label: '8:00 PM' }
+        ],
+        init() {
+            this.$watch('step', () => this.syncHeight());
+            const observer = new ResizeObserver(() => this.syncHeight());
+            for (let s = 1; s <= this.totalSteps; s++) observer.observe(this.$refs['step' + s]);
+            this.syncHeight();
+        },
+        syncHeight() {
+            this.$nextTick(() => {
+                const panel = this.$refs['step' + this.step];
+                if (panel) this.panelHeight = panel.offsetHeight;
+            });
+        },
+        goToStep(target) {
+            this.step = target;
+        },
+        validateStep(stepNumber) {
+            const panel = this.$refs['step' + stepNumber];
+            const invalid = panel ? [...panel.querySelectorAll('input[required], select[required], textarea[required]')].find(field => !field.checkValidity()) : null;
+            if (invalid) {
+                this.warn(stepNumber, invalid);
+                return false;
+            }
+            if (stepNumber === 3 && !this.preferredTime) {
+                this.warn(stepNumber, null, 'Please select a time slot.');
+                return false;
+            }
+            return true;
+        },
+        warn(stepNumber, field, message) {
+            this.step = stepNumber;
+            this.$nextTick(() => {
+                const label = field?.labels?.[0]?.textContent.replace('*', '').trim();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Missing information',
+                    text: message || (label ? label + ' is required.' : 'Please fill in all required fields.'),
+                    confirmButtonColor: '#1674c8',
+                });
+                field?.focus();
+            });
+        },
+        handleSubmit(event) {
+            event.preventDefault();
+            if (this.step !== this.totalSteps || !this.validateAll()) return;
+            Swal.fire({
+                icon: 'question',
+                title: 'Create appointment?',
+                text: 'Please confirm the booking details.',
+                showCancelButton: true,
+                confirmButtonColor: '#1674c8',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Create',
+                cancelButtonText: 'Cancel',
+            }).then((result) => {
+                if (result.isConfirmed) this.$el.submit();
+            });
+        },
+        validateAll() {
+            for (let s = 1; s <= this.totalSteps; s++) {
+                if (!this.validateStep(s)) return false;
+            }
+            return true;
+        },
+        nextStep() {
+            if (this.step < this.totalSteps && this.validateStep(this.step)) this.step += 1;
+        },
+        prevStep() {
+            if (this.step > 1) this.step -= 1;
+        }
+    }"
+    @submit="handleSubmit($event)">
     @csrf
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-        {{-- Patient Info --}}
-        <div class="lg:col-span-2 space-y-4 md:space-y-6">
-            {{-- Patient Selection --}}
+
+    <div class="space-y-6 lg:col-span-2">
+    {{-- Step Progress --}}
+    <div class="rounded-xl border border-blue-100 bg-white p-3 shadow-sm md:p-4">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <button type="button" @click="goToStep(1)"
+                class="flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-blue-300"
+                :class="step === 1 ? 'border-primary-600 bg-primary-50' : 'border-gray-200 bg-white hover:bg-gray-50'">
+                <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold transition"
+                    :class="step >= 1 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500'">1</span>
+                <span class="text-sm font-semibold" :class="step >= 1 ? 'text-primary-700' : 'text-gray-400'">Patient</span>
+            </button>
+            <button type="button" @click="goToStep(2)"
+                class="flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-blue-300"
+                :class="step === 2 ? 'border-primary-600 bg-primary-50' : 'border-gray-200 bg-white hover:bg-gray-50'">
+                <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold transition"
+                    :class="step >= 2 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500'">2</span>
+                <span class="text-sm font-semibold" :class="step >= 2 ? 'text-primary-700' : 'text-gray-400'">Doctor & Problem</span>
+            </button>
+            <button type="button" @click="goToStep(3)"
+                class="flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-blue-300"
+                :class="step === 3 ? 'border-primary-600 bg-primary-50' : 'border-gray-200 bg-white hover:bg-gray-50'">
+                <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold transition"
+                    :class="step >= 3 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500'">3</span>
+                <span class="text-sm font-semibold" :class="step >= 3 ? 'text-primary-700' : 'text-gray-400'">Date & Time</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 items-start -mx-1 -my-1 overflow-hidden px-1 py-1 transition-[height] duration-300 ease-out" :style="`height: ${panelHeight + 8}px`">
+
+        {{-- Step 1: Patient --}}
+        <div x-ref="step1" class="col-start-1 row-start-1 space-y-4 transition-opacity duration-200 ease-out" :class="step === 1 ? 'opacity-100' : 'invisible opacity-0 pointer-events-none'">
             <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
                 <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Patient Selection</h2>
                 <div class="space-y-4">
@@ -68,12 +202,6 @@
                         @error('patient_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
-                    <div class="flex items-center gap-3">
-                        <hr class="flex-1 border-gray-200">
-                        <span class="text-xs text-gray-500 font-medium uppercase">or create new</span>
-                        <hr class="flex-1 border-gray-200">
-                    </div>
-
                     <div>
                         <label class="flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" name="create_new_patient" id="create_new_patient" value="1" {{ old('create_new_patient') ? 'checked' : '' }} onchange="toggleNewPatientFields()" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
@@ -83,7 +211,6 @@
                 </div>
             </div>
 
-            {{-- Patient Details --}}
             <div class="bg-white rounded-xl shadow-sm p-4 md:p-6" id="patient-details-section">
                 <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Patient Information</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -129,10 +256,12 @@
                     </div>
                 </div>
             </div>
+        </div>
 
-            {{-- Appointment & Teeth Problem Details --}}
+        {{-- Step 2: Doctor & Problem --}}
+        <div x-ref="step2" class="col-start-1 row-start-1 transition-opacity duration-200 ease-out" :class="step === 2 ? 'opacity-100' : 'invisible opacity-0 pointer-events-none'">
             <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Appointment, Doctor & Teeth Problem</h2>
+                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Doctor & Teeth Problem</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="doctor_id" class="block text-sm font-medium text-gray-700 mb-1">Assign Doctor <span class="text-red-500">*</span></label>
@@ -167,17 +296,61 @@
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('tooth_number') border-red-500 @enderror">
                         @error('tooth_number')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
+                    <div class="sm:col-span-2">
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Symptoms / Patient Notes</label>
+                        <textarea name="message" id="message" rows="3" placeholder="Additional details about the patient's dental complaint..."
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('message') border-red-500 @enderror">{{ old('message') }}</textarea>
+                        @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Step 3: Date & Time --}}
+        <div x-ref="step3" class="col-start-1 row-start-1 transition-opacity duration-200 ease-out" :class="step === 3 ? 'opacity-100' : 'invisible opacity-0 pointer-events-none'">
+            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
+                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Date & Time</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="preferred_date" class="block text-sm font-medium text-gray-700 mb-1">Appointment Date <span class="text-red-500">*</span></label>
                         <input type="date" name="preferred_date" id="preferred_date" value="{{ old('preferred_date', request('date', date('Y-m-d'))) }}" required
                             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_date') border-red-500 @enderror">
                         @error('preferred_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
-                    <div>
-                        <label for="preferred_time" class="block text-sm font-medium text-gray-700 mb-1">Time <span class="text-red-500">*</span></label>
-                        <input type="time" name="preferred_time" id="preferred_time" value="{{ old('preferred_time', '10:30') }}" required
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('preferred_time') border-red-500 @enderror">
-                        @error('preferred_time')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Time Slot <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div class="rounded-xl border border-blue-100 bg-[#F7FBFF] p-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+                                    <i class="fas fa-sun text-amber-500"></i> Morning Chamber
+                                </p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <template x-for="slot in morningSlots" :key="slot.val">
+                                        <button type="button" @click="preferredTime = slot.val"
+                                            class="py-2.5 px-2 rounded-lg text-xs font-bold border transition"
+                                            :class="preferredTime === slot.val ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-primary-400 hover:bg-primary-50/40'"
+                                            x-text="slot.label"></button>
+                                    </template>
+                                </div>
+                                <p class="mt-2 text-[10px] text-slate-400">10:00 AM – 2:00 PM</p>
+                            </div>
+                            <div class="rounded-xl border border-blue-100 bg-[#F7FBFF] p-4">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+                                    <i class="fas fa-moon text-primary-500"></i> Evening Chamber
+                                </p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <template x-for="slot in eveningSlots" :key="slot.val">
+                                        <button type="button" @click="preferredTime = slot.val"
+                                            class="py-2.5 px-2 rounded-lg text-xs font-bold border transition"
+                                            :class="preferredTime === slot.val ? 'bg-primary-600 text-white border-primary-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-primary-400 hover:bg-primary-50/40'"
+                                            x-text="slot.label"></button>
+                                    </template>
+                                </div>
+                                <p class="mt-2 text-[10px] text-slate-400">4:30 PM – 8:30 PM</p>
+                            </div>
+                        </div>
+                        <input type="hidden" name="preferred_time" :value="preferredTime">
+                        @error('preferred_time')<p class="text-red-500 text-xs mt-2">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label for="visit_type" class="block text-sm font-medium text-gray-700 mb-1">Visit Type</label>
@@ -197,28 +370,31 @@
                         </select>
                         @error('status')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
-                    <div class="sm:col-span-2">
-                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Symptoms / Patient Notes</label>
-                        <textarea name="message" id="message" rows="2" placeholder="Additional details about the patient's dental complaint..."
-                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('message') border-red-500 @enderror">{{ old('message') }}</textarea>
-                        @error('message')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        {{-- Actions --}}
-        <div class="space-y-4 md:space-y-6">
-            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Actions</h2>
-                <div class="space-y-2">
-                    <button type="submit" class="w-full bg-primary-600 text-white px-4 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition text-sm">
-                        <i class="fas fa-save"></i> Create Appointment
-                    </button>
-                    <a href="{{ route('admin.appointments.index') }}" class="block w-full text-center bg-gray-200 text-gray-700 px-4 py-2.5 rounded-lg font-medium hover:bg-gray-300 transition text-sm">
-                        Cancel
-                    </a>
-                </div>
+    </div>
+
+    {{-- Actions --}}
+    <div class="lg:col-span-1 lg:sticky lg:top-20">
+        <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-3">Actions</h2>
+            <div class="space-y-2">
+                <button type="button" x-show="step < totalSteps" x-cloak @click="nextStep()"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-700 transition">
+                    Continue <i class="fas fa-arrow-right text-xs"></i>
+                </button>
+                <button type="submit" x-show="step === totalSteps" x-cloak
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-700 transition">
+                    <i class="fas fa-save text-xs"></i> Create Appointment
+                </button>
+                <button type="button" x-show="step > 1" x-cloak @click="prevStep()"
+                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
+                    <i class="fas fa-arrow-left text-xs"></i> Back
+                </button>
+                <a href="{{ route('admin.appointments.index') }}" class="block w-full text-center rounded-lg bg-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-300 transition">Cancel</a>
             </div>
         </div>
     </div>
@@ -310,6 +486,9 @@
     });
 
     document.addEventListener('DOMContentLoaded', function() {
+        @if($errors->any())
+            Swal.fire({ icon: 'error', title: 'Please check the form', text: 'Some details need attention. Please review the highlighted fields.', confirmButtonColor: '#1674c8' });
+        @endif
         @if(old('patient_id', $selectedPatientId))
             (function() {
                 const dropdown = document.getElementById('patient_dropdown');

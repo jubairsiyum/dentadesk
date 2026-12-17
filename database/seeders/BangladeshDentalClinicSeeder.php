@@ -30,10 +30,10 @@ class BangladeshDentalClinicSeeder extends Seeder
             [
                 'phone' => '01638-209228',
                 'email' => 'care@dentadesk.com.bd',
-                'address' => 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh',
+                'address' => 'EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka',
                 'whatsapp' => '8801638209228',
                 'facebook' => 'https://facebook.com/dentadesk.jamalpur',
-                'google_map_embed' => '<iframe src="https://www.google.com/maps?q=Jamalpur+Sadar,+Bangladesh&output=embed" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+                'google_map_embed' => '<iframe src="https://www.google.com/maps?q=EndowTech%2C+Shyamoli+Cinema+Hall+Building%2C+Level-08%2C+Shyamoli+Square%2C+Dhaka&output=embed" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
             ]
         );
 
@@ -46,7 +46,7 @@ class BangladeshDentalClinicSeeder extends Seeder
                 'qualification' => 'BDS (SOMC), PGT (Oral & Maxillofacial Surgery, MMC)',
                 'specialization' => 'Chief Dental Surgeon & Implantologist',
                 'visiting_hours' => 'Sat–Thu: 10:00 AM – 2:00 PM & 4:30 PM – 8:30 PM',
-                'bio' => 'Dr. Sher Shah is a BMDC-registered Chief Dental Surgeon (Reg. D-10448) who completed his BDS from Sylhet MAG Osmani Medical College and postgraduate training in Oral & Maxillofacial Surgery at Mymensingh Medical College. With over 9 years of clinical experience in painless root canal therapy, impacted wisdom tooth surgery, and dental implants, he leads DentaDesk Dental Care in Jamalpur.',
+                'bio' => 'Dr. Sher Shah is a BMDC-registered Chief Dental Surgeon (Reg. D-10448) who completed his BDS from Sylhet MAG Osmani Medical College and postgraduate training in Oral & Maxillofacial Surgery at Mymensingh Medical College. With over 9 years of clinical experience in painless root canal therapy, impacted wisdom tooth surgery, and dental implants, he leads DentaDesk Dental Care in Dhaka.',
             ],
             [
                 'registration_number' => 'D-11892',
@@ -55,7 +55,7 @@ class BangladeshDentalClinicSeeder extends Seeder
                 'qualification' => 'BDS (Dhaka Dental College), PGT (Orthodontics)',
                 'specialization' => 'Orthodontist & Cosmetic Dentist',
                 'visiting_hours' => 'Sat, Mon, Wed: 4:00 PM – 8:30 PM',
-                'bio' => 'Dr. Farzana Yasmin graduated from Dhaka Dental College (DDC) and specializes in metal & ceramic braces, clear aligners, smile design, and aesthetic composite veneers. She is known for her gentle chairside manner with teenagers and adult orthodontic patients across Jamalpur and Mymensingh.',
+                'bio' => 'Dr. Farzana Yasmin graduated from Dhaka Dental College (DDC) and specializes in metal & ceramic braces, clear aligners, smile design, and aesthetic composite veneers. She is known for her gentle chairside manner with teenagers and adult orthodontic patients across Dhaka.',
             ],
             [
                 'registration_number' => 'D-09654',
@@ -100,49 +100,41 @@ class BangladeshDentalClinicSeeder extends Seeder
             [
                 'title' => 'Dental Consultation & Digital X-Ray',
                 'description' => "Comprehensive oral examination, periodontal screening, and low-radiation digital RVG X-ray diagnostics. Our BMDC-registered surgeons walk you through your tooth chart, explain every finding clearly in Bangla or English, and provide a transparent written treatment plan in BDT before any procedure begins.\n\nTypical Consultation Fee: ৳500 – ৳800 (includes digital check-up).",
-                'icon' => 'fas fa-stethoscope',
                 'image' => 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=900&q=80',
             ],
             [
                 'title' => 'Ultrasonic Scaling & Polishing',
                 'description' => "Gentle, painless ultrasonic scaling to remove stubborn plaque, calculus (tartar), tea/coffee/betel-leaf stains, and bleeding-gum triggers, followed by fluoride paste polishing for smoother enamel and fresher breath.\n\nRecommended every 6 months. Typical Fee: ৳1,500 – ৳2,500.",
-                'icon' => 'fas fa-tooth',
                 'image' => 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&q=80',
             ],
             [
                 'title' => 'Painless Root Canal Treatment (RCT)',
                 'description' => "Modern single-sitting and multi-sitting rotary endodontics using electronic apex locators and biocompatible sealers. Save your natural infected or aching tooth comfortably under local anesthesia with strict Class-B autoclave instrument sterilization.\n\nTypical Fee: ৳5,500 – ৳8,500 depending on anterior or molar tooth.",
-                'icon' => 'fas fa-syringe',
                 'image' => 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=80',
             ],
             [
                 'title' => 'Tooth-Colored Composite Filling',
                 'description' => "High-strength nano-hybrid light-cure composite fillings (3M / GC Japan) shade-matched seamlessly to your natural teeth. Ideal for cavities, chipped front teeth, and replacing old silver amalgam fillings.\n\nTypical Fee: ৳1,500 – ৳3,000 per tooth.",
-                'icon' => 'fas fa-shield-halved',
                 'image' => 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=900&q=80',
             ],
             [
                 'title' => 'Zirconia & Porcelain Crown / Bridge',
                 'description' => "Precision CAD/CAM German Zirconia, E-Max all-ceramic, and Porcelain-Fused-to-Metal (PFM) dental crowns and bridges to protect root-canal-treated teeth or replace missing teeth with natural translucency and bite strength.\n\nTypical Fee: PFM ৳5,500 · Zirconia ৳12,000 – ৳16,000 per unit.",
-                'icon' => 'fas fa-crown',
                 'image' => 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=900&q=80',
             ],
             [
                 'title' => 'Braces & Orthodontic Aligners',
                 'description' => "Customized orthodontic treatment for crowded teeth, gaps, overbite, and jaw alignment using metal self-ligating braces, aesthetic ceramic braces, or removable clear aligners with flexible monthly EMI installments.\n\nTypical Package: ৳35,000 – ৳65,000 (monthly installment available).",
-                'icon' => 'fas fa-face-smile',
                 'image' => 'https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=900&q=80',
             ],
             [
                 'title' => 'Wisdom Tooth & Oral Surgery',
                 'description' => "Atraumatic painless extractions, surgical removal of impacted third molars (wisdom teeth), cyst enucleation, and minor oral surgical procedures performed under strict sterile protocols with complete post-operative care.\n\nTypical Fee: Simple Extraction ৳1,200 – ৳2,000 · Surgical Wisdom Tooth ৳4,500 – ৳7,500.",
-                'icon' => 'fas fa-band-aid',
                 'image' => 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900&q=80',
             ],
             [
                 'title' => 'Dental Implants & Smile Whitening',
                 'description' => "Permanent Korean and Swiss titanium dental implants for single or multiple missing teeth, alongside safe in-clinic LED laser teeth whitening and pediatric preventive care for children.\n\nTypical Fee: Laser Whitening ৳8,000 · Dental Implant from ৳45,000.",
-                'icon' => 'fas fa-wand-magic-sparkles',
                 'image' => 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80',
             ],
         ];
@@ -195,7 +187,7 @@ class BangladeshDentalClinicSeeder extends Seeder
                 'allergies' => $p['allergies'],
                 'medical_conditions' => $p['medical_conditions'],
                 'current_medications' => $p['current_medications'],
-                'medical_notes' => 'Registered at DentaDesk Dental Care, Jamalpur.',
+                'medical_notes' => 'Registered at DentaDesk Dental Care, Dhaka.',
             ]);
         }
 

@@ -325,7 +325,7 @@
                                             <span class="bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded"><i class="fas fa-tooth"></i> #{{ $treatment->tooth_number }}</span>
                                         @endif
                                     </div>
-                                    <span class="text-sm font-extrabold text-emerald-600">৳{{ number_format($treatment->cost) }}</span>
+                                    <span class="text-sm font-extrabold text-emerald-600">৳ {{ number_format($treatment->cost) }}</span>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
                                     <span><i class="fas fa-calendar"></i> {{ $treatment->treatment_date->format('d M Y') }}</span>
@@ -360,7 +360,7 @@
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $invoice->status_badge }}">{{ ucfirst($invoice->status) }}</span>
                             </div>
                             <div class="flex items-center justify-between text-xs text-slate-500">
-                                <span>Total: ৳{{ number_format($invoice->total) }} | Paid: ৳{{ number_format($invoice->paid_amount) }}</span>
+                                <span>Total: ৳ {{ number_format($invoice->total) }} | Paid: ৳ {{ number_format($invoice->paid_amount) }}</span>
                                 <span>{{ $invoice->invoice_date->format('d M Y') }}</span>
                             </div>
                         </a>

@@ -65,7 +65,7 @@
             <div>
                 <div class="clinic-name">DentaDesk Dental Clinic</div>
                 <div class="clinic-info">
-                    Patgram Road, Jamalpur<br>
+                    EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka<br>
                     Phone: 01638209228
                 </div>
             </div>
@@ -122,8 +122,8 @@
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $item->description }}</td>
                             <td>{{ $item->quantity }}</td>
-                            <td>৳{{ number_format($item->unit_price, 2) }}</td>
-                            <td>৳{{ number_format($item->quantity * $item->unit_price, 2) }}</td>
+                            <td>৳ {{ number_format($item->unit_price, 2) }}</td>
+                            <td>৳ {{ number_format($item->quantity * $item->unit_price, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -139,31 +139,31 @@
             <div class="totals-table">
                 <div class="totals-row">
                     <span class="label">Subtotal</span>
-                    <span class="amount">৳{{ number_format($invoice->subtotal, 2) }}</span>
+                    <span class="amount">৳ {{ number_format($invoice->subtotal, 2) }}</span>
                 </div>
                 @if($invoice->discount > 0)
                     <div class="totals-row">
                         <span class="label">Discount</span>
-                        <span class="amount">-৳{{ number_format($invoice->discount, 2) }}</span>
+                        <span class="amount">-৳ {{ number_format($invoice->discount, 2) }}</span>
                     </div>
                 @endif
                 @if($invoice->tax > 0)
                     <div class="totals-row">
                         <span class="label">Tax ({{ $invoice->tax }}%)</span>
-                        <span class="amount">+৳{{ number_format($invoice->tax_amount, 2) }}</span>
+                        <span class="amount">+৳ {{ number_format($invoice->tax_amount, 2) }}</span>
                     </div>
                 @endif
                 <div class="totals-row total">
                     <span class="label">Grand Total</span>
-                    <span class="amount">৳{{ number_format($invoice->total, 2) }}</span>
+                    <span class="amount">৳ {{ number_format($invoice->total, 2) }}</span>
                 </div>
                 <div class="totals-row paid">
                     <span class="label">Amount Paid</span>
-                    <span class="amount">৳{{ number_format($invoice->amount_paid, 2) }}</span>
+                    <span class="amount">৳ {{ number_format($invoice->amount_paid, 2) }}</span>
                 </div>
                 <div class="totals-row balance">
                     <span class="label">Balance Due</span>
-                    <span class="amount">৳{{ number_format($invoice->balance, 2) }}</span>
+                    <span class="amount">৳ {{ number_format($invoice->balance, 2) }}</span>
                 </div>
             </div>
         </div>
@@ -185,7 +185,7 @@
                             <tr>
                                 <td>{{ $payment->payment_date?->format('M d, Y') ?? '-' }}</td>
                                 <td>{{ ucfirst($payment->payment_method ?? '-') }}</td>
-                                <td style="color: #16a34a; font-weight: 600;">+৳{{ number_format($payment->amount, 2) }}</td>
+                                <td style="color: #16a34a; font-weight: 600;">+৳ {{ number_format($payment->amount, 2) }}</td>
                             </tr>
                         @endforeach
                     </tbody>

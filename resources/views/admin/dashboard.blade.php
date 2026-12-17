@@ -4,11 +4,10 @@
 
 @section('content')
 {{-- Console Header --}}
-<div class="bg-gradient-to-r from-primary-700 via-primary-600 to-cyan-600 rounded-md p-5 mb-5 text-white shadow-sm">
+<div class="bg-gradient-to-r from-[#0756A5] via-[#1674C8] to-[#3997DE] rounded-xl p-5 mb-5 text-white shadow-sm">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-2 text-primary-100 text-[11px] font-mono font-semibold uppercase tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
                 DentaDesk Clinical Operations
                 <span class="text-primary-200/70">·</span>
                 {{ now()->format('l, d M Y') }}
@@ -20,7 +19,7 @@
             <a href="{{ route('admin.appointments.daily-register') }}" class="bg-white text-primary-700 hover:bg-primary-50 px-3.5 py-2 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5">
                 <i class="fas fa-clipboard-list"></i> Open Daily Register
             </a>
-            <a href="{{ route('admin.appointments.create') }}" class="bg-primary-900/30 border border-white/30 text-white hover:bg-primary-900/50 px-3.5 py-2 rounded-md text-xs font-bold transition inline-flex items-center gap-1.5">
+            <a href="{{ route('admin.appointments.create') }}" class="bg-[#DC2626] border border-[#B91C1C] text-white hover:bg-[#B91C1C] px-3.5 py-2 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5">
                 <i class="fas fa-plus"></i> New Appointment
             </a>
         </div>
@@ -60,17 +59,17 @@
         </a>
         <div class="bg-white border border-emerald-200 rounded-md p-3">
             <div class="flex items-center justify-between"><span class="text-emerald-700 text-[10px] font-bold uppercase">Revenue</span><i class="fas fa-bangladeshi-taka-sign text-emerald-500 text-sm"></i></div>
-            <p class="text-lg font-extrabold text-emerald-700 mt-1">৳{{ number_format($thisMonthRevenue) }}</p>
+            <p class="text-lg font-extrabold text-emerald-700 mt-1">৳ {{ number_format($thisMonthRevenue) }}</p>
             <p class="text-[11px] text-slate-500">This month</p>
         </div>
         <div class="bg-white border border-sky-200 rounded-md p-3">
             <div class="flex items-center justify-between"><span class="text-sky-700 text-[10px] font-bold uppercase">Collected</span><i class="fas fa-chart-line text-sky-500 text-sm"></i></div>
-            <p class="text-lg font-extrabold text-slate-900 mt-1">৳{{ number_format($totalRevenue) }}</p>
+            <p class="text-lg font-extrabold text-slate-900 mt-1">৳ {{ number_format($totalRevenue) }}</p>
             <p class="text-[11px] text-slate-500">Total paid</p>
         </div>
         <a href="{{ route('admin.invoices.index') }}" class="bg-white border border-rose-200 rounded-md p-3 hover:border-rose-500 hover:shadow-sm transition">
             <div class="flex items-center justify-between"><span class="text-rose-700 text-[10px] font-bold uppercase">Outstanding</span><i class="fas fa-triangle-exclamation text-rose-500 text-sm"></i></div>
-            <p class="text-lg font-extrabold text-rose-700 mt-1">৳{{ number_format($totalOutstanding) }}</p>
+            <p class="text-lg font-extrabold text-rose-700 mt-1">৳ {{ number_format($totalOutstanding) }}</p>
             <p class="text-[11px] text-slate-500">Due balance</p>
         </a>
         <a href="{{ route('admin.prescriptions.index') }}" class="bg-white border border-primary-200 rounded-md p-3 hover:border-primary-500 hover:shadow-sm transition">
@@ -164,7 +163,7 @@
     new Chart(document.getElementById('revenueChart'), {
         type: 'bar',
         data: { labels: revenueData.map(d => d.month), datasets: [{ label: 'Revenue (৳)', data: revenueData.map(d => d.revenue), backgroundColor: '#60a5fa', hoverBackgroundColor: '#1674c8', borderRadius: 4, maxBarThickness: 30 }] },
-        options: { responsive: true, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ৳' + Number(ctx.raw).toLocaleString() } } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { callback: v => '৳' + v.toLocaleString(), font: { size: 10 } } }, x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } } } }
+        options: { responsive: true, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ৳ ' + Number(ctx.raw).toLocaleString() } } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { callback: v => '৳ ' + v.toLocaleString(), font: { size: 10 } } }, x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } } } }
     });
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',

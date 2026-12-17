@@ -20,7 +20,6 @@
             <thead class="bg-gray-50">
                 <tr>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Service</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Icon</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                 </tr>
@@ -34,14 +33,11 @@
                                     <img src="{{ $service->image_url }}" alt="{{ $service->title }}" class="w-12 h-12 rounded-lg object-cover">
                                 @else
                                     <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
-                                        <i class="{{ $service->icon ?? 'fas fa-medkit' }} text-primary-600"></i>
+                                        <i class="fas fa-tooth text-primary-600"></i>
                                     </div>
                                 @endif
                                 <div class="text-sm font-medium text-gray-900">{{ $service->title }}</div>
                             </div>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                            <i class="{{ $service->icon ?? 'fas fa-medkit' }}"></i>
                         </td>
                         <td class="px-6 py-4 text-sm text-gray-700 max-w-xs truncate">{{ Str::limit($service->description, 80) }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm">
@@ -80,7 +76,7 @@
                         @if($service->image)
                             <img src="{{ $service->image_url }}" alt="{{ $service->title }}" class="w-full h-full object-cover rounded-lg">
                         @else
-                            <i class="{{ $service->icon ?? 'fas fa-medkit' }} text-primary-600"></i>
+                            <i class="fas fa-tooth text-primary-600"></i>
                         @endif
                     </div>
                     <div>

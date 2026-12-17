@@ -394,7 +394,7 @@
         <div class="header">
             <div class="clinic-name">DentaDesk Dental Clinic</div>
             <div class="clinic-meta">
-                Patgram Road, Jamalpur<span>|</span>Phone: 01638209228<span>|</span>BMDC Reg: 10448
+                EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka<span>|</span>Phone: 01638209228<span>|</span>BMDC Reg: 10448
             </div>
         </div>
 

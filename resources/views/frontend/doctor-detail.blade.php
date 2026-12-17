@@ -3,8 +3,8 @@
 @section('title', $doctor->name . ' — DentaDesk Dental Care')
 
 @section('content')
-<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="bg-gradient-to-b from-[#DCEBFA] via-[#EDF5FD] to-[#F4F8FE] border-b border-blue-100 py-10">
+    <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2 font-medium">
             <a href="{{ route('home') }}" class="hover:text-primary-600 transition">Home</a>
             <span>/</span>
@@ -18,7 +18,7 @@
 </section>
 
 <section class="py-16 bg-slate-50/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-4">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden sticky top-24">
@@ -38,7 +38,7 @@
                         <h2 class="text-xl font-bold text-slate-900">{{ $doctor->name }}</h2>
                         <p class="text-primary-600 font-semibold text-sm mt-0.5 mb-5">{{ $doctor->specialization }}</p>
                         <a href="{{ route('appointment.create', ['doctor' => $doctor->id]) }}"
-                           class="block w-full bg-primary-600 hover:bg-primary-700 text-white text-center px-6 py-3.5 rounded-xl font-bold text-sm transition shadow-md shadow-primary-600/20">
+                           class="block w-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-center px-6 py-3.5 rounded-xl font-bold text-sm transition shadow-md shadow-red-600/20">
                             <i class="fas fa-calendar-check mr-1.5"></i> Book with {{ $doctor->name }}
                         </a>
                     </div>

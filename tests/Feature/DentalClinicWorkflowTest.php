@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Patient;
 use App\Models\Prescription;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,6 +14,14 @@ use Tests\TestCase;
 class DentalClinicWorkflowTest extends TestCase
 {
     use RefreshDatabase;
+
+    private function administratorRoleId(): int
+    {
+        return Role::firstOrCreate(
+            ['slug' => 'administrator'],
+            ['name' => 'Administrator']
+        )->id;
+    }
 
     public function test_online_booking_records_doctor_teeth_problem_and_links_existing_patient(): void
     {
@@ -57,7 +66,7 @@ class DentalClinicWorkflowTest extends TestCase
 
     public function test_doctor_records_multiple_affected_teeth_during_consultation(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['role_id' => $this->administratorRoleId()]);
 
         $doctor = Doctor::create([
             'name' => 'Dr. Sher Shah',
@@ -133,7 +142,7 @@ class DentalClinicWorkflowTest extends TestCase
 
     public function test_doctor_prescription_updates_follow_up_and_admin_can_call_and_reschedule(): void
     {
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['role_id' => $this->administratorRoleId()]);
 
         $doctor = Doctor::create([
             'name' => 'Dr. Sher Shah',

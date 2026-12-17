@@ -19,7 +19,6 @@ class UpdateContactInfoRequest extends FormRequest
             'address' => ['nullable', 'string', 'max:500'],
             'whatsapp' => ['nullable', 'string', 'max:20'],
             'facebook' => ['nullable', 'url', 'max:500'],
-            'google_map_embed' => ['nullable', 'string', 'max:5000'],
         ];
     }
 }

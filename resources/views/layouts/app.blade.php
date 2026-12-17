@@ -15,6 +15,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
+    @include('components.tooth-loader')
         <div class="min-h-screen bg-[#F5F9FD]">
             @include('layouts.navigation')
 

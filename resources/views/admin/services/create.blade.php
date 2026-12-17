@@ -22,13 +22,6 @@
                 @error('title') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div>
-                <label for="icon" class="block text-sm font-medium text-gray-700 mb-1.5">Icon Class</label>
-                <input type="text" name="icon" id="icon" value="{{ old('icon') }}"
-                    class="w-full border border-gray-300 rounded-lg px-3 md:px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('icon') border-red-500 @enderror"
-                    placeholder="e.g. fas fa-tooth">
-                @error('icon') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-            </div>
-            <div>
                 <label for="image" class="block text-sm font-medium text-gray-700 mb-1.5">Image</label>
                 <input type="file" name="image" id="image" accept="image/*"
                     class="w-full border border-gray-300 rounded-lg px-3 md:px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('image') border-red-500 @enderror">

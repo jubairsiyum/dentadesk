@@ -68,13 +68,13 @@
                             {{ $invoice->invoice_date ? \Carbon\Carbon::parse($invoice->invoice_date)->format('M d, Y') : '-' }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                            ৳{{ number_format($invoice->total, 2) }}
+                            ৳ {{ number_format($invoice->total, 2) }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-medium">
-                            ৳{{ number_format($invoice->amount_paid, 2) }}
+                            ৳ {{ number_format($invoice->amount_paid, 2) }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-red-600 font-medium">
-                            ৳{{ number_format($invoice->balance, 2) }}
+                            ৳ {{ number_format($invoice->balance, 2) }}
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap">
                             @if($invoice->status === 'paid')
@@ -135,9 +135,9 @@
             </div>
             <div class="grid grid-cols-2 gap-1.5 text-xs text-gray-500 mb-3">
                 <span class="flex items-center gap-1"><i class="fas fa-calendar"></i> {{ $invoice->invoice_date ? \Carbon\Carbon::parse($invoice->invoice_date)->format('M d, Y') : '-' }}</span>
-                <span class="flex items-center gap-1"><i class="fas fa-tag"></i> ৳{{ number_format($invoice->total, 2) }}</span>
-                <span class="flex items-center gap-1 text-green-600"><i class="fas fa-check-circle"></i> Paid: ৳{{ number_format($invoice->amount_paid, 2) }}</span>
-                <span class="flex items-center gap-1 text-red-600"><i class="fas fa-exclamation-circle"></i> Balance: ৳{{ number_format($invoice->balance, 2) }}</span>
+                <span class="flex items-center gap-1"><i class="fas fa-tag"></i> ৳ {{ number_format($invoice->total, 2) }}</span>
+                <span class="flex items-center gap-1 text-green-600"><i class="fas fa-check-circle"></i> Paid: ৳ {{ number_format($invoice->amount_paid, 2) }}</span>
+                <span class="flex items-center gap-1 text-red-600"><i class="fas fa-exclamation-circle"></i> Balance: ৳ {{ number_format($invoice->balance, 2) }}</span>
             </div>
             <div class="flex items-center gap-2 pt-2 border-t border-gray-100">
                 <a href="{{ route('admin.invoices.show', $invoice) }}" class="flex-1 text-center bg-blue-50 text-blue-700 px-3 py-2 rounded-lg font-medium hover:bg-blue-100 transition text-xs">

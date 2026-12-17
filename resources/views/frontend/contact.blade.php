@@ -8,11 +8,11 @@
     $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
     $clinicWhatsapp = $contactInfo->whatsapp ?? '8801638209228';
     $clinicEmail = $contactInfo->email ?? 'care@dentadesk.com.bd';
-    $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+    $clinicAddress = $contactInfo->address ?? 'EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka';
 @endphp
 
-<section class="bg-gradient-to-b from-[#EBF4FA] to-white border-b border-slate-200 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="bg-gradient-to-b from-[#DCEBFA] via-[#EDF5FD] to-[#F4F8FE] border-b border-blue-100 py-10">
+    <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         <span class="inline-block text-primary-700 text-[11px] font-mono font-semibold uppercase tracking-wider bg-white border border-sky-200 px-2.5 py-0.5 rounded mb-2">Chamber Desk & Location</span>
         <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Contact & Clinic Location</h1>
         <p class="text-slate-600 text-xs sm:text-sm max-w-xl mt-1">Have a question about root canal fees, braces EMI, or emergency tooth pain? Reach out anytime.</p>
@@ -20,7 +20,7 @@
 </section>
 
 <section class="py-16 bg-slate-50/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {{-- Contact Info Cards --}}
             <div class="lg:col-span-4 space-y-4">
@@ -122,12 +122,8 @@
         </div>
 
         {{-- Live Google Map --}}
-        <div class="mt-12 bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 h-80 sm:h-96">
-            @if(!empty($contactInfo->google_map_embed))
-                {!! $contactInfo->google_map_embed !!}
-            @else
-                <iframe src="https://www.google.com/maps?q=Jamalpur+Sadar,+Bangladesh&output=embed" class="w-full h-full border-0" allowfullscreen="" loading="lazy"></iframe>
-            @endif
+        <div class="mt-12 h-80 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm sm:h-96">
+            <iframe src="https://www.google.com/maps?q={{ urlencode($clinicAddress) }}&output=embed" class="h-full w-full border-0" title="Map to DentaDesk Dental Care" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
     </div>
 </section>

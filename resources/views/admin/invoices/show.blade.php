@@ -69,8 +69,8 @@
                                 <td class="px-4 py-3 text-sm text-gray-500">{{ $index + 1 }}</td>
                                 <td class="px-4 py-3 text-sm font-medium text-gray-900">{{ $item->description }}</td>
                                 <td class="px-4 py-3 text-sm text-gray-700 text-center">{{ $item->quantity }}</td>
-                                <td class="px-4 py-3 text-sm text-gray-700 text-right">৳{{ number_format($item->unit_price, 2) }}</td>
-                                <td class="px-4 py-3 text-sm font-medium text-gray-900 text-right">৳{{ number_format($item->quantity * $item->unit_price, 2) }}</td>
+                                <td class="px-4 py-3 text-sm text-gray-700 text-right">৳ {{ number_format($item->unit_price, 2) }}</td>
+                                <td class="px-4 py-3 text-sm font-medium text-gray-900 text-right">৳ {{ number_format($item->quantity * $item->unit_price, 2) }}</td>
                             </tr>
                         @empty
                             <tr>
@@ -87,33 +87,33 @@
                     <div class="w-full sm:w-64 space-y-2 text-sm">
                         <div class="flex justify-between">
                             <span class="text-gray-500">Subtotal</span>
-                            <span class="font-medium text-gray-900">৳{{ number_format($invoice->subtotal, 2) }}</span>
+                            <span class="font-medium text-gray-900">৳ {{ number_format($invoice->subtotal, 2) }}</span>
                         </div>
                         @if($invoice->discount > 0)
                             <div class="flex justify-between">
                                 <span class="text-gray-500">Discount</span>
-                                <span class="font-medium text-gray-900">-৳{{ number_format($invoice->discount, 2) }}</span>
+                                <span class="font-medium text-gray-900">-৳ {{ number_format($invoice->discount, 2) }}</span>
                             </div>
                         @endif
                         @if($invoice->tax > 0)
                             <div class="flex justify-between">
                                 <span class="text-gray-500">Tax ({{ $invoice->tax }}%)</span>
-                                <span class="font-medium text-gray-900">+৳{{ number_format($invoice->tax_amount, 2) }}</span>
+                                <span class="font-medium text-gray-900">+৳ {{ number_format($invoice->tax_amount, 2) }}</span>
                             </div>
                         @endif
                         <div class="border-t pt-2">
                             <div class="flex justify-between">
                                 <span class="text-gray-900 font-semibold">Grand Total</span>
-                                <span class="text-lg font-bold text-primary-600">৳{{ number_format($invoice->total, 2) }}</span>
+                                <span class="text-lg font-bold text-primary-600">৳ {{ number_format($invoice->total, 2) }}</span>
                             </div>
                         </div>
                         <div class="flex justify-between text-green-600">
                             <span class="font-medium">Amount Paid</span>
-                            <span class="font-semibold">৳{{ number_format($invoice->amount_paid, 2) }}</span>
+                            <span class="font-semibold">৳ {{ number_format($invoice->amount_paid, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-red-600">
                             <span class="font-medium">Balance Due</span>
-                            <span class="font-bold">৳{{ number_format($invoice->balance, 2) }}</span>
+                            <span class="font-bold">৳ {{ number_format($invoice->balance, 2) }}</span>
                         </div>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
                                     <td class="px-4 py-3 text-sm text-gray-700">
                                         <span class="px-2 py-0.5 bg-gray-100 rounded text-xs font-medium">{{ ucfirst($payment->payment_method ?? '-') }}</span>
                                     </td>
-                                    <td class="px-4 py-3 text-sm font-medium text-green-600 text-right">+৳{{ number_format($payment->amount, 2) }}</td>
+                                    <td class="px-4 py-3 text-sm font-medium text-green-600 text-right">+৳ {{ number_format($payment->amount, 2) }}</td>
                                     <td class="px-4 py-3 text-sm text-gray-500">{{ $payment->note ?? '-' }}</td>
                                 </tr>
                             @endforeach
@@ -175,7 +175,7 @@
                             <input type="number" name="amount" id="amount" min="0.01" max="{{ $invoice->balance }}" step="0.01" required
                                 placeholder="0.00" value="{{ number_format($invoice->balance, 2, '.', '') }}"
                                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('amount') border-red-500 @enderror">
-                            <p class="text-xs text-gray-400 mt-1">Max: ৳{{ number_format($invoice->balance, 2) }}</p>
+                            <p class="text-xs text-gray-400 mt-1">Max: ৳ {{ number_format($invoice->balance, 2) }}</p>
                             @error('amount')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
                         <div>

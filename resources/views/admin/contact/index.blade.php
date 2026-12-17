@@ -8,7 +8,12 @@
     <p class="text-gray-600 text-sm">Manage your clinic's contact details and messages</p>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+<div class="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2" x-data="{
+    mapAddress: @js(old('address', $contactInfo->address ?? 'EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka')),
+    get mapUrl() {
+        return 'https://www.google.com/maps?q=' + encodeURIComponent(this.mapAddress) + '&output=embed';
+    }
+}">
     {{-- Contact Info Form --}}
     <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
         <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4 md:mb-6">Clinic Details</h2>
@@ -32,10 +37,11 @@
                 </div>
                 <div>
                     <label for="address" class="block text-sm font-medium text-gray-700 mb-1.5">Address</label>
-                    <textarea name="address" id="address" rows="2"
+                    <textarea name="address" id="address" rows="2" x-model="mapAddress"
                         class="w-full border border-gray-300 rounded-lg px-3 md:px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('address') border-red-500 @enderror"
-                        placeholder="e.g. Patgram Road, Jamalpur">{{ old('address', $contactInfo->address ?? '') }}</textarea>
+                        placeholder="EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka">{{ old('address', $contactInfo->address ?? 'EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka') }}</textarea>
                     @error('address') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    <p class="mt-1 text-xs text-gray-500">The public map updates automatically whenever this address is changed.</p>
                 </div>
                 <div>
                     <label for="whatsapp" class="block text-sm font-medium text-gray-700 mb-1.5">WhatsApp Number</label>
@@ -50,13 +56,6 @@
                         class="w-full border border-gray-300 rounded-lg px-3 md:px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('facebook') border-red-500 @enderror"
                         placeholder="e.g. https://facebook.com/dentadesk">
                     @error('facebook') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="google_map_embed" class="block text-sm font-medium text-gray-700 mb-1.5">Google Map Embed Code</label>
-                    <textarea name="google_map_embed" id="google_map_embed" rows="3"
-                        class="w-full border border-gray-300 rounded-lg px-3 md:px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition @error('google_map_embed') border-red-500 @enderror"
-                        placeholder="Paste your Google Maps embed code here...">{{ old('google_map_embed', $contactInfo->google_map_embed ?? '') }}</textarea>
-                    @error('google_map_embed') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
             <div class="mt-5">
@@ -96,7 +95,7 @@
                     </div>
                     <div>
                         <p class="text-xs text-gray-500">Address</p>
-                        <p class="text-gray-900 font-medium text-sm">{{ $contactInfo->address ?? '-' }}</p>
+                        <p class="text-gray-900 font-medium text-sm">{{ $contactInfo->address ?? 'EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka' }}</p>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
@@ -120,14 +119,12 @@
             </div>
         </div>
 
-        @if($contactInfo->google_map_embed ?? null)
-            <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
-                <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Map Preview</h2>
-                <div class="rounded-lg overflow-hidden border border-gray-200">
-                    {!! $contactInfo->google_map_embed !!}
-                </div>
+        <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Live Map Preview</h2>
+            <div class="h-64 overflow-hidden rounded-lg border border-gray-200">
+                <iframe :src="mapUrl" class="h-full w-full border-0" title="Map preview for clinic address" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
-        @endif
+        </div>
     </div>
 </div>
 

@@ -64,11 +64,11 @@
             <div class="grid grid-cols-2 gap-3">
                 <div class="bg-green-50 rounded-lg p-3">
                     <p class="text-xs text-green-600">Total Paid</p>
-                    <p class="text-lg font-bold text-green-700">৳{{ number_format($patient->total_spent) }}</p>
+                    <p class="text-lg font-bold text-green-700">৳ {{ number_format($patient->total_spent) }}</p>
                 </div>
                 <div class="bg-red-50 rounded-lg p-3">
                     <p class="text-xs text-red-600">Outstanding</p>
-                    <p class="text-lg font-bold text-red-700">৳{{ number_format($patient->outstanding_balance) }}</p>
+                    <p class="text-lg font-bold text-red-700">৳ {{ number_format($patient->outstanding_balance) }}</p>
                 </div>
             </div>
         </div>
@@ -91,7 +91,7 @@
                             </div>
                             <div class="flex items-center gap-3 text-xs text-gray-500">
                                 @if($treatment->tooth_number)<span><i class="fas fa-tooth"></i> #{{ $treatment->tooth_number }}</span>@endif
-                                <span>৳{{ number_format($treatment->cost) }}</span>
+                                <span>৳ {{ number_format($treatment->cost) }}</span>
                             </div>
                         </a>
                     @endforeach
@@ -139,7 +139,7 @@
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium {{ $invoice->status_badge }}">{{ ucfirst($invoice->status) }}</span>
                             </div>
                             <div class="flex items-center justify-between text-xs text-gray-500">
-                                <span>৳{{ number_format($invoice->total) }}</span>
+                                <span>৳ {{ number_format($invoice->total) }}</span>
                                 <span>{{ $invoice->invoice_date->format('M d, Y') }}</span>
                             </div>
                         </a>

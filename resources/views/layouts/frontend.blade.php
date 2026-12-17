@@ -10,7 +10,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -34,7 +34,7 @@
                     fontFamily: {
                         sans: ['DM Sans', 'system-ui', 'sans-serif'],
                         display: ['Manrope', 'DM Sans', 'system-ui', 'sans-serif'],
-                        mono: ['IBM Plex Mono', 'monospace'],
+                        mono: ['Inter', 'monospace'],
                     }
                 }
             }
@@ -44,13 +44,13 @@
         [x-cloak] { display: none !important; }
         body {
             font-family: 'DM Sans', system-ui, sans-serif;
-            background-color: #f8fafc;
+            background-color: #f2f7fd;
             color: #1e293b;
             font-size: 15px;
         }
         .clinical-grid-bg {
-            background-color: #f8fafc;
-            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+            background-color: #f2f7fd;
+            background-image: radial-gradient(#bfdbfe 0.75px, transparent 0.75px);
             background-size: 20px 20px;
         }
         .software-panel {
@@ -60,24 +60,28 @@
         }
         h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', 'DM Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
         a, button, input, select, textarea { font-family: 'DM Sans', system-ui, sans-serif; }
+        .font-mono, .tooth-shape .tooth-label, .tooth-selected-all strong { font-variant-numeric: tabular-nums; }
         .hero-orb { position: absolute; border-radius: 9999px; filter: blur(1px); pointer-events: none; }
+        main { background-color: #f2f7fd; }
+        main > section[class*="bg-"] { background-color: #f2f7fd; }
+        main > section[class*="bg-white"] { background-color: #fbfdff; }
 .tooth-diagram { background: linear-gradient(150deg, #f7fcff 0%, #eef7fd 100%); border: 1px solid #cfe3ef; border-radius: 12px; padding: 1rem; }
 .tooth-diagram-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
-.tooth-diagram-kicker { color: #1674c8; font: 600 .65rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .09em; }
+.tooth-diagram-kicker { color: #1674c8; font: 600 .65rem 'Inter', monospace; text-transform: uppercase; letter-spacing: .09em; }
 .tooth-diagram-title { color: #0f172a; font: 700 1rem 'Manrope', sans-serif; margin-top: .15rem; }
-.tooth-diagram-chip { color: #1674c8; background: #fff; border: 1px solid #bfdbfe; border-radius: 999px; padding: .28rem .65rem; font: 600 .68rem 'IBM Plex Mono', monospace; white-space: nowrap; }
+.tooth-diagram-chip { color: #1674c8; background: #fff; border: 1px solid #bfdbfe; border-radius: 999px; padding: .28rem .65rem; font: 600 .68rem 'Inter', monospace; white-space: nowrap; }
 .tooth-diagram-help { color: #64748b; font-size: .72rem; margin: .5rem 0 .25rem; }
 .tooth-arch-wrap { max-width: 640px; margin: 0 auto; }
 .tooth-arch-svg { width: 100%; height: auto; display: block; }
-.tooth-arch-caption { fill: #94a3b8; font: 600 9px 'IBM Plex Mono', monospace; letter-spacing: .16em; }
-.tooth-side-label { fill: #64748b; font: 600 10px 'IBM Plex Mono', monospace; letter-spacing: .18em; }
+.tooth-arch-caption { fill: #94a3b8; font: 600 9px 'Inter', monospace; letter-spacing: .16em; }
+.tooth-side-label { fill: #64748b; font: 600 10px 'Inter', monospace; letter-spacing: .18em; }
 .tooth-jaw-label-svg { fill: #94a3b8; font: italic 600 17px 'Manrope', 'DM Sans', sans-serif; }
 .tooth-anchor { cursor: pointer; }
 .tooth-shape { transform-box: fill-box; transform-origin: center; transition: filter .18s ease, transform .18s ease; }
 .tooth-shape .tooth-path { fill: #ffffff; stroke: #475569; stroke-width: 1.5; stroke-linejoin: round; transition: fill .18s ease, stroke .18s ease; }
 .tooth-shape:hover .tooth-path { fill: #dbeafe; stroke: #1674c8; }
 .tooth-shape:hover { transform: scale(1.08); filter: drop-shadow(0 5px 7px rgba(22,116,200,.28)); z-index: 3; }
-.tooth-shape .tooth-label { fill: #1e293b; font: 700 13px 'IBM Plex Mono', monospace; pointer-events: none; user-select: none; }
+.tooth-shape .tooth-label { fill: #1e293b; font: 700 13px 'Inter', monospace; pointer-events: none; user-select: none; }
 .tooth-shape-selected .tooth-path, .tooth-shape-selected:hover .tooth-path { fill: #bfdbfe; stroke: #1674c8; stroke-width: 2.6; }
 .tooth-shape-selected .tooth-label { fill: #0d5ea8; }
 .tooth-shape-selected { filter: drop-shadow(0 0 6px rgba(22,116,200,.5)); }
@@ -106,7 +110,7 @@
 .tooth-selected-copy p { margin: .15rem 0 0; color: #64748b; font-size: .68rem; }
 .tooth-dot-sep { color: #cbd5e1; margin: 0 .3rem; }
 .tooth-selected-all { margin: .25rem 0 0; color: #475569; font-size: .65rem; }
-.tooth-selected-all strong { color: #1674c8; font-family: 'IBM Plex Mono', monospace; }
+.tooth-selected-all strong { color: #1674c8; font-family: 'Inter', monospace; }
 .tooth-clear-link { color: #1674c8; text-decoration: underline; font-weight: 600; }
 .tooth-clear-link:hover { color: #0d5ea8; }
 @media (max-width: 640px) { .tooth-diagram { padding: .7rem; } .tooth-diagram-head { flex-direction: column; gap: .35rem; } .tooth-shape .tooth-label { font-size: 15px; } }
@@ -119,18 +123,19 @@
 }
     </style>
 </head>
-<body class="bg-[#F8FAFC] font-sans antialiased text-slate-800 selection:bg-primary-100 selection:text-primary-900">
+<body id="top" class="bg-[#F8FAFC] font-sans antialiased text-slate-800 selection:bg-primary-100 selection:text-primary-900">
+    @include('components.tooth-loader')
 
     @php
         $clinicPhone = $contactInfo->phone ?? '01638-209228';
         $clinicPhoneDigits = preg_replace('/[^0-9+]/', '', $clinicPhone);
         $clinicWhatsapp = $contactInfo->whatsapp ?? '8801638209228';
         $clinicEmail = $contactInfo->email ?? 'care@dentadesk.com.bd';
-        $clinicAddress = $contactInfo->address ?? 'House 14, Patgram Road, Station Bazar, Jamalpur-2000, Bangladesh';
+        $clinicAddress = $contactInfo->address ?? 'EndowTech, Shyamoli Cinema Hall Building, Level-08, Shyamoli Square, Dhaka';
     @endphp
 
     {{-- Light Minimalist Clinical Top Status Bar --}}
-    <div class="bg-[#EEF3F8] text-slate-600 text-xs border-b border-slate-200/90" x-data="{
+    <div class="bg-[#EAF4FD] text-slate-600 text-xs border-b border-blue-100" x-data="{
         isOpen: false,
         statusText: 'Checking hours...',
         init() {
@@ -151,11 +156,10 @@
             }
         }
     }">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
             <div class="flex flex-wrap justify-between items-center py-1.5 gap-2">
                 <div class="flex items-center gap-3 flex-wrap">
                     <span class="inline-flex items-center gap-1.5 font-medium text-slate-700 bg-white border border-slate-200/90 px-2.5 py-0.5 rounded">
-                        <span class="w-2 h-2 rounded-full" :class="isOpen ? 'bg-emerald-500' : 'bg-amber-500'"></span>
                         <span x-text="statusText" class="text-[11px]"></span>
                     </span>
                     <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-500 text-[11px]">
@@ -194,7 +198,7 @@
 
     {{-- Clean Minimalistic Navigation Bar --}}
     <nav x-data="{ mobileOpen: false }" class="sticky top-0 z-50 border-b border-blue-800/30 bg-[#1674C8] backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
             <div class="flex justify-between items-center h-16">
                 {{-- Brand Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
@@ -211,15 +215,15 @@
                 <div class="hidden md:flex items-center gap-1">
                     @php
                         $navItems = [
-                            ['route' => 'home', 'match' => 'home', 'label' => 'Overview'],
-                            ['route' => 'services.index', 'match' => 'services.*', 'label' => 'Treatments & Fees'],
-                            ['route' => 'doctors.index', 'match' => 'doctors.*', 'label' => 'BMDC Specialists'],
-                            ['route' => 'about', 'match' => 'about', 'label' => 'Clinic Profile'],
-                            ['route' => 'contact.index', 'match' => 'contact.*', 'label' => 'Location & Contact'],
+                            ['url' => route('home') . '#top', 'match' => 'home', 'label' => 'Overview'],
+                            ['url' => route('home') . '#services', 'match' => 'services.*', 'label' => 'Treatments & Fees'],
+                            ['url' => route('home') . '#doctors', 'match' => 'doctors.*', 'label' => 'BMDC Specialists'],
+                            ['url' => route('home') . '#about', 'match' => 'about', 'label' => 'Clinic Profile'],
+                            ['url' => route('home') . '#contact', 'match' => 'contact.*', 'label' => 'Location & Contact'],
                         ];
                     @endphp
                     @foreach($navItems as $item)
-                        <a href="{{ route($item['route']) }}"
+                        <a href="{{ $item['url'] }}"
                            class="rounded-md px-3 py-1.5 text-xs font-semibold transition {{ request()->routeIs($item['match']) ? 'bg-white/15 text-white' : 'text-blue-50 hover:bg-white/10 hover:text-white' }}">
                             {{ $item['label'] }}
                         </a>
@@ -227,8 +231,8 @@
 
                     <div class="mx-2 h-5 w-px bg-white/30"></div>
 
-                    <a href="{{ route('appointment.create') }}"
-                       class="inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2 text-xs font-bold text-[#1674C8] shadow-xs transition hover:bg-blue-50">
+                    <a href="{{ route('home') }}#appointment"
+                       class="inline-flex items-center gap-1.5 rounded-md bg-[#DC2626] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#B91C1C]">
                         <i class="fas fa-calendar-plus text-[11px]"></i>
                         Book Appointment
                     </a>
@@ -247,7 +251,7 @@
         <div x-show="mobileOpen" x-cloak class="border-t border-blue-700 bg-[#1269B7] md:hidden">
             <div class="px-4 py-3 space-y-1">
                 @foreach($navItems as $item)
-                    <a href="{{ route($item['route']) }}"
+                    <a href="{{ $item['url'] }}"
                        class="block rounded-md px-3 py-2 text-xs font-semibold text-blue-50 transition {{ request()->routeIs($item['match']) ? 'bg-white/15 text-white' : 'hover:bg-white/10' }}">
                         {{ $item['label'] }}
                     </a>
@@ -256,7 +260,7 @@
                     <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center justify-center gap-1.5 rounded-md border border-white/40 py-2 text-xs font-semibold text-white">
                         <i class="fas fa-phone text-primary-600 text-[10px]"></i> Call Desk
                     </a>
-                    <a href="{{ route('appointment.create') }}" class="flex items-center justify-center gap-1.5 rounded-md bg-white py-2 text-xs font-semibold text-[#1674C8]">
+                    <a href="{{ route('home') }}#appointment" class="flex items-center justify-center gap-1.5 rounded-md bg-[#DC2626] py-2 text-xs font-semibold text-white">
                         <i class="fas fa-calendar-check text-[10px]"></i> Book Online
                     </a>
                 </div>
@@ -266,7 +270,7 @@
 
     {{-- Flash Notifications --}}
     @if(session('success'))
-        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)" class="w-full px-6 sm:px-10 lg:px-16 xl:px-24 mt-4">
             <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-md flex items-center justify-between gap-3 text-xs font-medium shadow-2xs">
                 <div class="flex items-center gap-2.5">
                     <i class="fas fa-circle-check text-emerald-600 text-sm"></i>
@@ -278,7 +282,7 @@
     @endif
 
     @if(session('error'))
-        <div x-data="{ show: true }" x-show="show" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+        <div x-data="{ show: true }" x-show="show" class="w-full px-6 sm:px-10 lg:px-16 xl:px-24 mt-4">
             <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md flex items-center justify-between gap-3 text-xs font-medium shadow-2xs">
                 <div class="flex items-center gap-2.5">
                     <i class="fas fa-circle-exclamation text-red-600 text-sm"></i>
@@ -295,8 +299,8 @@
     </main>
 
     {{-- Light Minimalistic Clinical Footer --}}
-    <footer class="bg-[#EEF3F8] text-slate-600 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <footer class="bg-[#EAF4FD] text-slate-600 border-t border-blue-100">
+        <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24 py-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {{-- Brand Column --}}
                 <div>
@@ -310,27 +314,27 @@
                         </div>
                     </a>
                     <p class="text-xs text-slate-600 leading-relaxed mb-4 max-w-sm">
-                        Modern, specialist-led dental care in Jamalpur with digital patient records and follow-up support.
+                        Modern, specialist-led dental care in Dhaka with digital patient records and follow-up support.
                     </p>
                     <div class="flex items-center gap-2">
                         @if($clinicWhatsapp)
                             <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank"
-                               class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-emerald-400 text-slate-600 hover:text-emerald-600 flex items-center justify-center transition text-xs" title="WhatsApp">
+                               class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#25D366] text-[#25D366] hover:text-[#128C7E] flex items-center justify-center transition text-xs" title="WhatsApp">
                                 <i class="fab fa-whatsapp"></i>
                             </a>
                         @endif
                         @if($contactInfo->facebook ?? null)
                             <a href="{{ $contactInfo->facebook }}" target="_blank"
-                               class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-primary-400 text-slate-600 hover:text-primary-600 flex items-center justify-center transition text-xs" title="Facebook">
+                               class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#1877F2] text-[#1877F2] hover:text-[#145DBF] flex items-center justify-center transition text-xs" title="Facebook">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
                         @endif
                         <a href="tel:{{ $clinicPhoneDigits }}"
-                           class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-primary-400 text-slate-600 hover:text-primary-600 flex items-center justify-center transition text-xs" title="Call Clinic">
+                           class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#1674C8] text-[#1674C8] hover:text-[#0D5EA8] flex items-center justify-center transition text-xs" title="Call Clinic">
                             <i class="fas fa-phone"></i>
                         </a>
                         <a href="mailto:{{ $clinicEmail }}"
-                           class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-primary-400 text-slate-600 hover:text-primary-600 flex items-center justify-center transition text-xs" title="Email">
+                           class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#EA4335] text-[#EA4335] hover:text-[#C5221F] flex items-center justify-center transition text-xs" title="Email">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
@@ -373,7 +377,7 @@
             </div>
 
             <div class="mt-8 pt-6 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
-                <p>&copy; {{ date('Y') }} DentaDesk Dental Care, Jamalpur. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} DentaDesk Dental Care, Dhaka. All rights reserved.</p>
                 <div class="flex items-center gap-3 font-mono text-[11px]">
                     <span class="bg-white border border-slate-200 px-2 py-0.5 rounded text-slate-600">BMDC Reg: D-10448</span>
                     <span class="bg-white border border-slate-200 px-2 py-0.5 rounded text-slate-600">Cash · bKash · Nagad</span>
@@ -381,6 +385,13 @@
             </div>
         </div>
     </footer>
+
+    <a href="#top" x-data="{ visible: false }" @scroll.window="visible = window.scrollY > 360" x-show="visible" x-cloak
+       x-transition.opacity.duration.200ms
+       class="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#1674C8] text-white shadow-lg shadow-blue-900/20 transition hover:bg-[#0D5EA8] focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 sm:right-8 lg:right-12 xl:right-16"
+       aria-label="Back to top" title="Back to top">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </a>
 
     @stack('scripts')
 </body>

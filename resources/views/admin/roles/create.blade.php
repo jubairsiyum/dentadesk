@@ -1,0 +1,23 @@
+@extends('layouts.admin')
+
+@section('title', 'Add Role')
+
+@section('content')
+<div class="mb-6 md:mb-8">
+    <a href="{{ route('admin.roles.index') }}" class="text-primary-600 hover:text-primary-700 text-sm font-medium inline-flex items-center gap-1 mb-2">
+        <i class="fas fa-arrow-left"></i> Back to Roles
+    </a>
+    <h1 class="text-xl md:text-2xl font-bold text-gray-900">Add Role</h1>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm p-4 md:p-8">
+    <form action="{{ route('admin.roles.store') }}" method="POST">
+        @csrf
+        @include('admin.roles._form')
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="bg-primary-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-primary-700 transition text-sm">Create Role</button>
+            <a href="{{ route('admin.roles.index') }}" class="bg-gray-200 text-gray-700 px-6 py-2.5 rounded-lg font-semibold hover:bg-gray-300 transition text-sm text-center">Cancel</a>
+        </div>
+    </form>
+</div>
+@endsection

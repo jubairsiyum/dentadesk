@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -25,7 +25,7 @@
                     fontFamily: {
                         sans: ['DM Sans', 'system-ui', 'sans-serif'],
                         display: ['Manrope', 'DM Sans', 'system-ui', 'sans-serif'],
-                        mono: ['IBM Plex Mono', 'monospace'],
+                        mono: ['Inter', 'monospace'],
                     }
                 }
             }
@@ -33,13 +33,14 @@
     </script>
     <style>
         body {
-            background-color: #eef2f6;
-            background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+            background-color: #eff6fd;
+            background-image: radial-gradient(#bfdbfe 0.8px, transparent 0.8px);
             background-size: 18px 18px;
         }
     </style>
 </head>
 <body class="font-sans antialiased text-slate-800 min-h-screen flex flex-col justify-center items-center p-4" x-data="{ showPass: false, email: @js(old('email', '')), password: '' }">
+    @include('components.tooth-loader')
 
     {{-- Desktop Software Dialog Window --}}
     <div class="w-full max-w-md bg-white border border-slate-300 rounded-md shadow-lg overflow-hidden">
@@ -133,7 +134,7 @@
             <a href="{{ route('home') }}" class="hover:text-primary-700 font-medium inline-flex items-center gap-1">
                 <i class="fas fa-arrow-left text-[9px]"></i> Public Clinic Website
             </a>
-            <span class="font-mono">Jamalpur Chamber</span>
+            <span class="font-mono">Dhaka Chamber</span>
         </div>
     </div>
 

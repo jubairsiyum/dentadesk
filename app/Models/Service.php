@@ -12,7 +12,6 @@ class Service extends Model
     protected $fillable = [
         'title',
         'description',
-        'icon',
         'image',
     ];
 
