@@ -186,7 +186,7 @@
                                     {{-- Past Records Badges --}}
                                     <div class="flex flex-wrap gap-1.5 mt-1.5">
                                         @if($pastRxCount > 0 || $pastTxCount > 0)
-                                            <a href="{{ route('admin.appointments.show', $entry) }}#history-section" class="inline-flex items-center gap-1 text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-md hover:bg-indigo-100">
+                                            <a href="{{ route('admin.appointments.show', $entry) }}#history-section" class="inline-flex items-center gap-1 text-[10px] font-semibold bg-primary-50 text-primary-700 px-2 py-0.5 rounded-md hover:bg-primary-100">
                                                 <i class="fas fa-history"></i> {{ $pastRxCount }} Rx · {{ $pastTxCount }} Treatments
                                             </a>
                                         @else
@@ -271,7 +271,7 @@
                                 </a>
                                 @if($entry->patient_id)
                                     <a href="{{ route('admin.prescriptions.create', ['patient_id' => $entry->patient_id, 'appointment_id' => $entry->id]) }}"
-                                       class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1"
+                                        class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-2.5 py-1.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1"
                                        title="Write Prescription & Set Next Follow-up">
                                         <i class="fas fa-prescription"></i> Write Rx
                                     </a>

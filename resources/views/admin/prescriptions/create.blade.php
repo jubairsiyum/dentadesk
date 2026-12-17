@@ -209,7 +209,7 @@
             {{-- Patient Previous Prescriptions & Treatments Reference Panel --}}
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
                 <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
-                    <i class="fas fa-history text-indigo-600"></i> Patient's Past History
+                    <i class="fas fa-history text-primary-600"></i> Patient's Past History
                 </h2>
                 @if($selectedPatient)
                     <p class="text-xs text-slate-500 mb-3">{{ $selectedPatient->name }} ({{ $selectedPatient->patient_id }})</p>

@@ -239,7 +239,7 @@
 
                             <div>
                                 <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
-                                    <i class="fas fa-moon text-indigo-500"></i> Evening Chamber (4:30 PM – 8:30 PM)
+                                    <i class="fas fa-moon text-primary-500"></i> Evening Chamber (4:30 PM – 8:30 PM)
                                 </p>
                                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                                     <template x-for="slot in eveningSlots" :key="slot.val">

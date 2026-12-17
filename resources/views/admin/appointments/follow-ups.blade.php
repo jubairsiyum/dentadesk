@@ -221,7 +221,7 @@
                                 <div class="text-sm font-semibold text-slate-800">{{ $item->doctor->name ?? 'N/A' }}</div>
                                 <div class="text-xs text-slate-500">Last visit: {{ $item->preferred_date->format('d M Y') }}</div>
                                 @if($item->prescriptions->isNotEmpty())
-                                    <a href="{{ route('admin.prescriptions.show', $item->prescriptions->last()) }}" class="text-[11px] text-indigo-600 hover:underline font-medium">
+                                    <a href="{{ route('admin.prescriptions.show', $item->prescriptions->last()) }}" class="text-[11px] text-primary-600 hover:underline font-medium">
                                         <i class="fas fa-prescription"></i> View Last Rx
                                     </a>
                                 @endif

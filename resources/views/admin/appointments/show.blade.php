@@ -38,7 +38,7 @@
                     <i class="fas fa-prescription"></i> Write New Prescription & Follow-Up
                 </a>
                 <a href="{{ route('admin.treatments.create', ['patient_id' => $appointment->patient_id, 'appointment_id' => $appointment->id]) }}"
-                   class="bg-indigo-600 text-white px-3.5 py-2 rounded-xl font-bold hover:bg-indigo-700 transition text-xs inline-flex items-center gap-1.5">
+                   class="bg-primary-600 text-white px-3.5 py-2 rounded-xl font-bold hover:bg-primary-700 transition text-xs inline-flex items-center gap-1.5">
                     <i class="fas fa-procedures"></i> Record Treatment
                 </a>
                 <a href="{{ route('admin.tooth-chart.index', ['patient_id' => $appointment->patient_id]) }}"
@@ -224,7 +224,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-4">
                 <div>
                     <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fas fa-history text-indigo-600"></i> Patient's Prescriptions & Treatment History
+                         <i class="fas fa-history text-primary-600"></i> Patient's Prescriptions & Treatment History
                     </h2>
                     <p class="text-xs text-slate-500">All past and current prescriptions, medications, and dental procedures for {{ $appointment->patient_name }}</p>
                 </div>
@@ -235,7 +235,7 @@
                             <i class="fas fa-plus"></i> New Rx
                         </a>
                         <a href="{{ route('admin.treatments.create', ['patient_id' => $appointment->patient_id, 'appointment_id' => $appointment->id]) }}"
-                           class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1">
+                            class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1">
                             <i class="fas fa-plus"></i> Add Treatment
                         </a>
                     </div>

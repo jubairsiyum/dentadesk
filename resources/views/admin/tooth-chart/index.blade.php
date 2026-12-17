@@ -165,7 +165,7 @@
     function saveTooth() {
         const toothNumber = document.getElementById('selected_tooth').value;
         if (!toothNumber) {
-            Swal.fire({ icon: 'warning', title: 'Select a tooth', text: 'Click any tooth on the dental arch first.', confirmButtonColor: '#0369a1' });
+            Swal.fire({ icon: 'warning', title: 'Select a tooth', text: 'Click any tooth on the dental arch first.', confirmButtonColor: '#1674c8' });
             return;
         }
 
@@ -201,7 +201,7 @@
             text: 'Tooth #' + toothNumber + ' record will be deleted.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#0369a1',
+            confirmButtonColor: '#1674c8',
             cancelButtonColor: '#64748b',
             confirmButtonText: 'Yes, remove',
         }).then((result) => {

@@ -18,17 +18,17 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0284c7',
-                            600: '#0369a1',
-                            700: '#075985',
-                            800: '#0c4a6e',
-                            900: '#082f49',
-                            950: '#041e30',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#1674c8',
+                            700: '#0d5ea8',
+                            800: '#084c87',
+                            900: '#073b68',
+                            950: '#052646',
                         }
                     },
                     fontFamily: {
@@ -63,9 +63,9 @@
         .hero-orb { position: absolute; border-radius: 9999px; filter: blur(1px); pointer-events: none; }
 .tooth-diagram { background: linear-gradient(150deg, #f7fcff 0%, #eef7fd 100%); border: 1px solid #cfe3ef; border-radius: 12px; padding: 1rem; }
 .tooth-diagram-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
-.tooth-diagram-kicker { color: #0369a1; font: 600 .65rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .09em; }
+.tooth-diagram-kicker { color: #1674c8; font: 600 .65rem 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .09em; }
 .tooth-diagram-title { color: #0f172a; font: 700 1rem 'Manrope', sans-serif; margin-top: .15rem; }
-.tooth-diagram-chip { color: #0369a1; background: #fff; border: 1px solid #bae6fd; border-radius: 999px; padding: .28rem .65rem; font: 600 .68rem 'IBM Plex Mono', monospace; white-space: nowrap; }
+.tooth-diagram-chip { color: #1674c8; background: #fff; border: 1px solid #bfdbfe; border-radius: 999px; padding: .28rem .65rem; font: 600 .68rem 'IBM Plex Mono', monospace; white-space: nowrap; }
 .tooth-diagram-help { color: #64748b; font-size: .72rem; margin: .5rem 0 .25rem; }
 .tooth-arch-wrap { max-width: 640px; margin: 0 auto; }
 .tooth-arch-svg { width: 100%; height: auto; display: block; }
@@ -75,21 +75,21 @@
 .tooth-anchor { cursor: pointer; }
 .tooth-shape { transform-box: fill-box; transform-origin: center; transition: filter .18s ease, transform .18s ease; }
 .tooth-shape .tooth-path { fill: #ffffff; stroke: #475569; stroke-width: 1.5; stroke-linejoin: round; transition: fill .18s ease, stroke .18s ease; }
-.tooth-shape:hover .tooth-path { fill: #e0f2fe; stroke: #0284c7; }
-.tooth-shape:hover { transform: scale(1.08); filter: drop-shadow(0 5px 7px rgba(2,132,199,.28)); z-index: 3; }
+.tooth-shape:hover .tooth-path { fill: #dbeafe; stroke: #1674c8; }
+.tooth-shape:hover { transform: scale(1.08); filter: drop-shadow(0 5px 7px rgba(22,116,200,.28)); z-index: 3; }
 .tooth-shape .tooth-label { fill: #1e293b; font: 700 13px 'IBM Plex Mono', monospace; pointer-events: none; user-select: none; }
-.tooth-shape-selected .tooth-path, .tooth-shape-selected:hover .tooth-path { fill: #bae6fd; stroke: #0284c7; stroke-width: 2.6; }
-.tooth-shape-selected .tooth-label { fill: #075985; }
-.tooth-shape-selected { filter: drop-shadow(0 0 6px rgba(2,132,199,.5)); }
+.tooth-shape-selected .tooth-path, .tooth-shape-selected:hover .tooth-path { fill: #bfdbfe; stroke: #1674c8; stroke-width: 2.6; }
+.tooth-shape-selected .tooth-label { fill: #0d5ea8; }
+.tooth-shape-selected { filter: drop-shadow(0 0 6px rgba(22,116,200,.5)); }
 .tooth-tone-cavity .tooth-path { fill: #fef3c7; stroke: #d97706; }
-.tooth-tone-filled .tooth-path { fill: #e0f2fe; stroke: #0284c7; }
+.tooth-tone-filled .tooth-path { fill: #dbeafe; stroke: #1674c8; }
 .tooth-tone-crown .tooth-path { fill: #ede9fe; stroke: #7c3aed; }
 .tooth-tone-missing .tooth-path { fill: #ffe4e6; stroke: #e11d48; stroke-dasharray: 4 3; }
 .tooth-static { cursor: default; }
 .tooth-static:hover { transform: none; filter: none; }
 .tooth-static:hover .tooth-path { fill: #ffffff; stroke: #475569; }
 .tooth-static.tooth-tone-cavity:hover .tooth-path { fill: #fef3c7; stroke: #d97706; }
-.tooth-static.tooth-tone-filled:hover .tooth-path { fill: #e0f2fe; stroke: #0284c7; }
+.tooth-static.tooth-tone-filled:hover .tooth-path { fill: #dbeafe; stroke: #1674c8; }
 .tooth-static.tooth-tone-crown:hover .tooth-path { fill: #ede9fe; stroke: #7c3aed; }
 .tooth-static.tooth-tone-missing:hover .tooth-path { fill: #ffe4e6; stroke: #e11d48; }
 .tooth-diagram-legend { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed #d5e6f0; color: #64748b; font-size: .65rem; }
@@ -100,16 +100,23 @@
 .legend-crown { background: #ede9fe; border-color: #a78bfa; }
 .legend-missing { background: #ffe4e6; border-color: #fb7185; }
 .tooth-arch-divider { stroke: #dbe7f0; stroke-width: 1; stroke-dasharray: 5 5; }
-.tooth-selected-detail { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; padding: .65rem .75rem; background: #fff; border: 1px solid #bae6fd; border-left: 3px solid #0284c7; border-radius: 8px; }
-.tooth-selected-badge { flex-shrink: 0; width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center; background: #0369a1; color: #fff; border-radius: 7px; font: 800 1.1rem 'Manrope', sans-serif; font-style: italic; }
+.tooth-selected-detail { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; padding: .65rem .75rem; background: #fff; border: 1px solid #bfdbfe; border-left: 3px solid #1674c8; border-radius: 8px; }
+.tooth-selected-badge { flex-shrink: 0; width: 2.2rem; height: 2.2rem; display: flex; align-items: center; justify-content: center; background: #1674c8; color: #fff; border-radius: 7px; font: 800 1.1rem 'Manrope', sans-serif; font-style: italic; }
 .tooth-selected-copy h4 { margin: 0; color: #0f172a; font: 700 .85rem 'Manrope', sans-serif; }
 .tooth-selected-copy p { margin: .15rem 0 0; color: #64748b; font-size: .68rem; }
 .tooth-dot-sep { color: #cbd5e1; margin: 0 .3rem; }
 .tooth-selected-all { margin: .25rem 0 0; color: #475569; font-size: .65rem; }
-.tooth-selected-all strong { color: #0369a1; font-family: 'IBM Plex Mono', monospace; }
-.tooth-clear-link { color: #0284c7; text-decoration: underline; font-weight: 600; }
-.tooth-clear-link:hover { color: #075985; }
+.tooth-selected-all strong { color: #1674c8; font-family: 'IBM Plex Mono', monospace; }
+.tooth-clear-link { color: #1674c8; text-decoration: underline; font-weight: 600; }
+.tooth-clear-link:hover { color: #0d5ea8; }
 @media (max-width: 640px) { .tooth-diagram { padding: .7rem; } .tooth-diagram-head { flex-direction: column; gap: .35rem; } .tooth-shape .tooth-label { font-size: 15px; } }
+/* Hero teeth video: fade in on page load (jaws open & doctor emerges inside the video) */
+.hero-teeth-stage { user-select: none; }
+.hero-jaws-video { opacity: 0; animation: heroJawsVideoIn 1.1s cubic-bezier(.22,1,.36,1) .15s forwards; }
+@keyframes heroJawsVideoIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .hero-jaws-video { animation: none; opacity: 1; transform: none; }
+}
     </style>
 </head>
 <body class="bg-[#F8FAFC] font-sans antialiased text-slate-800 selection:bg-primary-100 selection:text-primary-900">
@@ -186,17 +193,17 @@
     </div>
 
     {{-- Clean Minimalistic Navigation Bar --}}
-    <nav x-data="{ mobileOpen: false }" class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+    <nav x-data="{ mobileOpen: false }" class="sticky top-0 z-50 border-b border-blue-800/30 bg-[#1674C8] backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 {{-- Brand Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center flex-shrink-0 text-white shadow-xs">
+                    <div class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-white text-[#1674C8] shadow-xs">
                         <i class="fas fa-tooth text-sm"></i>
                     </div>
                     <div class="inline-flex flex-col leading-none">
-                        <span class="text-base font-bold text-slate-900 tracking-tight">DENTADESK</span>
-                        <span class="text-[10px] font-mono font-medium text-slate-500 uppercase tracking-wider mt-0.5">Clinical Dental System</span>
+                        <span class="text-base font-bold tracking-tight text-white">DENTADESK</span>
+                        <span class="mt-0.5 text-[10px] font-mono font-medium uppercase tracking-wider text-blue-100">Clinical Dental System</span>
                     </div>
                 </a>
 
@@ -213,15 +220,15 @@
                     @endphp
                     @foreach($navItems as $item)
                         <a href="{{ route($item['route']) }}"
-                           class="px-3 py-1.5 text-xs font-semibold rounded-md transition {{ request()->routeIs($item['match']) ? 'text-primary-700 bg-primary-50 border border-primary-200/80' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+                           class="rounded-md px-3 py-1.5 text-xs font-semibold transition {{ request()->routeIs($item['match']) ? 'bg-white/15 text-white' : 'text-blue-50 hover:bg-white/10 hover:text-white' }}">
                             {{ $item['label'] }}
                         </a>
                     @endforeach
 
-                    <div class="w-px h-5 bg-slate-200 mx-2"></div>
+                    <div class="mx-2 h-5 w-px bg-white/30"></div>
 
                     <a href="{{ route('appointment.create') }}"
-                       class="bg-primary-600 text-white px-4 py-2 text-xs font-semibold rounded-md hover:bg-primary-700 transition inline-flex items-center gap-1.5 shadow-xs">
+                       class="inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2 text-xs font-bold text-[#1674C8] shadow-xs transition hover:bg-blue-50">
                         <i class="fas fa-calendar-plus text-[11px]"></i>
                         Book Appointment
                     </a>
@@ -229,7 +236,7 @@
 
                 {{-- Mobile Hamburger --}}
                 <button @click="mobileOpen = !mobileOpen" type="button"
-                        class="md:hidden w-9 h-9 rounded-md border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition"
+                        class="md:hidden flex h-9 w-9 items-center justify-center rounded-md border border-white/40 text-white transition hover:bg-white/10"
                         aria-label="Toggle menu">
                     <i class="fas text-sm" :class="mobileOpen ? 'fa-xmark' : 'fa-bars'"></i>
                 </button>
@@ -237,19 +244,19 @@
         </div>
 
         {{-- Mobile Drawer --}}
-        <div x-show="mobileOpen" x-cloak class="md:hidden border-t border-slate-200 bg-white">
+        <div x-show="mobileOpen" x-cloak class="border-t border-blue-700 bg-[#1269B7] md:hidden">
             <div class="px-4 py-3 space-y-1">
                 @foreach($navItems as $item)
                     <a href="{{ route($item['route']) }}"
-                       class="block py-2 px-3 text-xs font-semibold rounded-md transition {{ request()->routeIs($item['match']) ? 'bg-primary-50 text-primary-700' : 'text-slate-700 hover:bg-slate-50' }}">
+                       class="block rounded-md px-3 py-2 text-xs font-semibold text-blue-50 transition {{ request()->routeIs($item['match']) ? 'bg-white/15 text-white' : 'hover:bg-white/10' }}">
                         {{ $item['label'] }}
                     </a>
                 @endforeach
-                <div class="pt-2 mt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
-                    <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center justify-center gap-1.5 border border-slate-200 text-slate-700 py-2 rounded-md text-xs font-semibold">
+                <div class="mt-2 grid grid-cols-2 gap-2 border-t border-white/20 pt-2">
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="flex items-center justify-center gap-1.5 rounded-md border border-white/40 py-2 text-xs font-semibold text-white">
                         <i class="fas fa-phone text-primary-600 text-[10px]"></i> Call Desk
                     </a>
-                    <a href="{{ route('appointment.create') }}" class="flex items-center justify-center gap-1.5 bg-primary-600 text-white py-2 rounded-md text-xs font-semibold">
+                    <a href="{{ route('appointment.create') }}" class="flex items-center justify-center gap-1.5 rounded-md bg-white py-2 text-xs font-semibold text-[#1674C8]">
                         <i class="fas fa-calendar-check text-[10px]"></i> Book Online
                     </a>
                 </div>

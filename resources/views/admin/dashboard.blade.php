@@ -73,9 +73,9 @@
             <p class="text-lg font-extrabold text-rose-700 mt-1">৳{{ number_format($totalOutstanding) }}</p>
             <p class="text-[11px] text-slate-500">Due balance</p>
         </a>
-        <a href="{{ route('admin.prescriptions.index') }}" class="bg-white border border-indigo-200 rounded-md p-3 hover:border-indigo-500 hover:shadow-sm transition">
-            <div class="flex items-center justify-between"><span class="text-indigo-700 text-[10px] font-bold uppercase">Prescriptions</span><i class="fas fa-prescription text-indigo-500 text-sm"></i></div>
-            <p class="text-2xl font-extrabold text-indigo-700 mt-1">{{ $totalPrescriptions }}</p>
+        <a href="{{ route('admin.prescriptions.index') }}" class="bg-white border border-primary-200 rounded-md p-3 hover:border-primary-500 hover:shadow-sm transition">
+            <div class="flex items-center justify-between"><span class="text-primary-700 text-[10px] font-bold uppercase">Prescriptions</span><i class="fas fa-prescription text-primary-500 text-sm"></i></div>
+            <p class="text-2xl font-extrabold text-primary-700 mt-1">{{ $totalPrescriptions }}</p>
             <p class="text-[11px] text-slate-500">Issued records</p>
         </a>
     </div>
@@ -128,7 +128,7 @@
                             <span class="w-8 h-8 rounded-md bg-primary-600 text-white text-xs font-mono font-bold flex items-center justify-center flex-shrink-0">#{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
                             <div class="min-w-0"><div class="flex items-center gap-2 flex-wrap"><a href="{{ route('admin.appointments.show', $apt) }}" class="text-sm font-bold text-slate-900 hover:text-primary-700">{{ $apt->patient_name }}</a><span class="font-mono text-xs text-slate-500">{{ $apt->preferred_time }}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $apt->status_badge }}">{{ ucfirst($apt->status) }}</span></div><p class="text-xs text-slate-600 mt-0.5 truncate"><strong class="text-primary-700">{{ $apt->doctor->name ?? 'N/A' }}</strong> · {{ $apt->dental_problem ?: ($apt->department ?: 'General consultation') }}</p></div>
                         </div>
-                        <div class="flex items-center gap-1.5 self-end sm:self-center flex-shrink-0"><a href="{{ route('admin.appointments.show', $apt) }}" class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-2.5 py-1.5 rounded text-xs font-bold">Open Visit</a>@if($apt->patient_id)<a href="{{ route('admin.prescriptions.create', ['patient_id' => $apt->patient_id, 'appointment_id' => $apt->id]) }}" class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-2.5 py-1.5 rounded text-xs font-bold">Write Rx</a>@endif</div>
+                        <div class="flex items-center gap-1.5 self-end sm:self-center flex-shrink-0"><a href="{{ route('admin.appointments.show', $apt) }}" class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-2.5 py-1.5 rounded text-xs font-bold">Open Visit</a>@if($apt->patient_id)<a href="{{ route('admin.prescriptions.create', ['patient_id' => $apt->patient_id, 'appointment_id' => $apt->id]) }}" class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-2.5 py-1.5 rounded text-xs font-bold">Write Rx</a>@endif</div>
                     </div>
                 @endforeach
             </div>
@@ -163,7 +163,7 @@
     const statusData = @json($appointmentsByStatus);
     new Chart(document.getElementById('revenueChart'), {
         type: 'bar',
-        data: { labels: revenueData.map(d => d.month), datasets: [{ label: 'Revenue (৳)', data: revenueData.map(d => d.revenue), backgroundColor: '#38bdf8', hoverBackgroundColor: '#0284c7', borderRadius: 4, maxBarThickness: 30 }] },
+        data: { labels: revenueData.map(d => d.month), datasets: [{ label: 'Revenue (৳)', data: revenueData.map(d => d.revenue), backgroundColor: '#60a5fa', hoverBackgroundColor: '#1674c8', borderRadius: 4, maxBarThickness: 30 }] },
         options: { responsive: true, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ৳' + Number(ctx.raw).toLocaleString() } } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { callback: v => '৳' + v.toLocaleString(), font: { size: 10 } } }, x: { grid: { display: false }, ticks: { maxRotation: 45, font: { size: 10 } } } } }
     });
     new Chart(document.getElementById('statusChart'), {

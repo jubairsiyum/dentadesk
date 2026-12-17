@@ -13,7 +13,7 @@
             <p class="text-gray-600 text-sm">Patient <span class="font-mono font-semibold text-primary-600">{{ $patient->patient_id }}</span></p>
         </div>
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.tooth-chart.index', ['patient_id' => $patient->id]) }}" class="bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-600 transition text-sm inline-flex items-center gap-2">
+            <a href="{{ route('admin.tooth-chart.index', ['patient_id' => $patient->id]) }}" class="bg-primary-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-700 transition text-sm inline-flex items-center gap-2">
                 <i class="fas fa-tooth"></i> Dental Chart
             </a>
             <a href="{{ route('admin.patients.edit', $patient) }}" class="bg-amber-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-amber-600 transition text-sm inline-flex items-center gap-2">
@@ -183,8 +183,8 @@
                 <a href="tel:{{ $patient->phone }}" class="flex items-center gap-3 bg-green-50 text-green-700 px-4 py-3 rounded-lg font-medium hover:bg-green-100 transition text-sm"><i class="fas fa-phone"></i> Call Patient</a>
                 @if($patient->email)<a href="mailto:{{ $patient->email }}" class="flex items-center gap-3 bg-blue-50 text-blue-700 px-4 py-3 rounded-lg font-medium hover:bg-blue-100 transition text-sm"><i class="fas fa-envelope"></i> Email Patient</a>@endif
                 <a href="{{ route('admin.appointments.create', ['patient_id' => $patient->id]) }}" class="flex items-center gap-3 bg-primary-50 text-primary-700 px-4 py-3 rounded-lg font-medium hover:bg-primary-100 transition text-sm"><i class="fas fa-calendar-plus"></i> Book Appointment</a>
-                <a href="{{ route('admin.tooth-chart.index', ['patient_id' => $patient->id]) }}" class="flex items-center gap-3 bg-indigo-50 text-indigo-700 px-4 py-3 rounded-lg font-medium hover:bg-indigo-100 transition text-sm"><i class="fas fa-tooth"></i> Dental Chart</a>
-                <a href="{{ route('admin.prescriptions.create', ['patient_id' => $patient->id]) }}" class="flex items-center gap-3 bg-purple-50 text-purple-700 px-4 py-3 rounded-lg font-medium hover:bg-purple-100 transition text-sm"><i class="fas fa-prescription"></i> New Prescription</a>
+                <a href="{{ route('admin.tooth-chart.index', ['patient_id' => $patient->id]) }}" class="flex items-center gap-3 bg-primary-50 text-primary-700 px-4 py-3 rounded-lg font-medium hover:bg-primary-100 transition text-sm"><i class="fas fa-tooth"></i> Dental Chart</a>
+                <a href="{{ route('admin.prescriptions.create', ['patient_id' => $patient->id]) }}" class="flex items-center gap-3 bg-primary-50 text-primary-700 px-4 py-3 rounded-lg font-medium hover:bg-primary-100 transition text-sm"><i class="fas fa-prescription"></i> New Prescription</a>
                 <a href="{{ route('admin.invoices.create', ['patient_id' => $patient->id]) }}" class="flex items-center gap-3 bg-amber-50 text-amber-700 px-4 py-3 rounded-lg font-medium hover:bg-amber-100 transition text-sm"><i class="fas fa-file-invoice-dollar"></i> New Invoice</a>
             </div>
         </div>
