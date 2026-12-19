@@ -55,54 +55,43 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
     {{-- Left 2 Columns: Patient Problem, Doctor Consultation & Follow-Up, Previous History --}}
-    <div class="lg:col-span-2 space-y-5">
+    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden divide-y divide-slate-200">
 
-        {{-- 1. Patient & Current Teeth Problem Card --}}
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        {{-- 1. Patient & Current Teeth Problem Section --}}
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
                 <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <i class="fas fa-tooth text-primary-600"></i> Current Visit & Teeth Problem
+                    <i class="fas fa-tooth text-primary-600"></i> Problem
                 </h2>
-                <span class="text-xs font-semibold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                    {{ str_replace('_', ' ', $appointment->visit_type ?? 'new') }} visit
+                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    {{ str_replace('_', ' ', $appointment->visit_type ?? 'new') }}
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3">
-                    <label class="block text-[11px] font-bold text-amber-800 uppercase">Affected Tooth / Area</label>
-                    <p class="text-sm font-extrabold text-slate-900 mt-0.5">{{ $appointment->tooth_number ?: 'Not specified yet' }}</p>
+            <div class="border border-slate-200 divide-y divide-slate-200">
+                <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+                    <div class="p-4">
+                        <label class="block text-xs font-bold text-amber-800 uppercase tracking-wide">Tooth</label>
+                        <p class="text-lg font-extrabold text-slate-900 mt-1">{{ $appointment->tooth_number ?: '—' }}</p>
+                    </div>
+                    <div class="sm:col-span-2 p-4">
+                        <label class="block text-xs font-bold text-rose-800 uppercase tracking-wide">Complaint</label>
+                        <p class="text-lg font-extrabold text-slate-900 mt-1">{{ $appointment->dental_problem ?: ($appointment->department ?: 'General Consultation') }}</p>
+                    </div>
                 </div>
-                <div class="sm:col-span-2 bg-rose-50/60 border border-rose-200/70 rounded-xl p-3">
-                    <label class="block text-[11px] font-bold text-rose-800 uppercase">Chief Dental Complaint / Problem</label>
-                    <p class="text-sm font-extrabold text-slate-900 mt-0.5">{{ $appointment->dental_problem ?: ($appointment->department ?: 'General Consultation') }}</p>
-                </div>
+
+                @if($appointment->message)
+                    <div class="p-4">
+                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">Symptoms</label>
+                        <p class="text-base text-slate-900">{{ $appointment->message }}</p>
+                    </div>
+                @endif
             </div>
-
-            @if($appointment->tooth_number)
-                <div class="mb-4">
-                    @php
-                        preg_match_all('/\d+/', (string) $appointment->tooth_number, $toothMatches);
-                        $selectedUniversalTooth = implode(',', array_values(array_filter(
-                            array_map('intval', $toothMatches[0]),
-                            fn ($v) => $v >= 1 && $v <= 32
-                        )));
-                    @endphp
-                    @include('components.universal-tooth-selector', ['records' => $appointment->patient?->toothRecords ?? collect(), 'selectedTooth' => $selectedUniversalTooth, 'interactive' => false, 'alpine' => false])
-                </div>
-            @endif
-
-            @if($appointment->message)
-                <div class="bg-slate-50 rounded-xl p-3.5 mb-4 border border-slate-200/60">
-                    <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Patient's Reported Symptoms / Notes</label>
-                    <p class="text-sm text-slate-800">{{ $appointment->message }}</p>
-                </div>
-            @endif
 
             {{-- Medical Alerts from Patient Profile --}}
             @if($appointment->patient)
                 <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
-                    <span class="font-bold text-slate-500">Medical History Alerts:</span>
+                    <span class="font-bold text-slate-500">Alerts:</span>
                     @if($appointment->patient->is_diabetic)
                         <span class="bg-red-100 text-red-800 font-bold px-2.5 py-0.5 rounded-full"><i class="fas fa-triangle-exclamation"></i> Diabetic</span>
                     @endif
@@ -118,13 +107,12 @@
                     @if($appointment->patient->current_medications && strtolower($appointment->patient->current_medications) !== 'none')
                         <span class="bg-sky-100 text-sky-800 font-semibold px-2.5 py-0.5 rounded-full">Meds: {{ $appointment->patient->current_medications }}</span>
                     @endif
-                    <span class="text-slate-500 ml-auto">Blood Group: <strong>{{ $appointment->patient->blood_group_display }}</strong></span>
                 </div>
             @endif
         </div>
 
         {{-- 2. Doctor's Consultation Notes & Next Follow-Up Schedule --}}
-        <div class="bg-white rounded-2xl border border-primary-200 shadow-xs p-5" x-data="{
+        <div class="p-6" x-data="{
             setFollowUpDays(days) {
                 const d = new Date();
                 d.setDate(d.getDate() + days);
@@ -134,9 +122,8 @@
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                 <div>
                     <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fas fa-user-doctor text-primary-600"></i> Doctor Examination, Diagnosis & Next Follow-Up
+                        <i class="fas fa-user-doctor text-primary-600"></i> Consultation
                     </h2>
-                    <p class="text-xs text-slate-500">Update tooth findings, clinical notes, and set the next follow-up reminder date for admin</p>
                 </div>
                 @if($appointment->next_follow_up_date)
                     <span class="px-3 py-1 rounded-full text-xs font-bold {{ $appointment->follow_up_badge }}">
@@ -220,13 +207,12 @@
         </div>
 
         {{-- 3. Patient's Complete Prescription & Treatment History (Current + Previous Visits) --}}
-        <div id="history-section" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+        <div id="history-section" class="p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-4">
                 <div>
                     <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                         <i class="fas fa-history text-primary-600"></i> Patient's Prescriptions & Treatment History
+                        <i class="fas fa-history text-primary-600"></i> Prescriptions & Treatments
                     </h2>
-                    <p class="text-xs text-slate-500">All past and current prescriptions, medications, and dental procedures for {{ $appointment->patient_name }}</p>
                 </div>
                 @if($appointment->patient)
                     <div class="flex gap-2">
@@ -340,7 +326,7 @@
         </div>
 
         {{-- 4. Invoices for this Appointment --}}
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+        <div class="p-6">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-base font-bold text-slate-900">Billing & Invoices</h2>
                 @if($appointment->patient)
@@ -370,7 +356,7 @@
         </div>
     </div>
 
-    {{-- Right Sidebar: Admin Follow-Up Call Control, Dental Chart Summary & Quick Actions --}}
+    {{-- Right Sidebar: Admin Follow-Up Call Control, Dental Chart Summary & Quick Actions (fixed) --}}
     <div class="space-y-5">
         {{-- Admin Follow-Up Call & Reschedule Widget --}}
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">

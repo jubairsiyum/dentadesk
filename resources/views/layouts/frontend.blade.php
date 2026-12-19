@@ -8,6 +8,7 @@
     <title>@yield('title', 'DentaDesk Dental Care — Modern Dental Clinic in Bangladesh')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -135,7 +136,7 @@
     @endphp
 
     {{-- Light Minimalist Clinical Top Status Bar --}}
-    <div class="bg-[#EAF4FD] text-slate-600 text-xs border-b border-blue-100" x-data="{
+    <div class="bg-gradient-to-r from-sky-100 via-cyan-50 to-indigo-100 text-slate-600 text-xs border-b border-blue-200" x-data="{
         isOpen: false,
         statusText: 'Checking hours...',
         init() {
@@ -159,22 +160,22 @@
         <div class="w-full px-6 sm:px-10 lg:px-16 xl:px-24">
             <div class="flex flex-wrap justify-between items-center py-1.5 gap-2">
                 <div class="flex items-center gap-3 flex-wrap">
-                    <span class="inline-flex items-center gap-1.5 font-medium text-slate-700 bg-white border border-slate-200/90 px-2.5 py-0.5 rounded">
+                    <span class="inline-flex items-center gap-1.5 font-semibold px-2.5 py-0.5 rounded-none border shadow-sm"
+                          :class="isOpen ? 'bg-emerald-800 text-white border-emerald-900' : 'bg-amber-400 text-slate-900 border-amber-500'">
                         <span x-text="statusText" class="text-[11px]"></span>
                     </span>
-                    <span class="hidden lg:inline-flex items-center gap-1.5 text-slate-500 text-[11px]">
-                        <i class="fas fa-location-dot text-primary-600"></i>
-                        {{ Str::limit($clinicAddress, 55) }}
+                    <span class="hidden lg:inline-flex items-center gap-1.5 text-indigo-700 font-medium text-[11px]">
+                        <i class="fas fa-location-dot text-rose-500"></i>
+                        {{ $clinicAddress }}
                     </span>
                 </div>
                 <div class="flex items-center gap-3 text-[11px]">
-                    <a href="tel:{{ $clinicPhoneDigits }}" class="inline-flex items-center gap-1.5 text-slate-700 hover:text-primary-600 transition font-mono font-medium">
-                        <i class="fas fa-phone text-[10px] text-primary-600"></i>
+                    <a href="tel:{{ $clinicPhoneDigits }}" class="inline-flex items-center gap-1.5 bg-blue-600 text-white hover:bg-blue-700 px-2.5 py-0.5 rounded-none transition font-mono font-semibold shadow-sm">
+                        <i class="fas fa-phone text-[10px]"></i>
                         {{ $clinicPhone }}
                     </a>
                     @if($clinicWhatsapp)
-                        <span class="text-slate-300">|</span>
-                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank" class="hidden sm:inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 transition font-medium">
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank" class="hidden sm:inline-flex items-center gap-1 bg-[#25D366] text-white hover:bg-[#1EBE5A] px-2.5 py-0.5 rounded-none transition font-semibold shadow-sm">
                             <i class="fab fa-whatsapp text-xs"></i>
                             WhatsApp Desk
                         </a>
@@ -186,7 +187,7 @@
                             Clinic Portal
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1 text-slate-600 hover:text-primary-700 transition font-medium">
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 bg-violet-600 text-white border border-violet-700 hover:bg-violet-700 px-2.5 py-0.5 rounded-none shadow-sm transition font-semibold">
                             <i class="fas fa-lock text-[10px] text-slate-400"></i>
                             Staff Login
                         </a>
@@ -268,31 +269,6 @@
         </div>
     </nav>
 
-    {{-- Flash Notifications --}}
-    @if(session('success'))
-        <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)" class="w-full px-6 sm:px-10 lg:px-16 xl:px-24 mt-4">
-            <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-md flex items-center justify-between gap-3 text-xs font-medium shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                    <i class="fas fa-circle-check text-emerald-600 text-sm"></i>
-                    <span>{{ session('success') }}</span>
-                </div>
-                <button @click="show = false" class="text-emerald-600 hover:text-emerald-800"><i class="fas fa-xmark"></i></button>
-            </div>
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div x-data="{ show: true }" x-show="show" class="w-full px-6 sm:px-10 lg:px-16 xl:px-24 mt-4">
-            <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-md flex items-center justify-between gap-3 text-xs font-medium shadow-2xs">
-                <div class="flex items-center gap-2.5">
-                    <i class="fas fa-circle-exclamation text-red-600 text-sm"></i>
-                    <span>{{ session('error') }}</span>
-                </div>
-                <button @click="show = false" class="text-red-600 hover:text-red-800"><i class="fas fa-xmark"></i></button>
-            </div>
-        </div>
-    @endif
-
     {{-- Main Content --}}
     <main>
         @yield('content')
@@ -319,22 +295,22 @@
                     <div class="flex items-center gap-2">
                         @if($clinicWhatsapp)
                             <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $clinicWhatsapp) }}" target="_blank"
-                               class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#25D366] text-[#25D366] hover:text-[#128C7E] flex items-center justify-center transition text-xs" title="WhatsApp">
+                               class="w-8 h-8 rounded-md bg-[#25D366] border border-[#25D366] hover:bg-[#128C7E] text-white flex items-center justify-center transition text-xs" title="WhatsApp">
                                 <i class="fab fa-whatsapp"></i>
                             </a>
                         @endif
                         @if($contactInfo->facebook ?? null)
                             <a href="{{ $contactInfo->facebook }}" target="_blank"
-                               class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#1877F2] text-[#1877F2] hover:text-[#145DBF] flex items-center justify-center transition text-xs" title="Facebook">
+                               class="w-8 h-8 rounded-md bg-[#1877F2] border border-[#1877F2] hover:bg-[#145DBF] text-white flex items-center justify-center transition text-xs" title="Facebook">
                                 <i class="fab fa-facebook-f"></i>
                             </a>
                         @endif
                         <a href="tel:{{ $clinicPhoneDigits }}"
-                           class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#1674C8] text-[#1674C8] hover:text-[#0D5EA8] flex items-center justify-center transition text-xs" title="Call Clinic">
+                           class="w-8 h-8 rounded-md bg-[#1674C8] border border-[#1674C8] hover:bg-[#0D5EA8] text-white flex items-center justify-center transition text-xs" title="Call Clinic">
                             <i class="fas fa-phone"></i>
                         </a>
                         <a href="mailto:{{ $clinicEmail }}"
-                           class="w-8 h-8 rounded-md bg-white border border-slate-200 hover:border-[#EA4335] text-[#EA4335] hover:text-[#C5221F] flex items-center justify-center transition text-xs" title="Email">
+                           class="w-8 h-8 rounded-md bg-[#EA4335] border border-[#EA4335] hover:bg-[#C5221F] text-white flex items-center justify-center transition text-xs" title="Email">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
@@ -376,25 +352,39 @@
                 </div>
             </div>
 
-            <div class="mt-8 pt-6 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
-                <p>&copy; {{ date('Y') }} DentaDesk Dental Care, Dhaka. All rights reserved.</p>
-                <div class="flex items-center gap-3 font-mono text-[11px]">
-                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded text-slate-600">BMDC Reg: D-10448</span>
-                    <span class="bg-white border border-slate-200 px-2 py-0.5 rounded text-slate-600">Cash · bKash · Nagad</span>
-                </div>
+            <div class="mt-8 pt-5 border-t border-slate-200/90 grid grid-cols-1 sm:grid-cols-3 items-center text-xs text-slate-500 gap-3">
+                <p class="text-center sm:text-left">&copy; {{ date('Y') }} DentaDesk Dental Care, Dhaka. All rights reserved.</p>
+                <a href="https://endowtech.net/" target="_blank" rel="noopener noreferrer" class="justify-self-center inline-flex items-center gap-2 text-[11px] font-semibold text-slate-500 hover:text-[#1674C8] transition">
+                    <img src="{{ asset('images/endow-tech-logo.avif') }}" alt="Endow Tech logo" class="h-9 w-9 object-contain">
+                    <span>Developed by <strong class="text-slate-700">Endow Tech</strong></span>
+                </a>
+                <span class="hidden sm:block"></span>
             </div>
         </div>
     </footer>
 
     <a href="#top" x-data="{ visible: false }" @scroll.window="visible = window.scrollY > 360" x-show="visible" x-cloak
        x-transition.opacity.duration.200ms
-       class="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#1674C8] text-white shadow-lg shadow-blue-900/20 transition hover:bg-[#0D5EA8] focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 sm:right-8 lg:right-12 xl:right-16"
+        class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1674C8] text-white shadow-lg shadow-blue-900/20 transition hover:bg-[#0D5EA8] focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 sm:right-8 lg:right-12 xl:right-16"
        aria-label="Back to top" title="Back to top">
         <i class="fas fa-arrow-up text-sm"></i>
     </a>
 
+    @if(session('success') || session('error'))
+        <script>
+            Swal.fire({
+                icon: @json(session('success') ? 'success' : 'error'),
+                title: @json(session('success') ? 'Completed' : 'Error'),
+                text: @json(session('success') ?: session('error')),
+                toast: true,
+                position: 'top-end',
+                timer: 3000,
+                timerProgressBar: true,
+                showConfirmButton: false
+            });
+        </script>
+    @endif
+
     @stack('scripts')
 </body>
 </html>
-
-

@@ -82,12 +82,12 @@
                     Book an Appointment
                 </a>
                 <a href="tel:{{ $clinicPhoneDigits }}"
-                   class="inline-flex items-center gap-2 rounded-md border border-white/70 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                   class="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-emerald-400 to-teal-400 px-6 py-3.5 text-sm font-bold text-slate-900 shadow-lg shadow-teal-950/20 transition hover:from-emerald-500 hover:to-teal-500">
                     <i class="fas fa-phone text-xs"></i>
                     Call {{ $clinicPhone }}
                 </a>
                 <a href="#fee-estimator"
-                   class="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold text-white/90 transition hover:text-white">
+                   class="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-amber-300 to-orange-400 px-6 py-3.5 text-sm font-bold text-slate-900 shadow-lg shadow-orange-950/20 transition hover:from-amber-400 hover:to-orange-500">
                     View treatment fees <i class="fas fa-arrow-down text-xs"></i>
                 </a>
             </div>

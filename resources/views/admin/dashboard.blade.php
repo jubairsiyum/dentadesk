@@ -1,8 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Overview Console')
+@section('title', 'Overview')
 
 @section('content')
+<style>
+    .followup-action { width: 100% !important; min-width: 0 !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; border-radius: 0 !important; box-sizing: border-box !important; }
+</style>
 {{-- Console Header --}}
 <div class="bg-gradient-to-r from-[#0756A5] via-[#1674C8] to-[#3997DE] rounded-xl p-5 mb-5 text-white shadow-sm">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -104,11 +107,14 @@
 
 {{-- Operational Work Queues --}}
 <div class="flex items-center justify-between mb-2.5">
-    <div>
-        <h2 class="text-sm font-bold text-slate-900">Today's Work Queue</h2>
-        <p class="text-xs text-slate-500">Appointments first, then the patients who need a follow-up call</p>
+    <div class="flex items-center gap-2.5">
+        <span class="w-1 h-8 bg-primary-600"></span>
+        <div>
+            <h2 class="text-sm font-bold text-slate-900">Today's Work Queue</h2>
+            <p class="text-xs text-slate-500">Appointments first, then follow-up calls</p>
+        </div>
     </div>
-    <a href="{{ route('admin.appointments.daily-register') }}" class="text-xs font-bold text-primary-700 hover:underline">Open Register <i class="fas fa-arrow-right text-[10px]"></i></a>
+    <a href="{{ route('admin.appointments.daily-register') }}" class="inline-flex items-center gap-1.5 bg-primary-600 text-white hover:bg-primary-700 px-3 py-1.5 text-xs font-bold">Open Register <i class="fas fa-arrow-right text-[10px]"></i></a>
 </div>
 <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
     {{-- Appointment Queue --}}
@@ -118,10 +124,18 @@
             <span class="bg-primary-50 border border-primary-200 text-primary-700 text-xs font-mono font-bold px-2 py-1 rounded">{{ $todayAppointments }} total</span>
         </div>
         @if($todayRegister->isEmpty())
-            <div class="text-center py-10"><i class="fas fa-calendar-xmark text-2xl text-slate-300 mb-2"></i><p class="text-sm text-slate-500">No appointments scheduled today.</p><a href="{{ route('admin.appointments.create') }}" class="text-xs font-bold text-primary-700 hover:underline">Register a walk-in patient</a></div>
+            <div class="flex flex-col items-center justify-center text-center py-12 px-4 bg-primary-50/40 border border-dashed border-primary-200">
+                <span class="w-14 h-14 bg-primary-600 text-white flex items-center justify-center mb-3"><i class="fas fa-calendar-xmark text-xl"></i></span>
+                <p class="text-sm font-bold text-slate-900">No appointments today</p>
+                <p class="text-xs text-slate-500 mt-1 mb-4">Add a walk-in patient or check the full register.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <a href="{{ route('admin.appointments.create') }}" class="inline-flex items-center gap-1.5 bg-primary-600 text-white hover:bg-primary-700 px-3.5 py-2 text-xs font-bold"><i class="fas fa-plus"></i> Walk-in Patient</a>
+                    <a href="{{ route('admin.appointments.daily-register') }}" class="inline-flex items-center gap-1.5 bg-white border border-primary-300 text-primary-700 hover:bg-primary-50 px-3.5 py-2 text-xs font-bold"><i class="fas fa-clipboard-list"></i> Daily Register</a>
+                </div>
+            </div>
         @else
             <div class="divide-y divide-slate-100">
-                @foreach($todayRegister as $idx => $apt)
+                @foreach($todayRegister->take(5) as $idx => $apt)
                     <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 -mx-2 px-2 rounded transition">
                         <div class="flex items-start gap-3 min-w-0">
                             <span class="w-8 h-8 rounded-md bg-primary-600 text-white text-xs font-mono font-bold flex items-center justify-center flex-shrink-0">#{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
@@ -131,24 +145,55 @@
                     </div>
                 @endforeach
             </div>
+            <div class="flex items-center justify-between pt-3 mt-2 border-t border-slate-100 text-xs">
+                <span class="text-slate-500">Showing {{ min(5, $todayRegister->count()) }} of {{ $todayRegister->count() }}</span>
+                <a href="{{ route('admin.appointments.daily-register') }}" class="font-bold text-primary-700 hover:underline">View all <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
         @endif
     </section>
 
     {{-- Follow-Up Queue --}}
     <section class="xl:col-span-5 bg-white rounded-md border border-amber-200 p-4 shadow-2xs">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3"><div><h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fas fa-phone-volume text-amber-600"></i> Follow-Up Call Queue</h3><p class="text-xs text-slate-500">Patients due today, overdue or upcoming</p></div><a href="{{ route('admin.follow-ups.index') }}" class="text-xs font-bold text-amber-700 hover:underline">View all</a></div>
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3"><div><h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fas fa-phone-volume text-amber-600"></i> Follow-Up Call Queue</h3><p class="text-xs text-slate-500">Patients due today, overdue or upcoming</p></div></div>
         @if($dashboardFollowUps->isEmpty())
-            <div class="text-center py-10"><i class="fas fa-bell-slash text-2xl text-slate-300 mb-2"></i><p class="text-sm text-slate-500">No follow-up calls need attention.</p></div>
+            <div class="flex flex-col items-center justify-center text-center py-12 px-4 bg-amber-50/40 border border-dashed border-amber-200">
+                <span class="w-14 h-14 bg-amber-500 text-white flex items-center justify-center mb-3"><i class="fas fa-bell-slash text-xl"></i></span>
+                <p class="text-sm font-bold text-slate-900">All follow-ups are clear</p>
+                <p class="text-xs text-slate-500 mt-1">No patient calls need attention right now.</p>
+            </div>
         @else
             <div class="space-y-2">
-                @foreach($dashboardFollowUps as $fu)
+                @foreach($dashboardFollowUps->take(5) as $fu)
                     @php $urg = $fu->follow_up_urgency; @endphp
-                    <div class="p-3 rounded-md border {{ $urg === 'overdue' ? 'border-red-200 bg-red-50/50' : ($urg === 'today' ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-slate-50/60') }}">
-                        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><a href="{{ route('admin.appointments.show', $fu) }}" class="text-sm font-bold text-slate-900 hover:text-primary-700">{{ $fu->patient_name }}</a><p class="text-xs text-slate-500"><a href="tel:{{ $fu->phone }}" class="text-emerald-700 font-mono font-bold hover:underline"><i class="fas fa-phone text-[10px]"></i> {{ $fu->phone }}</a> · {{ $fu->doctor->name ?? '' }}</p></div><div class="text-right flex-shrink-0"><span class="font-mono text-xs font-bold {{ $urg === 'overdue' ? 'text-red-700' : ($urg === 'today' ? 'text-amber-800' : 'text-primary-700') }}">{{ $fu->next_follow_up_date->format('d M Y') }}</span><span class="block text-[10px] font-bold mt-0.5 {{ $fu->follow_up_badge }} px-1.5 py-0.5 rounded">{{ ucfirst($fu->follow_up_status) }}</span></div></div>
-                        <p class="text-xs text-slate-700 mt-2 truncate">@if($fu->tooth_number)<strong class="text-amber-800">#{{ $fu->tooth_number }}:</strong> @endif{{ $fu->follow_up_notes ?: ($fu->dental_problem ?: 'Scheduled follow-up') }}</p>
-                        <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-200/70"><a href="tel:{{ $fu->phone }}" class="text-xs font-bold text-emerald-700"><i class="fas fa-phone"></i> Call patient</a>@if($fu->follow_up_status !== 'called')<form action="{{ route('admin.appointments.follow-up-called', $fu) }}" method="POST" class="inline">@csrf @method('PATCH')<button class="bg-sky-600 text-white hover:bg-sky-700 px-2.5 py-1 rounded text-[11px] font-bold">Mark Called</button></form>@endif</div>
+                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 hover:shadow-sm transition">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold {{ $urg === 'overdue' ? 'bg-red-100 text-red-700' : ($urg === 'today' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700') }}">{{ collect(explode(' ', $fu->patient_name))->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->take(2)->implode('') }}</span>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <a href="{{ route('admin.appointments.show', $fu) }}" class="text-sm font-bold text-slate-900 hover:text-primary-700 truncate">{{ $fu->patient_name }}</a>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ $fu->follow_up_badge }}">{{ ucfirst($fu->follow_up_status) }}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5 truncate">{{ $fu->doctor->name ?? 'Doctor' }} · <span class="font-semibold {{ $urg === 'overdue' ? 'text-red-600' : ($urg === 'today' ? 'text-amber-700' : 'text-slate-600') }}">{{ $fu->next_follow_up_date->format('d M Y') }}</span></p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-700 mt-2.5 truncate">@if($fu->tooth_number)<span class="font-bold text-amber-800">Tooth #{{ $fu->tooth_number }}</span> · @endif{{ $fu->follow_up_notes ?: ($fu->dental_problem ?: 'Scheduled follow-up') }}</p>
+                        <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 mt-3">
+                            <a href="tel:{{ $fu->phone }}" class="followup-action !w-full !h-auto min-w-0 inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 px-2 py-2 text-xs font-bold"><i class="fas fa-phone"></i> <span class="truncate">{{ $fu->phone }}</span></a>
+                            @if($fu->follow_up_status !== 'called')
+                                <form action="{{ route('admin.appointments.follow-up-called', $fu) }}" method="POST" class="w-full min-w-0">
+                                    @csrf @method('PATCH')
+                                    <button class="followup-action !w-full !h-auto !min-w-0 !p-2 !rounded-none whitespace-nowrap bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold inline-flex items-center justify-center gap-1.5"><i class="fas fa-check"></i> Mark Called</button>
+                                </form>
+                            @else
+                                <span class="followup-action w-full whitespace-nowrap text-xs font-bold text-sky-700 bg-sky-50 px-2 py-2 inline-flex items-center justify-center gap-1.5"><i class="fas fa-check-double"></i> Called</span>
+                            @endif
+                        </div>
                     </div>
                 @endforeach
+            </div>
+            <div class="flex items-center justify-between pt-3 mt-2 border-t border-slate-100 text-xs">
+                <span class="text-slate-500">Showing {{ min(5, $dashboardFollowUps->count()) }} of {{ $dashboardFollowUps->count() }}</span>
+                <a href="{{ route('admin.follow-ups.index') }}" class="font-bold text-amber-700 hover:underline">View all <i class="fas fa-arrow-right text-[10px]"></i></a>
             </div>
         @endif
     </section>

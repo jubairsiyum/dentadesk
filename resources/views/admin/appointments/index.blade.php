@@ -107,23 +107,24 @@
                             @endif
                         </td>
                         <td class="px-5 py-4 whitespace-nowrap">
-                            <span class="px-3 py-1 rounded-full text-xs font-medium {{ $appointment->status_badge }}">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold {{ $appointment->status_badge }}">
+                                <i class="fas {{ match($appointment->status) { 'pending' => 'fa-clock', 'confirmed' => 'fa-circle-check', 'completed' => 'fa-check-double', 'cancelled' => 'fa-ban', default => 'fa-circle' } }} text-[11px]"></i>
                                 {{ ucfirst($appointment->status) }}
                             </span>
                         </td>
                         <td class="px-5 py-4 whitespace-nowrap text-sm">
                             <div class="flex items-center gap-2">
-                                <a href="{{ route('admin.appointments.show', $appointment) }}" class="bg-primary-50 text-primary-700 hover:bg-primary-100 px-2.5 py-1 rounded-lg text-xs font-semibold" title="Consult & History">
+                                <a href="{{ route('admin.appointments.show', $appointment) }}" class="inline-flex items-center gap-1.5 bg-blue-600 text-white hover:bg-blue-700 px-3 py-2 rounded-lg text-xs font-bold shadow-sm" title="Consult & History">
                                     <i class="fas fa-stethoscope"></i> Consult
                                 </a>
-                                <a href="{{ route('admin.appointments.edit', $appointment) }}" class="text-amber-600 hover:text-amber-800 px-1" title="Edit">
-                                    <i class="fas fa-pen"></i>
+                                <a href="{{ route('admin.appointments.edit', $appointment) }}" class="w-9 h-9 inline-flex items-center justify-center bg-amber-500 text-white hover:bg-amber-600 rounded-lg shadow-sm text-white" title="Edit">
+                                    <i class="fas fa-pen text-sm text-white"></i>
                                 </a>
                                 <form action="{{ route('admin.appointments.destroy', $appointment) }}" method="POST" class="inline" onsubmit="event.preventDefault(); swalConfirm(this, 'Delete Appointment?', 'This action cannot be undone.')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-800 px-1" title="Delete">
-                                        <i class="fas fa-trash"></i>
+                                    <button type="submit" class="w-9 h-9 inline-flex items-center justify-center bg-red-500 text-white hover:bg-red-600 rounded-lg shadow-sm" title="Delete">
+                                        <i class="fas fa-trash text-sm text-white"></i>
                                     </button>
                                 </form>
                             </div>

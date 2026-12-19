@@ -40,8 +40,8 @@
     }
 }">
     @csrf
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="lg:col-span-2 space-y-5">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:h-[calc(100vh_-_14rem)]">
+        <div class="lg:col-span-2 space-y-5 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
             {{-- Basic Information & Diagnosis --}}
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
                 <h2 class="text-base font-bold text-slate-900 mb-4">Patient, Doctor & Dental Diagnosis</h2>
@@ -156,32 +156,35 @@
                 @error('items')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
             </div>
 
+        </div>
+
+        {{-- Right Column: Follow-Up Reminder + Submit Actions (sticky) + Patient's Previous Prescriptions & Treatment History --}}
+        <div class="flex flex-col gap-5 lg:min-h-0">
+            <div class="space-y-5 shrink-0">
             {{-- Next Follow-Up Schedule (Admin Reminder Trigger) --}}
             <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div>
-                        <h2 class="text-base font-bold text-amber-950 flex items-center gap-2">
-                            <i class="fas fa-bell text-amber-600"></i> Patient's Next Follow-Up Date (Admin Reminder)
-                        </h2>
-                        <p class="text-xs text-amber-800">Setting a date here automatically creates a call reminder for the clinic admin to call or reschedule</p>
-                    </div>
-                    <div class="flex flex-wrap gap-1">
-                        <button type="button" @click="setFollowUpDays(3)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+3 Days</button>
-                        <button type="button" @click="setFollowUpDays(5)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+5 Days</button>
-                        <button type="button" @click="setFollowUpDays(7)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+7 Days</button>
-                        <button type="button" @click="setFollowUpDays(14)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+14 Days</button>
-                        <button type="button" @click="setFollowUpDays(30)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2.5 py-1 rounded-lg font-bold hover:bg-amber-100">+1 Month</button>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <h2 class="text-sm font-bold text-amber-950 flex items-center gap-2">
+                        <span class="w-7 h-7 bg-amber-500 text-white flex items-center justify-center"><i class="fas fa-bell text-xs"></i></span>
+                        Next Follow-Up
+                    </h2>
+                    <div class="flex gap-1">
+                        <button type="button" @click="setFollowUpDays(3)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2 py-1 font-bold hover:bg-amber-100">+3d</button>
+                        <button type="button" @click="setFollowUpDays(5)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2 py-1 font-bold hover:bg-amber-100">+5d</button>
+                        <button type="button" @click="setFollowUpDays(7)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2 py-1 font-bold hover:bg-amber-100">+7d</button>
+                        <button type="button" @click="setFollowUpDays(14)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2 py-1 font-bold hover:bg-amber-100">+14d</button>
+                        <button type="button" @click="setFollowUpDays(30)" class="text-[11px] bg-white border border-amber-300 text-amber-800 px-2 py-1 font-bold hover:bg-amber-100">+1M</button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 gap-4">
                     <div>
                         <label for="follow_up_date" class="block text-xs font-semibold text-slate-800 mb-1">Next Follow-Up Date</label>
                         <input type="date" name="follow_up_date" id="follow_up_date" x-ref="followUpDate"
                                value="{{ old('follow_up_date', $selectedAppointment?->next_follow_up_date?->format('Y-m-d')) }}"
                                class="w-full border border-amber-300 bg-white rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary-500">
                     </div>
-                    <div class="sm:col-span-2">
+                    <div>
                         <label for="follow_up_notes" class="block text-xs font-semibold text-slate-800 mb-1">Next Follow-Up Purpose / Instructions</label>
                         <input type="text" name="follow_up_notes" id="follow_up_notes"
                                value="{{ old('follow_up_notes', $selectedAppointment?->follow_up_notes) }}"
@@ -190,10 +193,7 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        {{-- Right Column: Submit Actions + Patient's Previous Prescriptions & Treatment History --}}
-        <div class="space-y-5">
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
                 <h2 class="text-base font-bold text-slate-900 mb-3">Save & Print</h2>
                 <div class="space-y-2.5">
@@ -206,11 +206,21 @@
                 </div>
             </div>
 
+            </div>
+
             {{-- Patient Previous Prescriptions & Treatments Reference Panel --}}
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
-                <h2 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
-                    <i class="fas fa-history text-primary-600"></i> Patient's Past History
-                </h2>
+            <div x-data="{ expanded: false }" @keydown.escape.window="expanded = false" :class="expanded ? 'fixed inset-0 m-auto z-50 w-[min(60rem,calc(100vw_-_3rem))] h-[calc(100vh_-_3rem)] shadow-2xl p-8' : 'flex-1 min-h-0'" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col overflow-hidden">
+                <div class="flex items-center justify-between gap-2 mb-1 flex-shrink-0">
+                    <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-history text-primary-600"></i> Patient's Past History
+                    </h2>
+                    <button type="button" @click="expanded = !expanded" class="text-[11px] font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5">
+                        <i class="fas" :class="expanded ? 'fa-compress' : 'fa-expand'"></i>
+                        <span x-text="expanded ? 'Close' : 'Expand'"></span>
+                    </button>
+                </div>
+                <div class="flex-1 min-h-0 overflow-y-auto pr-1">
+
                 @if($selectedPatient)
                     <p class="text-xs text-slate-500 mb-3">{{ $selectedPatient->name }} ({{ $selectedPatient->patient_id }})</p>
 
@@ -270,6 +280,7 @@
                 @else
                     <p class="text-xs text-slate-400 py-4">Select a patient above to view their previous prescriptions, allergies, and dental treatment history.</p>
                 @endif
+                </div>
             </div>
         </div>
     </div>

@@ -198,6 +198,24 @@
         .desktop-toolbar-btn-primary:hover {
             background: #b91c1c;
         }
+        :is(a, button):has(> i.fa-eye) { background-color: #0ea5e9 !important; }
+        :is(a, button):has(> i.fa-pen), :is(a, button):has(> i.fa-edit) { background-color: #f59e0b !important; }
+        :is(a, button):has(> i.fa-trash) { background-color: #e11d48 !important; }
+        :is(a, button):has(> i.fa-print) { background-color: #7c3aed !important; }
+        :is(a, button):has(> i.fa-check, > i.fa-check-circle, > i.fa-check-double) { background-color: #059669 !important; }
+        :is(a, button):has(> i.fa-eye, > i.fa-pen, > i.fa-edit, > i.fa-trash, > i.fa-print, > i.fa-check, > i.fa-check-circle, > i.fa-check-double) { color: #ffffff !important; border-color: transparent !important; border-radius: 0.5rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
+        :is(a, button) > i.fa-eye, :is(a, button) > i.fa-pen, :is(a, button) > i.fa-edit, :is(a, button) > i.fa-trash, :is(a, button) > i.fa-print, :is(a, button) > i.fa-check, :is(a, button) > i.fa-check-circle, :is(a, button) > i.fa-check-double { color: #ffffff !important; }
+        :is(a, button):has(> i.fa-eye, > i.fa-pen, > i.fa-edit, > i.fa-trash, > i.fa-print, > i.fa-check):not(:has(> i:only-child)):not(.w-full) { padding: 0.375rem 0.75rem; display: inline-flex; align-items: center; gap: 0.375rem; }
+        :is(a, button):has(> i.fa-eye, > i.fa-pen, > i.fa-edit, > i.fa-trash, > i.fa-print, > i.fa-check):has(> i:only-child):not(.w-full) { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0 !important; }
+        :is(a, button).w-full:has(> i.fa-eye, > i.fa-pen, > i.fa-edit, > i.fa-trash, > i.fa-print, > i.fa-check) { width: 100% !important; padding: 0.625rem 1rem !important; display: flex !important; align-items: center; justify-content: center; gap: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-sizing: border-box; }
+        :is(a, button):has(> i.fa-eye, > i.fa-pen, > i.fa-edit, > i.fa-trash, > i.fa-print, > i.fa-check):hover { filter: brightness(0.92); }
+        .sb-ico { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem; font-size: 12px; flex-shrink: 0; background: var(--c); color: #ffffff !important; }
+        :is(a, button):has(.sb-ico) { color: var(--c); }
+        .sb-head-blue { color: #1d4ed8; }
+        .sb-head-emerald { color: #047857; }
+        .sb-head-amber { color: #b45309; }
+        .sb-head-violet { color: #6d28d9; }
+
     </style>
 </head>
 <body class="bg-[#F1F7FE] font-sans antialiased text-slate-800">
@@ -217,7 +235,6 @@
                     </div>
                     <div class="leading-none">
                         <span class="text-sm font-bold text-white tracking-tight">DENTADESK</span>
-                        <span class="hidden sm:inline-block text-[10px] font-mono font-semibold text-white bg-white/15 border border-white/25 px-1.5 py-0.5 rounded ml-1">Clinical ERP</span>
                     </div>
                 </a>
 
@@ -258,7 +275,6 @@
                 {{-- Operator Badge --}}
                 <div class="flex items-center gap-2 bg-white/95 border border-white/60 rounded-lg px-2.5 py-1 shadow-xs">
                     <span class="text-xs font-semibold text-slate-800 hidden sm:inline">{{ auth()->user()->name }}</span>
-                    <span class="text-[10px] font-mono text-slate-400 hidden xl:inline">[ADMIN]</span>
                 </div>
             </div>
         </header>
@@ -269,7 +285,7 @@
             <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-900/30 hidden md:hidden" onclick="toggleSidebar()"></div>
 
             {{-- Clean Blue-Accented Navigation Dock --}}
-            <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-blue-100 flex flex-col transition-transform duration-200 -translate-x-full md:translate-x-0 md:relative md:z-auto shadow-sm shadow-blue-900/5">
+            <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-blue-100 flex flex-col overflow-hidden transition-transform duration-200 -translate-x-full md:translate-x-0 md:relative md:z-auto md:my-4 md:ml-4 md:rounded-2xl md:border md:border-blue-100 md:shadow-xl md:shadow-blue-900/10">
                 {{-- Mobile Close Header --}}
                 <div class="h-11 flex md:hidden items-center justify-between border-b border-blue-100 px-3 bg-[#EAF4FD]">
                     <span class="text-xs font-bold text-[#155D9F] uppercase">Navigation</span>
@@ -285,32 +301,32 @@
                         @if($can('dashboard.view'))
                             <li>
                                 <a href="{{ route('admin.dashboard') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                                    <i class="fas fa-table-columns w-4 text-center text-[11px] text-slate-500"></i>
-                                    <span>Overview Console</span>
+                                    <i class="fas fa-table-columns sb-ico" style="--c: #0ea5e9"></i>
+                                    <span>Overview</span>
                                 </a>
                             </li>
                         @endif
 
                         @if($can('appointments.view'))
                             <li class="pt-3 pb-1">
-                                <span class="px-2.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">01. Practice Register</span>
+                                <span class="px-2.5 text-[10px] font-mono font-bold sb-head-blue uppercase tracking-wider">01. Practice Register</span>
                             </li>
                             <li>
                                 <a href="{{ route('admin.appointments.daily-register') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
-                                    <i class="fas fa-clipboard-list w-4 text-center text-[11px] text-slate-500"></i>
+                                    <i class="fas fa-clipboard-list sb-ico" style="--c: #2563eb"></i>
                                     <span>Daily Patient Register</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ route('admin.appointments.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.appointments.*') && !request()->routeIs('admin.appointments.daily-register') ? 'active' : '' }}">
-                                    <i class="fas fa-calendar-check w-4 text-center text-[11px] text-slate-500"></i>
+                                    <i class="fas fa-calendar-check sb-ico" style="--c: #4f46e5"></i>
                                     <span>All Appointments</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="{{ route('admin.follow-ups.index') }}" class="sidebar-link flex items-center justify-between px-3 py-2 rounded-r transition {{ request()->routeIs('admin.follow-ups.*') ? 'active' : '' }}">
                                     <span class="flex items-center gap-2.5">
-                                        <i class="fas fa-bell w-4 text-center text-[11px] text-slate-500"></i>
+                                        <i class="fas fa-bell sb-ico" style="--c: #f59e0b"></i>
                                         <span>Follow-Up Reminders</span>
                                     </span>
                                     @if(($adminFollowUpStats['needs_call'] ?? 0) > 0)
@@ -325,7 +341,7 @@
                         @if($can('patients.view'))
                             <li>
                                 <a href="{{ route('admin.patients.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.patients.*') ? 'active' : '' }}">
-                                    <i class="fas fa-id-card-clip w-4 text-center text-[11px] text-slate-500"></i>
+                                    <i class="fas fa-id-card-clip sb-ico" style="--c: #14b8a6"></i>
                                     <span>Patient EHR Records</span>
                                 </a>
                             </li>
@@ -333,12 +349,12 @@
 
                         @if($can('prescriptions.view') || $can('treatments.view') || $can('tooth_chart.view'))
                             <li class="pt-3 pb-1">
-                                <span class="px-2.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">02. Clinical & Rx</span>
+                                <span class="px-2.5 text-[10px] font-mono font-bold sb-head-emerald uppercase tracking-wider">02. Clinical & Rx</span>
                             </li>
                             @if($can('prescriptions.view'))
                                 <li>
                                     <a href="{{ route('admin.prescriptions.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.prescriptions.*') ? 'active' : '' }}">
-                                        <i class="fas fa-prescription w-4 text-center text-[11px] text-slate-500"></i>
+                                        <i class="fas fa-prescription sb-ico" style="--c: #10b981"></i>
                                         <span>Prescriptions (Rx)</span>
                                     </a>
                                 </li>
@@ -346,7 +362,7 @@
                             @if($can('treatments.view'))
                                 <li>
                                     <a href="{{ route('admin.treatments.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.treatments.*') ? 'active' : '' }}">
-                                        <i class="fas fa-procedures w-4 text-center text-[11px] text-slate-500"></i>
+                                        <i class="fas fa-procedures sb-ico" style="--c: #ec4899"></i>
                                         <span>Treatment History</span>
                                     </a>
                                 </li>
@@ -354,7 +370,7 @@
                             @if($can('tooth_chart.view'))
                                 <li>
                                     <a href="{{ route('admin.tooth-chart.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.tooth-chart.*') ? 'active' : '' }}">
-                                        <i class="fas fa-tooth w-4 text-center text-[11px] text-slate-500"></i>
+                                        <i class="fas fa-tooth sb-ico" style="--c: #06b6d4"></i>
                                         <span>32-Tooth Chart</span>
                                     </a>
                                 </li>
@@ -363,11 +379,11 @@
 
                         @if($can('invoices.view'))
                             <li class="pt-3 pb-1">
-                                <span class="px-2.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">03. Billing</span>
+                                <span class="px-2.5 text-[10px] font-mono font-bold sb-head-amber uppercase tracking-wider">03. Billing</span>
                             </li>
                             <li>
                                 <a href="{{ route('admin.invoices.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.invoices.*') ? 'active' : '' }}">
-                                    <i class="fas fa-file-invoice-dollar w-4 text-center text-[11px] text-slate-500"></i>
+                                    <i class="fas fa-file-invoice-dollar sb-ico" style="--c: #84cc16"></i>
                                     <span>Invoices & Billing (৳)</span>
                                 </a>
                             </li>
@@ -376,33 +392,33 @@
                         @if($can('doctors.view') || $can('services.view') || $can('contact.view') || $can('users.view') || $can('roles.view'))
                             <li class="pt-3 pb-1">
                                 <details class="group" {{ request()->routeIs('admin.doctors.*', 'admin.services.*', 'admin.contact.*', 'admin.users.*', 'admin.roles.*') ? 'open' : '' }}>
-                                    <summary class="px-2.5 text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer list-none flex items-center justify-between {{ request()->routeIs('admin.doctors.*', 'admin.services.*', 'admin.contact.*', 'admin.users.*', 'admin.roles.*') ? 'text-primary-700' : 'text-slate-400' }}">
+                                    <summary class="px-2.5 text-[10px] font-mono font-bold uppercase tracking-wider cursor-pointer list-none flex items-center justify-between {{ request()->routeIs('admin.doctors.*', 'admin.services.*', 'admin.contact.*', 'admin.users.*', 'admin.roles.*') ? 'sb-head-violet' : 'sb-head-violet' }}">
                                         <span>More Setup</span><i class="fas fa-chevron-down text-[9px] group-open:rotate-180 transition"></i>
                                     </summary>
                                     <div class="mt-1 space-y-0.5">
                                         @if($can('doctors.view'))
                                             <a href="{{ route('admin.doctors.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}">
-                                                <i class="fas fa-user-doctor w-4 text-center text-[11px] text-slate-500"></i><span>Doctors Directory</span>
+                                                <i class="fas fa-user-doctor sb-ico" style="--c: #8b5cf6"></i><span>Doctors Directory</span>
                                             </a>
                                         @endif
                                         @if($can('services.view'))
                                             <a href="{{ route('admin.services.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.services.*') ? 'active' : '' }}">
-                                                <i class="fas fa-list-check w-4 text-center text-[11px] text-slate-500"></i><span>Services Catalogue</span>
+                                                <i class="fas fa-list-check sb-ico" style="--c: #a855f7"></i><span>Services Catalogue</span>
                                             </a>
                                         @endif
                                         @if($can('contact.view'))
                                             <a href="{{ route('admin.contact.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.contact.*') ? 'active' : '' }}">
-                                                <i class="fas fa-inbox w-4 text-center text-[11px] text-slate-500"></i><span>Clinic Settings & Inbox</span>
+                                                <i class="fas fa-inbox sb-ico" style="--c: #d946ef"></i><span>Clinic Settings & Inbox</span>
                                             </a>
                                         @endif
                                         @if($can('users.view'))
                                             <a href="{{ route('admin.users.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                                                <i class="fas fa-users w-4 text-center text-[11px] text-slate-500"></i><span>Users</span>
+                                                <i class="fas fa-users sb-ico" style="--c: #f97316"></i><span>Users</span>
                                             </a>
                                         @endif
                                         @if($can('roles.view'))
                                             <a href="{{ route('admin.roles.index') }}" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-r transition {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
-                                                <i class="fas fa-user-shield w-4 text-center text-[11px] text-slate-500"></i><span>Roles & Permissions</span>
+                                                <i class="fas fa-user-shield sb-ico" style="--c: #ef4444"></i><span>Roles & Permissions</span>
                                             </a>
                                         @endif
                                     </div>
@@ -415,13 +431,13 @@
                 {{-- Bottom Dock Actions --}}
                 <div class="border-t border-blue-100 bg-[#F4F8FE] p-2 space-y-1">
                     <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-2.5 px-2.5 py-1.5 text-slate-600 hover:text-primary-700 hover:bg-white rounded-lg transition text-xs font-medium">
-                        <i class="fas fa-globe w-4 text-center text-[11px]"></i>
+                        <i class="fas fa-globe sb-ico" style="--c: #0ea5e9"></i>
                         <span>Public Clinic Website</span>
                     </a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="flex items-center gap-2.5 px-2.5 py-1.5 text-slate-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition text-xs font-medium w-full">
-                            <i class="fas fa-power-off w-4 text-center text-[11px]"></i>
+                            <i class="fas fa-power-off sb-ico" style="--c: #ef4444"></i>
                             <span>Log Out</span>
                         </button>
                     </form>
@@ -431,6 +447,12 @@
             {{-- Main Content Viewport --}}
             <main class="flex-1 overflow-y-auto p-5 md:p-7 bg-[#F4F8FE]">
                 @yield('content')
+                <div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-center">
+                    <a href="https://endowtech.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-500 hover:text-primary-700 transition">
+                        <img src="{{ asset('images/endow-tech-logo.avif') }}" alt="Endow Tech logo" class="h-9 w-9 object-contain">
+                        <span>Developed by <strong class="text-slate-700">Endow Tech</strong></span>
+                    </a>
+                </div>
             </main>
         </div>
 
@@ -488,5 +510,3 @@
     @stack('scripts')
 </body>
 </html>
-
-

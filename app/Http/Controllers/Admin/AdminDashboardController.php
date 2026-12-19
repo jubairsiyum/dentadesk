@@ -36,7 +36,7 @@ class AdminDashboardController extends Controller
 
         $todayRegister = $this->appointmentService->getDailyRegister(today()->toDateString());
         $followUpStats = $this->appointmentService->getFollowUpStats();
-        $dashboardFollowUps = $this->appointmentService->getDashboardFollowUps(6);
+        $dashboardFollowUps = $this->appointmentService->getDashboardFollowUps(5);
 
         $totalPatients = Patient::count();
         $totalTreatments = $this->treatmentService->getTotalCount();
