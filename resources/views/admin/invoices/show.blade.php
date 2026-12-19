@@ -167,7 +167,7 @@
         @if($invoice->balance > 0)
             <div class="bg-white rounded-xl shadow-sm p-4 md:p-6">
                 <h2 class="text-base md:text-lg font-semibold text-gray-900 mb-4">Record Payment</h2>
-                <form action="{{ route('admin.invoices.payment.store', $invoice) }}" method="POST">
+                <form action="{{ route('admin.invoices.payment', $invoice) }}" method="POST">
                     @csrf
                     <div class="space-y-3">
                         <div>
